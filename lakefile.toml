@@ -1,0 +1,15 @@
+name = "ModalNegationScope"
+defaultTargets = ["ModalNegationScope"]
+
+[leanOptions]
+autoImplicit = false
+
+# linglib pinned to main at 2026-12-17 (1eb2b06), which includes PR #7027
+# (the force-flavor dataset). Bump deliberately; see README.
+[[require]]
+name = "linglib"
+git = "https://github.com/linglib-community/linglib"
+rev = "1eb2b06383a66749f112237153e8064da69a2694"
+
+[[lean_lib]]
+name = "ModalNegationScope"

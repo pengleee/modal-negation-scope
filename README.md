@@ -15,6 +15,10 @@
 | `data/neg_scope_forms.csv` | 形式级辖域表：197 个否定形式，每行一个 |
 | `data/conflict_review.csv` | 53 个辖域与标注位置冲突的单元格逐个核对，附类别和理由 |
 | `scripts/conflict_review.py` | 冲突单元格的人工分类，生成上一行的表 |
+| `ModalNegationScope/Scope.lean` | 辖域的 Lean 定义和定理（建立在 linglib 的 `Semantics/Modality/Claim.lean` 上） |
+| `ModalNegationScope/Data.lean` | 辖域表的 Lean 版本：320 个单元格，由 `scripts/gen_lean_data.py` 生成 |
+| `ModalNegationScope/Hypotheses.lean` | H1–H3 的计数命题，由内核检查 |
+| `scripts/gen_lean_data.py` | 从 `data/neg_scope_cells.csv` 生成 `Data.lean` |
 
 ## 复现
 
@@ -27,6 +31,26 @@ python3 -I scripts/conflict_review.py data/neg_scope_cells.csv data/
 ```
 
 只用 Python 标准库。
+
+## Lean 形式化
+
+`ModalNegationScope` 是依赖 linglib 的 Lean 4 项目，linglib 固定在提交 `1eb2b06383a66749f112237153e8064da69a2694`（含 PR #7027），工具链 `leanprover/lean4:v4.36.0`。全部定理无 `sorry`；计数命题用 `decide +kernel` 证明，不依赖任何公理。
+
+```sh
+lake exe cache get   # 下载 mathlib 预编译文件；下载不了时 lake build 会从源码编译
+lake build
+python3 -I scripts/gen_lean_data.py data/neg_scope_cells.csv ModalNegationScope/Data.lean   # 改了辖域表后重新生成
+```
+
+主要内容：
+
+- `Scope.denote_negOver_eq`：否定在情态之上等于对偶情态在否定之上（`¬□p = ◇¬p`，`¬◇p = □¬p`），直接来自 linglib 的 `compl_claim`。所以否定句的真值条件本身定不了辖域。
+- `Scope.denote_ofReading`、`Scope.ofReading_unique`：情态词在肯定句里的语力加上否定句的意义，恰好定出一个辖域。这就是 `scripts/recode.py` 的编码规则。
+- `Scope.ofReading_ne`：同一个否定意义在两种语力下来自相反的辖域。
+- `ModalForce.compl_claim_weakNecessity`：*should* 的否定是另一个量度下的 `◇¬p`（`Claim.lean` 对弱必然没有补集引理）。
+- `budebu_eq`：“不得不”＝否定在可能之上、可能在否定之上，意义是必然。
+- `derived_eq_coded`：表里每个单元格的辖域都等于由 `ofReading` 推出的辖域。
+- `h1_*`、`h2_*`、`h3_*`：三条规律的计数，在全部单元格和去掉 46 个冲突单元格后各算一遍。
 
 ## 数据来源与许可
 
