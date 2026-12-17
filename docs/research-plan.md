@@ -236,3 +236,34 @@ Dec 17, 2026 · @Peng Li
 **新线索。** D 类的 5 个必然情态都是否定在前、读作“不应该/不准”，正是 Iatridou & Zeijlstra (2013) 说的正极性必然情态。它们值得单独列一张表，作为 Lean 里 PPI 定理的第一批例子。
 
 **还没处理的。** D、E、F 三类共 15 个仍值得回到原始证据或问发音人；102 个推不出辖域的单元格还没动。
+
+## 八、Lean 形式化（第一批）
+
+仓库 modal-negation-scope 里的 Lean 项目依赖 linglib，固定在提交 1eb2b06（含 #7027），工具链 v4.36.0。`lake build` 通过，没有 `sorry`。计数命题用 `decide +kernel` 证明，不依赖任何公理；语义定理只用 Lean 的三条标准公理。
+
+**写了的定义。**
+
+- `Scope`（否定在上 / 情态在上）和 `Scope.denote`：建立在 linglib `Claim.lean` 的 `QuantificationalForce.claim` 上。
+- `NegMeaning`（非必然 / 不可能）：数据集里否定语境的 strong / weak 读法。
+- `Scope.ofReading q m`：肯定语力 `q` 加否定意义 `m` 定出的辖域，即重编码脚本的规则。
+- `Data.lean`：320 个否定单元格的 Lean 数据，由脚本从 CSV 生成。
+- `Cell.Is`、`count`、`formCount`、`langsMore`、`clean`（去掉 46 个冲突单元格）。
+
+**证了的定理。**
+
+- `denote_negOver_eq`：`¬□p = ◇¬p`、`¬◇p = □¬p`，直接用 `compl_claim`。所以单看否定句的意义定不了辖域。
+- `denote_ofReading` 和 `ofReading_unique`：语力加意义恰好定出一个辖域（唯一性在两个世界、全通达的模型里见证）。
+- `ofReading_ne`：同一个否定意义在必然和可能两种语力下来自相反的辖域。
+- `compl_claim_weakNecessity`：弱必然（should）的否定等于另一量度下的 `◇¬p`，补上 `Claim.lean` 没有的这条。
+- `budebu_eq`：“不得不”＝ `¬◇¬p` ＝ `□p`。
+- `derived_eq_coded`：表里每个单元格的辖域都等于 `ofReading` 推出的辖域。
+- `h1_*`、`h2_*`、`h3_*`：第六节的全部计数，在全部单元格和去冲突后各一遍，与 Python 结果一致。
+
+**还没做的。**
+
+- 正极性必然情态（PPI）和可变语力的分析：D 类 5 个例子还没写成定理。
+- 计划第三节 C 部分的极性许可（否定极性项）还没形式化。
+- linglib 的 `ModalItem` 还没有否定意义字段；按约定没改 linglib，只在本仓库里定义。
+- 102 个推不出辖域的单元格仍是 undetermined，Lean 里原样保留。
+
+**环境说明。** mathlib 的预编译缓存所在网站被工作环境的网络挡住，依赖（约 1450 个文件）是从源码编译的，结果相同，只是慢。
