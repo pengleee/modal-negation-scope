@@ -161,8 +161,8 @@ nld,mag,mag niet,deontic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG 
 nld,mag,mag niet,teleological,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
 nld,misschien,misschien niet,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
 nld,moet/moeten,moet niet,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below","it is important that moet is stressed. In that case, negation can take scope over the modal."
-nld,moet/moeten,moet niet,epistemic,notNec,0,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
-nld,moet/moeten,moet niet,epistemic,notWeakNec,0,NEC,any-flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+nld,moet/moeten,moet niet,epistemic,notNec,0,NEC,flavor,yes,NEG>NEC,,low,below,,
+nld,moet/moeten,moet niet,epistemic,notWeakNec,0,NEC,any-flavor,yes,NEG>NEC,,low,below,,
 nld,moet/moeten,moet niet,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
 nld,mogen,mogen niet,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
 nld,verplicht,niet verplicht,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'required'
@@ -179,7 +179,7 @@ pes,-tavan-,ne- ... -tavan-,epistemic,notNec,1,POS,any-flavor,no,POS>NEG,,high,a
 pes,-tavan-,ne-...-tavan-,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
 pes,-tavan-,ne-...-tavan-,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
 pes,bayad,hatman na-bayad/ na-bayad hatman,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,hatman' (definitely) cannot be omitted
-pes,bayad,na-bayad,circumstantial,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+pes,bayad,na-bayad,circumstantial,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,,
 pes,bayad,na-bayad,deontic,impos,1,NEC,any-flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",bayad embedding a negation
 pes,bayad,na-bayad,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
 pes,bayad,na-bayad,teleological,impos,1,NONE,none,yes,UNDETERMINED,no positive-context judgment for this expression,high,above,,
@@ -197,7 +197,7 @@ rus,Nel’zya,Nel’zya,deontic,impos,1,NONE,none,no,LEXICAL,negation not a sepa
 rus,Nel’zya,Nel’zya,epistemic,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
 rus,Nel’zya,Nel’zya,teleological,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
 rus,dolžen,ne dolžen,circumstantial,impos,1,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
-rus,dolžen,ne dolžen,epistemic,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+rus,dolžen,ne dolžen,epistemic,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,,
 rus,dolžen,ne dolžen,teleological,notNec,0,NEC,flavor,yes,NEG>NEC,,high,above,,
 rus,dolžno,ne dolzno,epistemic,notNec,0,NEC,flavor,yes,NEG>NEC,,high,above,,
 rus,možet,možet ne,circumstantial,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
@@ -207,14 +207,14 @@ rus,možet,ne možet,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positiv
 rus,možet,ne možet,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
 rus,možet,ne možet,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
 rus,možet,ne možet,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
-rus,možno,ne mozno,teleological,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+rus,možno,ne mozno,teleological,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,,
 rus,nado,ne nado,deontic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
 rus,ne         dolžen         objazatel’no,ne dolžen objazatel’no,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
 rus,nužno,ne nužno,deontic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
 rus,nužno,ne nužno,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
 rus,objazani,ne objazatel’no,teleological,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
 rus,vozmožno,vozmožno net,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
-rus,vozmožno,vozmožno net,epistemic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+rus,vozmožno,vozmožno net,epistemic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,,
 spa,deber,no deber,deontic,impos,1,NEC,flavor,no,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
 spa,necesitar,no necesitar,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,,missing,,
 spa,poder,No poder,circumstantial,impos,1,POS,flavor,no,NEG>POS,,,missing,,
@@ -294,7 +294,7 @@ tur,lazım,clause + lazım değil,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,
 tur,lazım,clause + lazım değil,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
 tur,mümkün,clause + mümkün,teleological,notNec,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
 tur,mümkün,clause + mümkün değil,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
-tur,mümkün,clause + mümkün değil,deontic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+tur,mümkün,clause + mümkün değil,deontic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,,
 tur,mümkün,clause + mümkün değil,epistemic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
 tur,şart,şart değil,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",değil is glossed as neg.cop.3.pres
 vie,chắc chắn,NEG + chắc chắn,circumstantial,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,

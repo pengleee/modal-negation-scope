@@ -1,0 +1,54 @@
+iso,expression,full_form,flavor,negated_meaning,judgment,inferred_scope,annotator_raw,category,reason
+aka,ɛsɛsɛ,ɛnsɛsɛ,deontic,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
+aka,ɛsɛsɛ,ɛnsɛsɛ,epistemic,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
+aka,ɛsɛsɛ,ɛnsɛsɛ,teleological,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,circumstantial,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,deontic,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,epistemic,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,teleological,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
+jpn,e,(ar)e + negation,circumstantial,impos,1,NEG>POS,low,B,"negation suffix follows the potential suffix: last in linear order, labelled low, but in a head-final word it is the higher head"
+jpn,e,(ar)e + negation,teleological,impos,1,NEG>POS,low,B,"negation suffix follows the potential suffix: last in linear order, labelled low, but in a head-final word it is the higher head"
+jpn,koto-ga deki,koto-ga deki + negation,circumstantial,impos,1,NEG>POS,low,B,negation follows dekiru; same head-final pattern
+jpn,koto-ga deki,koto-ga deki + negation,deontic,impos,1,NEG>POS,low,B,negation follows dekiru; same head-final pattern
+jpn,koto-ga dekiru,koto-ga dekiru + negation,teleological,impos,1,NEG>POS,low,B,negation follows dekiru; same head-final pattern
+jpn,ni chigai nai,nichigainai + negation,epistemic,notNec,1,NEG>NEC,low,B,"negation follows nichigainai; head-final; note: ""slightly odd"""
+jpn,temo ii,negation + temo ii,deontic,notNec,1,POS>NEG,high,B,"negation is on the embedded verb before -temo ii (first in linear order, labelled high) but sits inside the modal's complement"
+jpn,temo ii,negation + temo ii,teleological,notNec,1,POS>NEG,high,B,"negation is on the embedded verb before -temo ii (first in linear order, labelled high) but sits inside the modal's complement"
+khm,treuv,mən treuh,deontic,impos,1,NEC>NEG,high,D,"negation precedes the necessity modal but the reading is ""must not"" (modal over negation)"
+kor,-to + toy-,(none given),deontic,notNec,1,POS>NEG,high,B,negation is on the embedded verb before -to toy- (labelled high) but sits inside the modal's complement
+kor,-to + toy-,NEG-to toyn-ta,teleological,notNec,1,POS>NEG,high,B,negation is on the embedded verb before -to toy- (labelled high) but sits inside the modal's complement
+nld,kan/kunnen,kun/kunnen niet,circumstantial,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
+nld,mag,mag niet,deontic,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
+nld,mag,mag niet,teleological,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
+nld,moet/moeten,moet niet,deontic,notNec,1,NEG>NEC,low,E,"note: with stress on moet, negation can scope over the modal; the low label is the unstressed reading ""must not"""
+nld,moet/moeten,moet niet,epistemic,notNec,0,NEG>NEC,low,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+nld,moet/moeten,moet niet,epistemic,notWeakNec,0,NEG>NEC,low,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+nld,moet/moeten,moet niet,teleological,notNec,1,NEG>NEC,low,E,"note: with stress on moet, negation can scope over the modal; the low label is the unstressed reading ""must not"""
+pes,-tavan-,ne- ... -tavan-,epistemic,notNec,1,POS>NEG,high,D,"negation prefix on the modal (surface high) with the reading ""might not"" (modal over negation)"
+pes,bayad,na-bayad,circumstantial,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+pes,bayad,na-bayad,deontic,impos,1,NEC>NEG,high,D,"negation prefix on bayad (surface high) with the reading ""must not""; the note itself says ""bayad embedding a negation"""
+pes,emkan,emkan na-,epistemic,impos,1,NEG>POS,low,B,"negation is on the light verb after emkan: last in linear order, labelled low, but scopes over the modal"
+rus,dolžen,ne dolžen,circumstantial,impos,1,NEC>NEG,high,D,"ne precedes dolžen (surface high) with the reading ""must not / should not"""
+rus,dolžen,ne dolžen,epistemic,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+rus,možno,ne mozno,teleological,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+rus,vozmožno,vozmožno net,epistemic,impos,0,NEG>POS,low,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+spa,deber,no deber,deontic,impos,1,NEC>NEG,high,D,"no precedes deber (surface high) with the reading ""must not"""
+tgl,dapat,NEG dapat + V,deontic,impos,1,NEC>NEG,high,D,"hindi precedes dapat (surface high) with the reading ""must not"""
+tur,gerek,clause + gerek değil,epistemic,notNec,1,NEG>NEC,low,B,"değil follows the modal predicate: last in linear order, labelled low, but the higher head"
+tur,lazım,clause + lazım değil,deontic,notNec,1,NEG>NEC,low,B,değil follows the modal predicate; same head-final pattern
+tur,lazım,clause + lazım değil,epistemic,notNec,1,NEG>NEC,low,B,değil follows the modal predicate; same head-final pattern
+tur,lazım,clause + lazım değil,teleological,notNec,1,NEG>NEC,low,B,değil follows the modal predicate; same head-final pattern
+tur,mümkün,clause + mümkün değil,circumstantial,impos,1,NEG>POS,low,B,değil follows the modal predicate; same head-final pattern
+tur,mümkün,clause + mümkün değil,deontic,impos,0,NEG>POS,low,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+tur,mümkün,clause + mümkün değil,epistemic,impos,1,NEG>POS,low,B,değil follows the modal predicate; same head-final pattern
+tur,şart,şart değil,epistemic,notNec,1,NEG>NEC,low,B,değil (neg.cop) follows şart; same head-final pattern
+yue,... dou,m dou,circumstantial,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Dak,mou dak,circumstantial,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Hoji,m hoji,circumstantial,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Hoji,m hoji,deontic,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Hoji,m hoji,teleological,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Honang,jau honang m,epistemic,notNec,1,POS>NEG,high,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Honang,mou honang,epistemic,impos,1,NEG>POS,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Jatding,m jatding,circumstantial,notNec,1,NEG>NEC,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Jatding,m jatding,teleological,notNec,1,NEG>NEC,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"
+yue,Jiu,m jatding jiu,teleological,notNec,1,NEG>NEC,low,C,"Cantonese labels run opposite to both order and meaning: m hoji (neg first, ""cannot"") is low, jau honang m (neg after the modal, ""may not"") is high"

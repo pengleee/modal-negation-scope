@@ -13,6 +13,8 @@
 | `scripts/recode.py` | 从原始 CSV 生成辖域表，可复现 |
 | `data/neg_scope_cells.csv` | 单元格级辖域表：320 个否定语境单元格，每行一个 |
 | `data/neg_scope_forms.csv` | 形式级辖域表：197 个否定形式，每行一个 |
+| `data/conflict_review.csv` | 53 个辖域与标注位置冲突的单元格逐个核对，附类别和理由 |
+| `scripts/conflict_review.py` | 冲突单元格的人工分类，生成上一行的表 |
 
 ## 复现
 
@@ -21,6 +23,7 @@
 ```sh
 git clone --depth 1 https://github.com/linglib-community/linglib
 python3 -I scripts/recode.py linglib/Linglib/Data/ForceFlavor/raw data/
+python3 -I scripts/conflict_review.py data/neg_scope_cells.csv data/
 ```
 
 只用 Python 标准库。

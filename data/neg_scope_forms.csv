@@ -99,7 +99,7 @@ nld,kan/kunnen,kun geen/niet,1,MIXED,UNDETERMINED,impos/teleological,,below,0
 nld,kan/kunnen,kun/kunnen niet,1,POS,NEG>POS,impos/circumstantial,,below,1
 nld,mag,mag niet,2,POS,NEG>POS,impos/deontic; impos/teleological,,below,2
 nld,misschien,misschien niet,1,POS,POS>NEG,notNec/epistemic,,below,0
-nld,moet/moeten,moet niet,4,NEC,NEG>NEC,notNec/deontic; notNec/teleological,notNec/epistemic; notWeakNec/epistemic,below,4
+nld,moet/moeten,moet niet,4,NEC,NEG>NEC,notNec/deontic; notNec/teleological,notNec/epistemic; notWeakNec/epistemic,below,2
 nld,mogen,mogen niet,1,NONE,UNDETERMINED,impos/deontic,,below,0
 nld,verplicht,niet verplicht,1,NONE,UNDETERMINED,notNec/deontic,,above,0
 nld,wellicht,wellicht niet,1,NONE,UNDETERMINED,notNec/epistemic,,below,0
@@ -114,7 +114,7 @@ pes,-shav-,ne-....-shav-,1,POS,NEG>POS,impos/teleological,,above,0
 pes,-tavan-,ne- ... -tavan-,1,POS,POS>NEG,notNec/epistemic,,above,1
 pes,-tavan-,ne-...-tavan-,2,POS,NEG>POS,impos/circumstantial; impos/teleological,,above,0
 pes,bayad,hatman na-bayad/ na-bayad hatman,1,NEC,NEG>NEC,notNec/deontic,,above,0
-pes,bayad,na-bayad,4,NEC; NONE,NEC>NEG; NEG>NEC; UNDETERMINED,impos/deontic; notNec/teleological; impos/teleological,impos/circumstantial,above,2
+pes,bayad,na-bayad,4,NEC; NONE,NEC>NEG; NEG>NEC; UNDETERMINED,impos/deontic; notNec/teleological; impos/teleological,impos/circumstantial,above,1
 pes,emkan,emkan na-,1,POS,NEG>POS,impos/epistemic,,below,1
 pes,lazem ast/ist,hatman lazem n-ist,1,NONE,UNDETERMINED,notNec/teleological,,overt,0
 pes,lazem ast/ist,lazem n-ist,1,NONE,UNDETERMINED,notNec/deontic,,overt,0
@@ -124,16 +124,16 @@ pes,momken ast/ist,momken ast ... na- momken n-ist,1,NONE,UNDETERMINED,notNec/ep
 pes,momken ast/ist,momken n-ist,1,NONE,UNDETERMINED,impos/circumstantial,,below,0
 pes,shayad,shayad ... na-,1,POS,POS>NEG,notNec/epistemic,,below,0
 rus,Nel’zya,Nel’zya,4,NONE,LEXICAL,impos/deontic; impos/teleological,impos/circumstantial; impos/epistemic,none,0
-rus,dolžen,ne dolžen,3,NEC,NEC>NEG,impos/circumstantial,impos/epistemic; notNec/teleological,above,2
+rus,dolžen,ne dolžen,3,NEC,NEC>NEG,impos/circumstantial,impos/epistemic; notNec/teleological,above,1
 rus,dolžno,ne dolzno,1,NEC,,,notNec/epistemic,above,0
 rus,možet,možet ne,2,POS,POS>NEG,notNec/circumstantial; notNec/epistemic,,below,0
 rus,možet,ne možet,5,NONE; POS,NEG>POS; UNDETERMINED,notNec/circumstantial; impos/circumstantial; impos/deontic; impos/epistemic; impos/teleological,,above,0
-rus,možno,ne mozno,1,NEC,,,impos/teleological,above,1
+rus,možno,ne mozno,1,NEC,,,impos/teleological,above,0
 rus,nado,ne nado,1,NEC,NEG>NEC,notNec/deontic,,above,0
 rus,ne         dolžen         objazatel’no,ne dolžen objazatel’no,1,NONE,UNDETERMINED,notNec/circumstantial,,above,0
 rus,nužno,ne nužno,2,NEC,NEG>NEC,notNec/deontic; notNec/teleological,,above,0
 rus,objazani,ne objazatel’no,1,NEC,NEG>NEC,notNec/teleological,,above,0
-rus,vozmožno,vozmožno net,2,POS,POS>NEG,notNec/epistemic,impos/epistemic,below,1
+rus,vozmožno,vozmožno net,2,POS,POS>NEG,notNec/epistemic,impos/epistemic,below,0
 spa,deber,no deber,1,NEC,NEC>NEG,impos/deontic,,above,1
 spa,necesitar,no necesitar,1,NEC,NEG>NEC,notNec/teleological,,missing,0
 spa,poder,No poder,4,POS,NEG>POS,impos/circumstantial; impos/deontic; impos/epistemic; impos/teleological,,above; missing,0
@@ -178,7 +178,7 @@ tur,gerek,[CLAUSE] gerek yok,2,NEC,NEG>NEC,notNec/deontic; notNec/teleological,,
 tur,gerek,clause + gerek değil,1,NEC,NEG>NEC,notNec/epistemic,,below,1
 tur,lazım,clause + lazım değil,3,NEC,NEG>NEC,notNec/deontic; notNec/epistemic; notNec/teleological,,below,3
 tur,mümkün,clause + mümkün,1,NONE,LEXICAL,notNec/teleological,,none,0
-tur,mümkün,clause + mümkün değil,3,POS,NEG>POS,impos/circumstantial; impos/epistemic,impos/deontic,below,3
+tur,mümkün,clause + mümkün değil,3,POS,NEG>POS,impos/circumstantial; impos/epistemic,impos/deontic,below,2
 tur,şart,şart değil,1,NEC,NEG>NEC,notNec/epistemic,,below,1
 vie,chắc chắn,NEG + chắc chắn,1,NEC,NEG>NEC,notNec/circumstantial,,above,0
 vie,chắc chắn,chắc chắn (là) + NEG,1,NEC,NEC>NEG,impos/epistemic,,below,0

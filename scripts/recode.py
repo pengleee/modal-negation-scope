@@ -22,8 +22,12 @@ Coding rules
 6. Annotator position (raw syntactically_negated) normalized: high -> above,
    low/below -> below, yes -> overt (position not given), no -> none, low/high -> both,
    blank -> missing.
-7. Conflict flag: inferred scope NEG>X but annotator says below, or X>NEG but annotator
-   says above. These are cells to check by hand; neither side is assumed right.
+7. Conflict flag (accepted cells only): inferred scope NEG>X but annotator says below, or
+   X>NEG but annotator says above. A rejected cell (judgment 0) says the form cannot carry
+   that scope, so the annotator's position for the form is not compared with it.
+   The hand review of every flagged cell is in data/conflict_review.csv; it shows that the
+   annotator column records surface position under language-specific conventions, so the
+   flag marks a surface/semantics difference, not an error in either column.
 """
 import csv, sys, os, glob, collections
 
@@ -85,7 +89,9 @@ for r in rows:
         reason = {'MIXED': 'modal has both necessity and possibility readings in positive contexts',
                   'NONE': 'no positive-context judgment for this expression'}[b]
     conflict = ''
-    if scope.startswith('NEG>') and annot == 'below':
+    if r['can_express'] != '1':
+        pass
+    elif scope.startswith('NEG>') and annot == 'below':
         conflict = 'inferred NEG over modal, annotator says below'
     elif scope in ('NEC>NEG', 'POS>NEG') and annot == 'above':
         conflict = 'inferred modal over NEG, annotator says above'
