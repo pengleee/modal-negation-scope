@@ -1,0 +1,321 @@
+iso,expression,full_form,flavor,negated_meaning,judgment,base_force,base_source,positive_weak_necessity,inferred_scope,undetermined_reason,annotator_raw,annotator_position,conflict,notes
+aka,(be)-tumi,n+tumi ... n+verb,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+aka,(be)-tumi,n+tumi ... n+verb,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,"it is hard to tell from note the scope of negation, but from the semantics of words it seems like the negation scopes higher"
+aka,(be)-tumi,n+tumi ... n+verb,epistemic,impos,1,POS,flavor,no,NEG>POS,,high,above,,n is negation
+aka,(be)-tumi,n+tumi ... n+verb,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+aka,e-be-tumi,e-be-tumi,circumstantial,notNec,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"the full form is same as ebia+tumi but it is noted as e-be-tumi which is glossed as pro-fut-mod, that is different from ebia+tumi"
+aka,ebia,ebia ... eni,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,eni is translated to not
+aka,ebia+tumi,ebetumi....eni,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,"ebia is an adverb that means perhaps and tumi means can, eni is a negation form"
+aka,ɛ-ho-hia,ɛ-ho-n-hia,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,"translated to ""don't have to"",it is hard to tell from notes the scope but I categorize it as high base on the semantics"
+aka,ɛ-ho-hia,ɛ-ho-n-hia,teleological,notNec,0,NEC,any-flavor,no,NEG>NEC,,high,above,,"translated to ""don't need to"",it is hard to tell from notes the scope but I categorize it as high base on the semantics"
+aka,ɛsɛsɛ,ɛnsɛsɛ,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below","it is hard to tell from note the scope of negation, but from the semantics of words it seems like the negation scopes lower"
+aka,ɛsɛsɛ,ɛnsɛsɛ,epistemic,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",n is negation
+aka,ɛsɛsɛ,ɛnsɛsɛ,teleological,notNec,1,NEC,any-flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below","it is hard to tell from note the scope of negation, but from the semantics of words it seems like the negation scopes lower"
+aka,ɛwɔsɛ,ɛnwɔsɛ,deontic,impos,1,NEC,flavor,yes,NEC>NEG,,yes,overt,,it is hard to tell from the notes the scope
+aka,ɛwɔsɛ,ɛnwɔsɛ,teleological,impos,1,NEC,flavor,yes,NEC>NEG,,yes,overt,,it is hard to tell from the notes the scope
+arn,duam-la-CONJ V*-a-...,duam-la-CONJ V*-a-...,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+arn,müle-la-CONJ may,müle-la-CONJ may,epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
+arn,müle-la-CONJ-chi,müle-la-CONJ-chi,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,-la- is a negation infix
+arn,müley...V-la-al,müley [...] V*-la-(y)al,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+arn,pepi-V*-la-(yafu)-CONJ,pepi-V*-la-(yafu)-CONJ,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+arn,pepi-V*-la-a-CONJ,pepi-V*-la-a-CONJ,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+arn,pepi-V*-la-a-CONJ,pepi-V*-la-a-CONJ,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+arn,pepi-V*-la-a-CONJ,pepi-V*-la-a-CONJ,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+ell,Xriazete,(none given),teleological,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+ell,Xriazete,den xriazete,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+ell,aparetito,den ... aparetito,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'necessary'
+ell,mpori,(none given),circumstantial,impos,1,MIXED,any-flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,,missing,,
+ell,mpori,(none given),teleological,notNec,0,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,,missing,,
+ell,mpori,(none given),teleological,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+ell,mpori,den mpori,deontic,impos,1,POS,flavor,yes,NEG>POS,,high,above,,
+ell,mpori,den mpori,epistemic,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+ell,mpori,mpori ... min,circumstantial,notNec,1,POS,flavor,yes,POS>NEG,,low,below,,
+ell,mpori,mpori...min/den mpori,epistemic,notNec,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low/high,both,,
+ell,prepi,(none given),circumstantial,notNec,0,NEC,flavor,yes,NEG>NEC,,,missing,,
+ell,prepi,(none given),circumstantial,impos,0,MIXED,any-flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,,missing,,
+ell,prepi,(none given),teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,,missing,,
+ell,prepi,(none given),teleological,impos,1,MIXED,any-flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,,missing,,
+ell,prepi,den prepi,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+ell,prepi,den prepi,deontic,impos,1,MIXED,any-flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+ell,prepi,den prepi,epistemic,notNec,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+ell,prepi,den prepi,epistemic,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+eus,Ba + potential izan … V … ez,Baliteke...ez,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,"ez' = negation, “possible V not…” prp"
+eus,Behar,ez ... behar,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,yes,overt,,ez = negation
+eus,Behar,ez ... behar-rik,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,yes,overt,,NEG + behar + 'any' NPI (rik)
+eus,Ez da ziur,Ez da ziur,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+eus,Ez da ziur,Ez dago ziurtasun-ik,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+eus,V + potential izan,ezin DAITEZKE,deontic,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,yes,overt,,DAITEZKE = be.3pl.pot
+eus,ezin,ezin,circumstantial,notNec,0,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,,missing,,
+eus,ezin,ezin,circumstantial,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,negation is lexicalized
+eus,ezin,ezin,deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,negation is lexicalized
+eus,ezin,ezin,epistemic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,negation is lexicalized
+eus,ezin,ezin,teleological,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,negation is lexicalized
+hau,Kada,kada + sbjv,deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+hau,Wataƙila,Wataƙila...ba,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+hau,buƙatar,(none given),teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,,missing,,
+hau,buƙatar,babu buƙatar,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'need'
+hau,dole,(none given),circumstantial,notNec,1,NEC,flavor,yes,NEG>NEC,,,missing,,
+hau,dole,(none given),teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,,missing,,
+hau,dole,ba dole,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+hau,dole,ba dole,epistemic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+hau,iya,(none given),circumstantial,impos,1,POS,flavor,no,NEG>POS,,,missing,,
+hau,iya,ba...iya,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+hau,lallai,(none given),teleological,notNec,1,NONE,none,yes,UNDETERMINED,no positive-context judgment for this expression,,missing,,
+hau,lallai,ba lallai,deontic,notNec,1,NEC,any-flavor,yes,NEG>NEC,,high,above,,
+hau,tabbacin,babu tabbacin,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'certainty'
+hau,yiwu,ba zai yiwu,epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+heb,asur,(none given),epistemic,impos,0,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,,missing,,
+heb,asur,(none given),teleological,impos,0,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,,missing,,
+heb,asur,"original gloss ""not.allowed""",deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+heb,batuakh,lo-batuakh,circumstantial,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+heb,batuakh,lo-batuakh,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+heb,khayav,lo khayav,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+heb,tzarikh,lo tsarikh,deontic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+heb,tzarikh,lo-tsarikh,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+heb,yakhol,lo yakhol,epistemic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+heb,yakhol,lo-yakhol,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+heb,yakhol,lo-yakhol,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+heb,yitakhen,yitakhen,circumstantial,notNec,1,POS,any-flavor,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,circumstantial,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,deontic,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,epistemic,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,teleological,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hun,-het-,nem -het-,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+hun,biztos(an),biztos(an) + COMP + NEG...,epistemic,impos,1,NEC,flavor,no,NEC>NEG,,low,below,,
+hun,biztos(an),nem biztos(an),circumstantial,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+hun,kell,nem kell,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+hun,kell,nem kell,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+hun,képes,nem képes,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+hun,lehet,lehet+ COMP + NEG...,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+hun,lehet,nem lehet,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hun,lehet,nem lehet,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+hun,lehet,nem lehet,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hun,muszáj,nem muszáj,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+hun,szabad,nem szabad,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+hun,szükséges,nem szükséges,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+hun,tilos,tilos,deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+hun,tilos,tilos,epistemic,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+hun,tilos,tilos,teleological,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"If tilos is used, it indicates that there is in principle another possibility, which is forbidden"
+hun,tud-,nem tud-,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+hun,tud-,nem tud-,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+ibo,Kwesi-riri,(none given),teleological,notNec,0,NEC,flavor,no,NEG>NEC,,,missing,,Modal doubling
+ibo,Nwe-rV ike,(e)nwe-ghi ike,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,ghi = negative marker. Occasional (e) epenthesis
+ibo,Nwe-rV ike,(e)nwe-ghi ike,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,ghi = negative marker. Occasional (e) epenthesis
+ibo,Nwe-rV ike,(e)nwe-ghi ike,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,ghi = negative marker. Occasional (e) epenthesis
+ibo,Nwe-rV ike,Nwe-rV ike v-ghi,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,ghi = negative marker. Occasional (e) epenthesis
+ibo,ga,(a)ga-ghi,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,ghi = negative marker. Occasional (a) epenthesis
+ibo,ga,(a)ga-ghi,epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,ghi = negative marker. Occasional (a) epenthesis
+ibo,kwesiri,(e)kwesi-ghi,circumstantial,notNec,0,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,ghi = negative marker. Occasional (e) epenthesis
+ibo,kwesiri,(e)kwesi-ghi,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,ghi = negative marker. Occasional (e) epenthesis
+ibo,kwesiri,(e)kwesi-ghi,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,ghi = negative marker. Occasional (e) epenthesis
+ibo,o bu-ghi iwu na ... ga-v,o bu-ghi iwu na ... ga-v,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,"periphrastic construction used to express the meaning ""it is not the law that..."""
+ibo,o bu-ghi iwu na ... ga-v,o bu-ghi iwu na ... ga-v,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,"periphrastic construction used to express the meaning ""it is not the law that..."""
+jpn,beki,beki + negation,deontic,impos,1,NEC,flavor,yes,NEC>NEG,,low,below,,
+jpn,e,(ar)e + negation,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+jpn,e,(ar)e + negation,teleological,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+jpn,hazu,hazu-(ga) + negation,circumstantial,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low,below,,
+jpn,hazu,hazu-(ga) + negation,epistemic,impos,1,NEC,flavor,yes,NEC>NEG,,low,below,,
+jpn,kagira-nai,kagira-nai,circumstantial,notNec,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,limit-neg
+jpn,koto-ga deki,koto-ga deki + negation,circumstantial,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+jpn,koto-ga deki,koto-ga deki + negation,deontic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+jpn,koto-ga dekiru,koto-ga dekiru + negation,teleological,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+jpn,naranai,naranai,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+jpn,ni chigai nai,nichigainai + negation,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",slightly odd
+jpn,tashika,tashika + negation,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,tashika(certain)
+jpn,temo ii,negation + temo ii,deontic,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+jpn,temo ii,negation + temo ii,teleological,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+jpn,wake,wake-(ga) + negation,epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,"wake-(ga) + negation, reason and nominaliser"
+khm,ac,mən ac,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+khm,ac,mən ac,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+khm,ac,mən ac,epistemic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+khm,ac,mən ac,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+khm,cham.bac,mən chambac,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+khm,cham.bac,mən chambac,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+khm,pro.hai,pro.hai mən,epistemic,impos,0,POS,any-flavor,no,NEG>POS,,high,above,,
+khm,pro.hai,prohai + ciəa(COMP)+ mən(NEG),epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+khm,treuv,mən treuh,circumstantial,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,possible misinterpretation of context
+khm,treuv,mən treuh,deontic,impos,1,NEC,flavor,no,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+kor,-myeon an-toy-,V-myeon an-toy-...-ta,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+kor,-myeon an-toy-,V-myeon an-toy-...-ta,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+kor,-to + toy-,(none given),deontic,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+kor,-to + toy-,NEG-to toyn-ta,teleological,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+kor,kath-,V + kes kath-ta,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,“Likely” paraphrase
+kor,li-ka eps-,li-ka eps-...-ta,epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+kor,philyo- eps-,philyo-NUN eps-...-ta,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,"""NONEX necessity"" paraphrase"
+kor,philyo- eps-,philyo-NUN eps-...-ta,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,"""NONEX necessity"" paraphrase"
+kor,philyo- eps-,philyo-TUN eps-...ta,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,"""NEG necessary"" paraphrase"
+kor,swu + eps-,swu eps-...-ta,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+nld,hoeft,hoeft ... niet,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+nld,hoeft,hoeft niet,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+nld,hoeft,hoeft niet,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+nld,hoeft,hoeft niet,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+nld,kan/kunnen,kan/kunnen niet,epistemic,notNec,0,POS,flavor,yes,POS>NEG,,low,below,,kan/kunnen are singular and plural form
+nld,kan/kunnen,kan/kunnen niet,epistemic,impos,1,MIXED,any-flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low,below,,
+nld,kan/kunnen,kun geen/niet,teleological,impos,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low,below,,
+nld,kan/kunnen,kun/kunnen niet,circumstantial,impos,1,POS,flavor,yes,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+nld,mag,mag niet,deontic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+nld,mag,mag niet,teleological,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+nld,misschien,misschien niet,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+nld,moet/moeten,moet niet,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below","it is important that moet is stressed. In that case, negation can take scope over the modal."
+nld,moet/moeten,moet niet,epistemic,notNec,0,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+nld,moet/moeten,moet niet,epistemic,notWeakNec,0,NEC,any-flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+nld,moet/moeten,moet niet,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+nld,mogen,mogen niet,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
+nld,verplicht,niet verplicht,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'required'
+nld,wellicht,wellicht niet,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
+nld,zal,zai niet,epistemic,impos,1,NEC,flavor,yes,NEC>NEG,,low,below,,
+nld,zeker,niet zeker,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,translated as 'certain'
+nld,zou/zouden ... kunnen,zou/zouden ... kunnen...niet,epistemic,notNec,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low,below,,
+nld,zou/zouden ... kunnen,zou/zouden niet... kunnen,circumstantial,impos,1,POS,flavor,yes,NEG>POS,,yes,overt,,
+nld,zou/zouden ... moeten,zou/zouden niet... moeten,circumstantial,impos,1,NEC,any-flavor,yes,NEC>NEG,,yes,overt,,
+nld,zouden ... moeten kunnen,zou niet ... moeten kunnen,circumstantial,impos,1,POS,flavor,no,NEG>POS,,yes,overt,,
+pes,-shav-,ne-...-shav-,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+pes,-shav-,ne-....-shav-,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+pes,-tavan-,ne- ... -tavan-,epistemic,notNec,1,POS,any-flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+pes,-tavan-,ne-...-tavan-,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+pes,-tavan-,ne-...-tavan-,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+pes,bayad,hatman na-bayad/ na-bayad hatman,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,hatman' (definitely) cannot be omitted
+pes,bayad,na-bayad,circumstantial,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+pes,bayad,na-bayad,deontic,impos,1,NEC,any-flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",bayad embedding a negation
+pes,bayad,na-bayad,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+pes,bayad,na-bayad,teleological,impos,1,NONE,none,yes,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+pes,emkan,emkan na-,epistemic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+pes,lazem ast/ist,hatman lazem n-ist,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,hatman cannot be omitted
+pes,lazem ast/ist,lazem n-ist,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+pes,majboor/majbur ist,majboor n-ist-,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+pes,majboor/majbur ist,majboor n-ist-,teleological,impos,0,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+pes,momken ... hatmi,momken ... hatmi nist,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
+pes,momken ast/ist,momken ast ... na- momken n-ist,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+pes,momken ast/ist,momken n-ist,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,low,below,,
+pes,shayad,shayad ... na-,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,negation on the embedded verb
+rus,Nel’zya,Nel’zya,circumstantial,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
+rus,Nel’zya,Nel’zya,deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
+rus,Nel’zya,Nel’zya,epistemic,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
+rus,Nel’zya,Nel’zya,teleological,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,"Debatably monomorphemic. However, it's diachronic use suggests it's origin was a negative marker + a verb. However, now it is a single unit."
+rus,dolžen,ne dolžen,circumstantial,impos,1,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+rus,dolžen,ne dolžen,epistemic,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+rus,dolžen,ne dolžen,teleological,notNec,0,NEC,flavor,yes,NEG>NEC,,high,above,,
+rus,dolžno,ne dolzno,epistemic,notNec,0,NEC,flavor,yes,NEG>NEC,,high,above,,
+rus,možet,možet ne,circumstantial,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+rus,možet,možet ne,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+rus,možet,ne možet,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+rus,možet,ne možet,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+rus,možet,ne možet,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+rus,možet,ne možet,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+rus,možet,ne možet,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+rus,možno,ne mozno,teleological,impos,0,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+rus,nado,ne nado,deontic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+rus,ne         dolžen         objazatel’no,ne dolžen objazatel’no,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+rus,nužno,ne nužno,deontic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+rus,nužno,ne nužno,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+rus,objazani,ne objazatel’no,teleological,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+rus,vozmožno,vozmožno net,epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+rus,vozmožno,vozmožno net,epistemic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+spa,deber,no deber,deontic,impos,1,NEC,flavor,no,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+spa,necesitar,no necesitar,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,,missing,,
+spa,poder,No poder,circumstantial,impos,1,POS,flavor,no,NEG>POS,,,missing,,
+spa,poder,No poder,deontic,impos,1,POS,flavor,no,NEG>POS,,,missing,,
+spa,poder,No poder,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+spa,poder,No poder,teleological,impos,1,POS,flavor,no,NEG>POS,,,missing,,
+spa,poder,[Puede que no + [...]],epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,"Paraphrase, either “it may be that…” or “SUBJ is [not] capable of…”"
+spa,ser capaz de,no ser capaz de,circumstantial,impos,1,POS,flavor,no,NEG>POS,,,missing,,
+spa,tener que,No tener por qué,circumstantial,notNec,1,NEC,flavor,yes,NEG>NEC,,,missing,,
+spa,tener que,No tener que,deontic,notNec,1,NEC,any-flavor,yes,NEG>NEC,,,missing,,
+spa,tener que,No tener que,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,,missing,,
+tel,V-ccu,V-NEG-ccu,epistemic,notNec,1,POS,flavor,no,POS>NEG,,yes,overt,,
+tel,avasaram,[clause] + avasaram le+AGR,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,avasaram (need) + le (impossibility) + AGR - see Pelletier (1994) for notes on the nature of Le
+tel,avasaram,[clause] + avasaram le+AGR,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,avasaram (need) + le (impossibility) + AGR - see Pelletier (1994) for notes on the nature of Le
+tel,kuuda,[clause] + kuuda + AGR,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,Negate a non-modal clause with negator kuuda
+tel,kuuda,[clause] + kuuda + AGR,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,Negate a non-modal clause with negator kuuda
+tel,le,[clause] + le+AGR,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,le (impossibility) + AGR
+tel,le,[clause] + le+AGR,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,le (impossibility) + AGR
+tel,le,[clause] + le+AGR,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,le (impossibility) + AGR
+tel,v-anakuntaa,V-NEG-anakuntaa,epistemic,impos,1,POS,flavor,no,NEG>POS,,yes,overt,,
+tgl,Maaari,Maaari + [NEG...],circumstantial,notNec,1,POS,any-flavor,no,POS>NEG,,low,below,,
+tgl,baka,siguro + [NEG...],epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,
+tgl,dapat,NEG dapat + V,deontic,impos,1,NEC,flavor,yes,NEC>NEG,,high,above,"inferred modal over NEG, annotator says above",
+tgl,kailangan,NEG kailangan + V,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+tgl,kailangan,NEG kailangan + V,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+tgl,kaya,NEG kaya + V,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tgl,ma(ka/bu)-,NEG ma(ka/bu)-ka-V,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tgl,malamang,malamang + [NEG...],epistemic,impos,1,NEC,flavor,yes,NEC>NEG,,below,below,,
+tgl,pwede,NEG pwede + [...],teleological,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+tgl,pwede,pwede + [NEG...],circumstantial,notNec,1,POS,flavor,no,POS>NEG,,below,below,,
+tgl,pwede,pwede + [NEG...],teleological,notNec,1,POS,flavor,no,POS>NEG,,below,below,,
+tgl,sigurado,sigurado + [NEG…],epistemic,impos,1,NEC,flavor,no,NEC>NEG,,low,below,,
+tgl,siguro,siguro + [NEG...],epistemic,notNec,1,POS,flavor,no,POS>NEG,,below,below,,
+tha,... dai,... mai dai,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tha,... dai,... mai dai,deontic,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tha,... dai,... mai dai,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,high,above,,
+tha,... dai,... mai dai,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tha,Aat ca,Aat ca + NEG (mai),epistemic,notNec,1,POS,flavor,no,POS>NEG,,low,below,,negation on main verb
+tha,Dong,Mai dong,circumstantial,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+tha,Dong,Mai dong,epistemic,notNec,0,NEC,flavor,no,NEG>NEC,,high,above,,
+tha,Dong,Mai dong,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+tha,Dong,dong mai,deontic,impos,1,NEC,flavor,no,NEC>NEG,,low,below,,
+tha,Dong jambpen,Mai dong jambpen,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+tha,Harm,harm,circumstantial,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tha,Harm,harm,deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tha,Harm,harm,epistemic,impos,0,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tha,Harm,harm,teleological,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tha,Jambpen,Mai jambpen,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+tha,Jambpen,Mai jambpen,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+tha,Jambpen dong,Mai jambpen dong,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+tha,saamaat,Mai saamaat,teleological,impos,1,POS,flavor,no,NEG>POS,,high,above,,
+tha,saamaat... dai,mai saamaat... dai,circumstantial,impos,1,POS,flavor,no,NEG>POS,,high,above,,negation on modal verb
+tha,saamaat... dai,saamaat... mai dai,teleological,impos,1,POS,flavor,no,NEG>POS,,yes,overt,,negation on sentence final particle
+thk,mwanka,t'wa mwanka,circumstantial,notNec,1,NEC,flavor,no,NEG>NEC,,yes,overt,,
+thk,mwanka,t'wa mwanka,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,yes,overt,,
+thk,mwanka,t'wa mwanka,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,yes,overt,,
+thk,mwanka,t'wa mwanka,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,yes,overt,,
+thk,racima,ti racima,circumstantial,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,racima,ti racima,deontic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,racima,ti racima,epistemic,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,racima,ti racima,teleological,notNec,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,ti + ka,ti + ka,deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,ûmba,ti ûmba,circumstantial,impos,1,NONE,none,yes,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+thk,ûmba,ti ûmba,deontic,impos,0,NEC,any-flavor,yes,NEC>NEG,,yes,overt,,
+thk,ûmba,ti ûmba,epistemic,impos,1,NEC,flavor,yes,NEC>NEG,,yes,overt,,
+thk,ûmba,ti ûmba,teleological,impos,1,NONE,none,yes,UNDETERMINED,no positive-context judgment for this expression,yes,overt,,
+tur,-abil // -ebil,V-_bil,circumstantial,notNec,1,POS,flavor,yes,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,-ama-(z),-ama-(z),circumstantial,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,-ama-(z),-ama-(z),deontic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,-ama-(z),-ama-(z),epistemic,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,-ama-(z),-ama-(z),teleological,impos,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,gerek,[CLAUSE] gerek yok,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,yok is negative existential rather than negator. Sometimes interchangeable with var.
+tur,gerek,[CLAUSE] gerek yok,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+tur,gerek,clause + gerek değil,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",sentence-final periphrastic
+tur,lazım,clause + lazım değil,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+tur,lazım,clause + lazım değil,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",sentence-final periphrastic
+tur,lazım,clause + lazım değil,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+tur,mümkün,clause + mümkün,teleological,notNec,1,NONE,none,no,LEXICAL,negation not a separate word (annotator: no),no,none,,
+tur,mümkün,clause + mümkün değil,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+tur,mümkün,clause + mümkün değil,deontic,impos,0,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+tur,mümkün,clause + mümkün değil,epistemic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+tur,şart,şart değil,epistemic,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",değil is glossed as neg.cop.3.pres
+vie,chắc chắn,NEG + chắc chắn,circumstantial,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+vie,chắc chắn,chắc chắn (là) + NEG,epistemic,impos,1,NEC,flavor,no,NEC>NEG,,low,below,,
+vie,có thể,có thể (là) + NEG,epistemic,notNec,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,low,below,,
+vie,cần phải,NEG + cần phải,deontic,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+vie,cần phải,NEG + cần phải,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,high,above,,
+vie,phải,NEG + phải,bouletic,notNec,1,NEC,any-flavor,no,NEG>NEC,,high,above,,
+vie,phải,NEG + phải,deontic,notNec,1,NEC,flavor,no,NEG>NEC,,high,above,,
+vie,thể,NEG + thể,circumstantial,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+vie,thể,NEG + thể,teleological,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+vie,thể,NEG + thể (nào),epistemic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+vie,được.(phép),NEG + được (phép),deontic,impos,1,NONE,none,no,UNDETERMINED,no positive-context judgment for this expression,high,above,,
+yue,... dou,m dou,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Dak,mou dak,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Hoji,m hoji,circumstantial,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Hoji,m hoji,deontic,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Hoji,m hoji,teleological,impos,1,POS,flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Honang,jau honang m,epistemic,notNec,1,POS,flavor,no,POS>NEG,,high,above,"inferred modal over NEG, annotator says above",
+yue,Honang,mou honang,epistemic,impos,1,POS,any-flavor,no,NEG>POS,,low,below,"inferred NEG over modal, annotator says below",
+yue,Jatding,m jatding,circumstantial,notNec,1,NEC,any-flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+yue,Jatding,m jatding,teleological,notNec,1,NEC,flavor,no,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",
+yue,Jinggoi,jinggoi m,epistemic,notNec,1,MIXED,flavor,yes,UNDETERMINED,modal has both necessity and possibility readings in positive contexts,high,above,,
+yue,Jiu,m jatding jiu,teleological,notNec,1,NEC,flavor,yes,NEG>NEC,,low,below,"inferred NEG over modal, annotator says below",both elements required
