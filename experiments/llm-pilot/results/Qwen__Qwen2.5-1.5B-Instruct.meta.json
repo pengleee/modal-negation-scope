@@ -1,0 +1,10 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "items": 91,
+ "seconds": 62.0,
+ "seed": 0,
+ "dtype": null,
+ "device": "mps",
+ "torch": "2.16.0",
+ "transformers": "5.27.1"
+}

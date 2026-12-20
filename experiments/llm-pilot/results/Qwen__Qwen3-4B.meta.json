@@ -1,0 +1,10 @@
+{
+ "model": "Qwen/Qwen3-4B",
+ "items": 91,
+ "seconds": 128.5,
+ "seed": 0,
+ "dtype": null,
+ "device": "mps",
+ "torch": "2.16.0",
+ "transformers": "5.27.1"
+}
