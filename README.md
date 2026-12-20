@@ -70,11 +70,11 @@ python3 -I scripts/gen_lean_data.py data/neg_scope_cells_supplemented.csv ModalN
 - `only_ppi_inverts`：在表层辖域理论下，跟在否定后面的情态要取到否定之上，当且仅当它是正极性的。
 - `ppi_eq_varForce`：语力 `q` 的情态在否定之上，等于对偶语力的情态在否定之下。所以正极性分析和可变语力分析给每个否定句的命题相同，单看被解释的那一格分不出两者。
 - `varForce_surface_both`：可变语力情态在表层辖域下有两种否定意义；正极性情态（固定语力）只有一种（`ppi_reading_unique`）。
-- `dCells_*`：冲突核对 D 类 10 个单元格（7 个形式，5 个必然、5 个可能单元格）都是表层辖域推不出的，正极性和可变语力都能推出。
-- `entries` 与 `entries_fit_free`、`entries_fit_surface`：给 7 个 D 类形式各写一个词项假设（语力、每个语义类别的极性），逐格核对它们覆盖的 21 个判断。自由辖域下 7 个都吻合；表层辖域下 5 个吻合，波斯语 *na-bayad* 和印地语 *nahi … sakta* 不吻合（它们在同一语义类别里两种意义都被接受）。
+- `dCells_*`：冲突核对 D 类 13 个单元格（9 个形式，7 个必然、6 个可能单元格）都是表层辖域推不出的，正极性和可变语力都能推出。其中 7 格所在的“形式×语义类别”两种意义都被接受（`dCells_ambiguous`），是辖域歧义而不是倒置；另外 6 格才是真正需要解释的倒置。
+- `entries` 与 `entries_fit_free`、`entries_fit_surface`：给 9 个 D 类形式各写一个词项假设（语力、每个语义类别的极性），逐格核对它们覆盖的 30 个判断。自由辖域下 9 个都吻合；表层辖域下 5 个吻合，波斯语 *na-bayad*、印地语 *nahi … sakta*、希腊语 *den prepi*、俄语 *ne možet* 不吻合（它们在同一语义类别里两种意义都被接受）。
 - `rus_varForce_overgenerates`：俄语 *ne dolžen* 目的类“不必”被判为不可接受，可变语力（表层辖域）预测可接受，正极性分析预测不可接受。
 - `ambiguousPairs_spec`、`ambiguous_refutes_surface`、`ambiguous_surface_varForce`：数据里有 9 个“形式×语义类别”两种否定意义都被接受（希腊语 *prepi* 两个形式、印地语、波斯语 *na-bayad*、俄语 *ne možet*）；在表层辖域理论下，固定语力的词项推不出这种歧义，必须两种语力都有。
-- `ellPrepi_varForce`、`hinSakta_varForce`：希腊语 *den prepi* 在肯定句里本来就两种语力都有，可变语力在表层辖域下推出它的 4 个单元格；印地语 *sakta* 用可变语力也能拟合，但数据里它在肯定句中从没有必然语力的判断。
+- `ellPrepi_varForce`、`hinSakta_varForce`：希腊语 *den prepi* 的认识类在肯定句里两种语力都有（4 格中 2 格），可变语力在表层辖域下推出它的 4 个单元格；印地语 *sakta* 用可变语力也能拟合，但数据里它在肯定句中从没有必然语力的判断。
 
 ## 数据来源与许可
 

@@ -3,10 +3,12 @@ import ModalNegationScope.Data
 /-!
 # Positive polarity and variable force: negation that precedes a modal and scopes under it
 
-In ten accepted cells of the dataset negation comes before the modal, yet the accepted reading
-puts the modal over negation: Russian *ne dolžen*, Spanish *no deber*, Tagalog *hindi dapat*,
-Khmer *mən treuh* and Persian *na-bayad* 'must not', Persian *ne-…-tavan* 'might not' and Hindi
-*nahi … sakta* 'may not' (class D of `data/conflict_review.csv`). This file gives two accounts of
+In thirteen accepted cells of the dataset negation comes before the modal, yet the accepted
+reading puts the modal over negation: Russian *ne dolžen*, Spanish *no deber*, Tagalog
+*hindi dapat*, Khmer *mən treuh*, Greek *den prepi* and Persian *na-bayad* 'must not', Persian
+*ne-…-tavan* 'might not', Hindi *nahi … sakta* and Russian *ne možet* 'may not' (class D of
+`data/conflict_review.csv`). Seven of the thirteen are in a form and flavor that also accept the
+other reading, so they are scope ambiguity, not inversion; six are not. This file gives two accounts of
 them and proves what each derives.
 
 * **Positive polarity** [iatridou-zeijlstra-2013], [homer-2015]: the modal may not be read in the
@@ -47,11 +49,13 @@ so a form accepted with both negated readings in one flavor refutes the surface 
 * `ModalPolarity.varForce_surface_both`: a variable-force modal at its surface scope under
   negation has both negated readings.
 * `ModalNegationScope.dCells_ppi`, `dCells_varForce`: both accounts derive every class D cell.
-* `ModalNegationScope.entries_fit_free`, `entries_fit_surface`: the seven lexical entries match
+* `ModalNegationScope.entries_fit_free`, `entries_fit_surface`: the nine lexical entries match
   every judged cell of their forms under free scope, and five of them under surface scope.
+* `ModalNegationScope.dCells_ambiguous`: seven of the thirteen class D cells are in a form and
+  flavor accepted with both readings.
 * `ModalNegationScope.rus_varForce_overgenerates`: variable force at the surface scope predicts
   the rejected Russian 'need not' reading.
-* `ModalNegationScope.ambiguous_refutes_surface`: ten form-flavor pairs are accepted with both
+* `ModalNegationScope.ambiguous_refutes_surface`: nine form-flavor pairs are accepted with both
   negated readings, which no polarity derives under the surface theory.
 
 ## References
@@ -197,9 +201,12 @@ def dKeys : List (Lang × String × ModalFlavor × Meaning) :=
    (.hin, "nahi ... sakte/sakti/sakta hai", .deontic, .notNec),
    (.hin, "nahi ... sakte/sakti/sakta hai", .epistemic, .notNec),
    (.hin, "nahi ... sakte/sakti/sakta hai", .teleological, .notNec),
+   (.ell, "den prepi", .deontic, .impos),
    (.khm, "mən treuh", .deontic, .impos),
    (.pes, "ne- ... -tavan-", .epistemic, .notNec),
    (.pes, "na-bayad", .deontic, .impos),
+   (.pes, "na-bayad", .teleological, .impos),
+   (.rus, "ne možet", .circumstantial, .notNec),
    (.rus, "ne dolžen", .circumstantial, .impos),
    (.spa, "no deber", .deontic, .impos),
    (.tgl, "NEG dapat + V", .deontic, .impos)]
@@ -211,19 +218,19 @@ def Cell.isD (c : Cell) : Bool :=
 /-- The class D cells. -/
 def dCells : List Cell := cells.filter Cell.isD
 
-/-- There are ten, all accepted, all flagged as conflicting with the annotated position, all with
+/-- There are thirteen, all accepted, all flagged as conflicting with the annotated position, all with
 the modal over negation; none has weak necessity in its meaning. -/
 theorem dCells_spec :
-    dCells.length = 10 ∧
+    dCells.length = 13 ∧
     dCells.all (fun c => c.accepted && c.conflict && !c.lexical &&
       (c.scope?.map (·.2) == some .modalOver)) = true := by
   decide +kernel
 
-/-- Five of the ten are necessity modals read as *must not*; five are possibility modals read as
-*may not* or *might not*. -/
+/-- Seven of the thirteen are necessity modals read as *must not*; six are possibility modals
+read as *may not* or *might not*. -/
 theorem dCells_forces :
-    (dCells.filter (fun c => c.scope? == some (.universal, .modalOver))).length = 5 ∧
-    (dCells.filter (fun c => c.scope? == some (.existential, .modalOver))).length = 5 := by
+    (dCells.filter (fun c => c.scope? == some (.universal, .modalOver))).length = 7 ∧
+    (dCells.filter (fun c => c.scope? == some (.existential, .modalOver))).length = 6 := by
   decide +kernel
 
 /-- The surface scope does not give the accepted reading of any class D cell: negation precedes
@@ -326,12 +333,25 @@ def hinSakta : Entry :=
     [(.circumstantial, .neutral), (.deontic, .neutral), (.epistemic, .neutral),
      (.teleological, .neutral)]⟩
 
-/-- The seven entries, one for each class D form. -/
-def entries : List Entry := [rusDolzhen, spaDeber, tglDapat, khmTreuh, pesTavan, pesBayad, hinSakta]
+/-- Greek *den prepi* as a necessity modal of fixed force and no polarity, accepted with both
+readings in the deontic and epistemic flavors. -/
+def ellPrepiFixed : Entry :=
+  ⟨.ell, ["den prepi"], [.universal], .negOver, [(.deontic, .neutral), (.epistemic, .neutral)]⟩
 
-/-- The entries speak for 21 judged cells, including all ten class D cells. -/
+/-- Russian *ne možet*: a possibility modal of no polarity, accepted with both readings in the
+circumstantial flavor and as 'cannot' in the others. -/
+def rusMozhet : Entry :=
+  ⟨.rus, ["ne možet"], [.existential], .negOver,
+    [(.circumstantial, .neutral), (.deontic, .neutral), (.epistemic, .neutral),
+     (.teleological, .neutral)]⟩
+
+/-- The nine entries, one for each class D form. -/
+def entries : List Entry :=
+  [rusDolzhen, spaDeber, tglDapat, khmTreuh, pesTavan, pesBayad, hinSakta, ellPrepiFixed, rusMozhet]
+
+/-- The entries speak for 30 judged cells, including all thirteen class D cells. -/
 theorem entries_cover :
-    (entries.map fun e => e.cellsOf.length) = [2, 1, 1, 2, 3, 4, 8] ∧
+    (entries.map fun e => e.cellsOf.length) = [2, 1, 1, 2, 3, 4, 8, 4, 5] ∧
     dCells.all (fun c => entries.any (·.Covers c)) = true := by
   decide +kernel
 
@@ -340,9 +360,11 @@ theorem entries_fit_free : entries.all (·.Fits .free) = true := by
   decide +kernel
 
 /-- Under surface scope the five entries without both readings in one flavor match every judged
-cell they speak for; Persian *na-bayad* and Hindi *nahi … sakta* do not. -/
+cell they speak for; Persian *na-bayad*, Hindi *nahi … sakta*, Greek *den prepi* and Russian
+*ne možet* do not. -/
 theorem entries_fit_surface :
-    (entries.map (·.Fits .surface)) = [true, true, true, true, true, false, false] := by
+    (entries.map (·.Fits .surface)) =
+      [true, true, true, true, true, false, false, false, false] := by
   decide +kernel
 
 /-- Variable force at the surface scope predicts Russian *ne dolžen* to be accepted as 'need not'
@@ -376,6 +398,15 @@ theorem ambiguousPairs_spec :
     ambiguousPairs.length = 9 ∧
     (ambiguousPairs.map fun k => (k.1, k.2.1)).dedup.length = 5 ∧
     (ambiguousPairs.map (·.1)).dedup = [.ell, .hin, .pes, .rus] := by
+  decide +kernel
+
+/-- Seven of the thirteen class D cells are in a form and flavor accepted with both readings
+(Hindi *nahi … sakta* in all four flavors, Persian *na-bayad* teleological, Greek *den prepi*
+deontic, Russian *ne možet* circumstantial); the other six, the five *must not* cells of
+*ne dolžen*, *no deber*, *hindi dapat*, *mən treuh* and deontic *na-bayad* and the *might not* cell
+of *ne-…-tavan*, are not. -/
+theorem dCells_ambiguous :
+    (dCells.filter fun c => Ambiguous c.lang c.formId c.flavor).length = 7 := by
   decide +kernel
 
 /-- A form accepted with both negated readings in one flavor has no lexical entry under the
@@ -421,10 +452,6 @@ theorem ambiguous_surface_varForce (qs : List QuantificationalForce) (π : Modal
 def ellPrepiVar : Entry :=
   ⟨.ell, ["den prepi"], [.universal, .existential], .negOver,
     [(.deontic, .neutral), (.epistemic, .neutral)]⟩
-
-/-- Greek *den prepi* as a necessity modal of fixed force. -/
-def ellPrepiFixed : Entry :=
-  ⟨.ell, ["den prepi"], [.universal], .negOver, [(.deontic, .neutral), (.epistemic, .neutral)]⟩
 
 /-- Hindi *nahi … sakta* as a variable-force modal at its surface scope. -/
 def hinSaktaVar : Entry :=
