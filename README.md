@@ -13,13 +13,18 @@
 | `scripts/recode.py` | 从原始 CSV 生成辖域表，可复现 |
 | `data/neg_scope_cells.csv` | 单元格级辖域表：320 个否定语境单元格，每行一个 |
 | `data/neg_scope_forms.csv` | 形式级辖域表：197 个否定形式，每行一个 |
-| `data/conflict_review.csv` | 53 个辖域与标注位置冲突的单元格逐个核对，附类别和理由 |
+| `data/positive_force_supplement.csv` | 给推不出辖域的单元格补的肯定语力：每个情态词一行，写明语力、置信度、来源和查过哪里 |
+| `data/neg_scope_cells_supplemented.csv` | 单元格级辖域表加补充列（原有各列不变） |
+| `data/conflict_review_supplemented.csv` | 补充后的冲突核对 |
+| `scripts/supplement.py` | 套用补充表并自检，生成上两行的表 |
+| `scripts/hypotheses.py` | 在原始编码和三档补充下分别计算 H1–H3 |
+| `data/conflict_review.csv` | 辖域与标注位置冲突的单元格逐个核对（判断 0 的也列出），附类别和理由 |
 | `scripts/conflict_review.py` | 冲突单元格的人工分类，生成上一行的表 |
 | `ModalNegationScope/Scope.lean` | 辖域的 Lean 定义和定理（建立在 linglib 的 `Semantics/Modality/Claim.lean` 上） |
 | `ModalNegationScope/Data.lean` | 辖域表的 Lean 版本：320 个单元格，由 `scripts/gen_lean_data.py` 生成 |
 | `ModalNegationScope/Hypotheses.lean` | H1–H3 的计数命题，由内核检查 |
 | `ModalNegationScope/Polarity.lean` | 正极性必然情态和可变语力：两种分析的定义、它们对冲突核对 D 类（否定在前、情态在上）各例的推导，以及与数据的逐格核对 |
-| `scripts/gen_lean_data.py` | 从 `data/neg_scope_cells.csv` 生成 `Data.lean` |
+| `scripts/gen_lean_data.py` | 从 `data/neg_scope_cells_supplemented.csv` 生成 `Data.lean`（补充放在单独字段） |
 
 ## 复现
 
@@ -29,6 +34,9 @@
 git clone --depth 1 https://github.com/linglib-community/linglib
 python3 -I scripts/recode.py linglib/Linglib/Data/ForceFlavor/raw data/
 python3 -I scripts/conflict_review.py data/neg_scope_cells.csv data/
+python3 -I scripts/supplement.py linglib/Linglib/Data/ForceFlavor/raw data/neg_scope_cells.csv data/positive_force_supplement.csv data/
+python3 -I scripts/conflict_review.py data/neg_scope_cells_supplemented.csv data/ scope_supplemented
+python3 -I scripts/hypotheses.py data/neg_scope_cells_supplemented.csv
 ```
 
 只用 Python 标准库。
@@ -40,7 +48,7 @@ python3 -I scripts/conflict_review.py data/neg_scope_cells.csv data/
 ```sh
 lake exe cache get   # 下载 mathlib 预编译文件；下载不了时 lake build 会从源码编译
 lake build
-python3 -I scripts/gen_lean_data.py data/neg_scope_cells.csv ModalNegationScope/Data.lean   # 改了辖域表后重新生成
+python3 -I scripts/gen_lean_data.py data/neg_scope_cells_supplemented.csv ModalNegationScope/Data.lean   # 改了辖域表后重新生成
 ```
 
 主要内容：
@@ -51,7 +59,9 @@ python3 -I scripts/gen_lean_data.py data/neg_scope_cells.csv ModalNegationScope/
 - `ModalForce.compl_claim_weakNecessity`：*should* 的否定是另一个量度下的 `◇¬p`（`Claim.lean` 对弱必然没有补集引理）。
 - `budebu_eq`：“不得不”＝否定在可能之上、可能在否定之上，意义是必然。
 - `derived_eq_coded`：表里每个单元格的辖域都等于由 `ofReading` 推出的辖域。
-- `h1_*`、`h2_*`、`h3_*`：三条规律的计数，在全部单元格和去掉 46 个冲突单元格后各算一遍。
+- `h1_*`、`h2_*`、`h3_*`：三条规律的计数，在全部单元格和去掉 50 个冲突单元格后各算一遍。
+- `derived_supp_eq`、`supp_counts`：补充后的辖域与 Python 一致；86 个推不出的单元格里补上高 48、中 24、低 5，未补 9。
+- `supp_high`、`supp_med`、`supp_all`（及 `_clean`）：在三档补充下重算 H1–H3。
 
 `Polarity.lean`（正极性与可变语力）：
 

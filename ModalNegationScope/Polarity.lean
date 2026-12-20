@@ -433,11 +433,12 @@ def hinSaktaVar : Entry :=
      (.teleological, .neutral)]⟩
 
 /-- Greek *den prepi* is accepted with both negated readings in the deontic and epistemic
-flavors, and three of its four cells have a modal with both forces in positive contexts. Variable
-force derives all four at the surface scope; the fixed-force entry needs free scope. -/
+flavors, and two of its four cells (the epistemic ones) have a modal with both forces in positive
+contexts. Variable force derives all four at the surface scope; the fixed-force entry needs free
+scope. -/
 theorem ellPrepi_varForce :
     ellPrepiVar.cellsOf.length = 4 ∧
-    (ellPrepiVar.cellsOf.filter (·.base == .mixed)).length = 3 ∧
+    (ellPrepiVar.cellsOf.filter (·.base == .mixed)).length = 2 ∧
     ellPrepiVar.Fits .surface = true ∧
     ellPrepiFixed.Fits .surface = false ∧
     ellPrepiFixed.Fits .free = true := by
