@@ -261,9 +261,53 @@ Dec 17, 2026 · @Peng Li
 
 **还没做的。**
 
-- 正极性必然情态（PPI）和可变语力的分析：D 类 5 个例子还没写成定理。
+- 正极性必然情态（PPI）和可变语力的分析：已在第二批完成，见第九节。
 - 计划第三节 C 部分的极性许可（否定极性项）还没形式化。
 - linglib 的 `ModalItem` 还没有否定意义字段；按约定没改 linglib，只在本仓库里定义。
 - 102 个推不出辖域的单元格仍是 undetermined，Lean 里原样保留。
 
 **环境说明。** mathlib 的预编译缓存所在网站被工作环境的网络挡住，依赖（约 1450 个文件）是从源码编译的，结果相同，只是慢。
+
+## 九、Lean 形式化（第二批）：正极性与可变语力
+
+D 类 10 个单元格（否定在前、语义上情态在上）两种分析都能推出，而且对这一格给出的命题完全相同；能把两者分开的是同一形式的其他判断，俄语 *ne dolžen* 目前支持正极性。新文件 `ModalNegationScope/Polarity.lean`，提交 1eb4cab，`lake build` 通过，没有 `sorry` 和 `native_decide`。
+
+**定义。**
+
+- `ModalPolarity`：中性、正极性（不能在同句否定的辖域里，如英语 *must*）、负极性（只能在否定之下，如 *need*）。
+- `ScopeTheory`：中性情态只取表层辖域（surface），或两种辖域都可取（free）。
+- `Licenses t surf π s`：在理论 t 下，表层辖域为 surf、极性为 π 的情态能否读成辖域 s；`VarLicenses` 是语力可在一组里选的版本（可变语力）。
+- `Entry`：给一个否定形式写的词项假设，包括语力（一个或两个）、表层辖域、每个语义类别的极性；`Entry.Fits` 逐格核对它覆盖的全部判断（判 1 的要推得出，判 0 的要推不出）。
+
+**证了的定理。**
+
+- `ppi_universal`：正极性必然情态带否定，不论否定在哪，意义都是 □¬p。
+- `only_ppi_inverts`：表层辖域理论下，跟在否定后面的情态读到否定之上，当且仅当它是正极性的。
+- `ppi_eq_varForce`：语力 q 的情态在否定之上 = 对偶语力的情态在否定之下，所以两种分析对每个否定句给出同一命题。
+- `varForce_surface_both`、`ppi_reading_unique`：可变语力在表层辖域下有两种否定意义，固定语力的正极性情态只有一种。
+- `dCells_spec`、`dCells_forces`、`dCells_not_surface`、`dCells_ppi`、`dCells_varForce`：D 类 10 格（5 格必然、5 格可能）都是表层辖域推不出的，正极性和可变语力都能推出。
+- `entries_fit_free`、`entries_fit_surface`：7 个 D 类形式的词项覆盖 21 个判断。自由辖域下 7 个都吻合；表层辖域下 5 个吻合，*na-bayad* 和 *nahi … sakta* 不吻合。
+- `rus_varForce_overgenerates`：*ne dolžen* 目的类“不必”判为 0，可变语力预测可接受，正极性预测不可接受。
+- `ambiguousPairs_spec`、`ambiguous_refutes_surface`、`ambiguous_surface_varForce`：9 个“形式×语义类别”两种否定意义都被接受；表层辖域理论下，这种歧义只有两种语力都有才推得出。
+- `ellPrepi_varForce`：希腊语 *den prepi* 在肯定句里本来就有两种语力，可变语力在表层辖域下推出它的 4 格；固定语力版本要靠自由辖域。`hinSakta_varForce`：印地语 *sakta* 也能用可变语力拟合，但它在肯定句里没有必然语力的判断。
+
+**7 个形式的词项假设。** 极性是从判断里读出来的，不是独立证据；只有一个判断的形式，中性加自由辖域同样吻合。
+
+| 形式 | 语力 | 极性（按语义类别） | 判断数 | 表层辖域下吻合 |
+| --- | --- | --- | --- | --- |
+| 俄语 *ne dolžen* | 必然 | 环境、目的：正极性 | 2 | 是 |
+| 西语 *no deber* | 必然 | 道义：正极性 | 1 | 是 |
+| 他加禄语 *hindi dapat* | 必然 | 道义：正极性 | 1 | 是 |
+| 高棉语 *mən treuh* | 必然 | 道义：正极性；环境：中性 | 2 | 是 |
+| 波斯语 *ne-…-tavan* | 可能 | 认识：正极性；环境、目的：中性 | 3 | 是 |
+| 波斯语 *na-bayad* | 必然 | 道义：正极性；目的：中性；环境：负极性 | 4 | 否 |
+| 印地语 *nahi … sakta* | 可能 | 四类都中性 | 8 | 否 |
+
+**没覆盖的及原因。**
+
+- 俄语 *ne dolžen* 认识类“必须不”判为 0：正极性和中性都预测可接受，词项没有声称这一类。
+- 印地语 *nahi … sakta* 在 D 类里，但它四类都两种意义都被接受，是辖域歧义（或可变语力），不是正极性。
+- 可变语力的肯定句证据只在认识类查过：*dolžen*、*deber* 的认识类可能语力都判为 0，D 类单元格所在的语义类别里没有测过。这条证据还没写进 Lean。
+- 极性许可（第三节 C）和 linglib `ModalItem` 的否定字段仍未做；数据命题依赖三条标准公理（propext、Classical.choice、Quot.sound），来自字符串比较。
+
+参考：Iatridou & Zeijlstra 2013，*Linguistic Inquiry* 44(4)；Homer 2015，*Semantics and Pragmatics* 8(4)。
