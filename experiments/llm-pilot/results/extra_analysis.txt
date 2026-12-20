@@ -1,0 +1,20 @@
+surface-order baseline agrees with target: 60/91
+  NEG>POS judgment 1: 24/35
+  NEG>NEC judgment 1: 20/30
+  POS>NEG judgment 1: 8/11
+  NEC>NEG judgment 1: 3/7
+yes/no always-yes baseline: 83/91
+
+Qwen/Qwen2.5-1.5B-Instruct
+  undecided (|P-0.5|<0.05): 11; agreement on decided items: 58/80
+  model agrees with surface-order baseline: 56/91
+  model agrees with negation-wide baseline: 56/91
+  on items where surface order misleads: 20/31
+  low-confidence sentences: 8/11
+
+Qwen/Qwen3-4B
+  undecided (|P-0.5|<0.05): 11; agreement on decided items: 74/80
+  model agrees with surface-order baseline: 59/91
+  model agrees with negation-wide baseline: 71/91
+  on items where surface order misleads: 25/31
+  low-confidence sentences: 7/11

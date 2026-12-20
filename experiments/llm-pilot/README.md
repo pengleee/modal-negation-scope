@@ -34,4 +34,15 @@ python3 analyze.py items.jsonl results/        # 写 results/summary.md
 
 ## 结果
 
-见 `results/summary.md` 和研究计划第九节。
+在 Tarchom（MacBook，Apple GPU）上跑，提交 d0f6e19。完整表格见 `results/summary.md`，补充分析（表层语序基线、无偏好题、总答“是”基线）见 `results/extra_analysis.txt`（由 `analyze_extra.py` 生成），讨论见研究计划第十一节。
+
+| 组别 | 题数 | Qwen2.5-1.5B | Qwen3-4B | 否定在上基线 | 表层语序基线 |
+| --- | --- | --- | --- | --- | --- |
+| 全部 | 91 | 65 | 78 | 68 | 60 |
+| POS>NEG，判 1 | 11 | 10 | 10 | 0 | 8 |
+| NEC>NEG，判 1 | 7 | 1 | 3 | 0 | 3 |
+
+- Qwen3-4B 高于两个基线，多出来的主要在“可能在否定之上”；“必然在否定之上”只对 3/7（俄语 *ne dolžen* 读成“不必”）。
+- 是/否任务几乎全答“是”，总答“是”就有 83/91，这个任务现在没有信息量。
+- Qwen2.5-1.5B 有明显位置偏好（只 35% 选第一个选项），环境类只对 7/21。
+- 数据修正后这 9 种语言多出 5 个可推辖域的单元格，这次没跑（`build_items.py` 重新生成会得到 96 题）。
