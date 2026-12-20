@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Write ModalNegationScope/Data.lean from data/neg_scope_cells.csv.
+"""Write ModalNegationScope/Data.lean from data/neg_scope_cells_supplemented.csv.
 
-    python3 -I scripts/gen_lean_data.py data/neg_scope_cells.csv ModalNegationScope/Data.lean
+    python3 -I scripts/gen_lean_data.py data/neg_scope_cells_supplemented.csv ModalNegationScope/Data.lean
 
 The Lean file stores each cell's inputs (base force, negated meaning, lexical negation) and
-the scope the Python recode gave it; `Data.lean` proves that Lean derives the same scope.
+the scope the Python recode gave it; `Data.lean` proves that Lean derives the same scope. It
+also stores the supplement (data/positive_force_supplement.csv, applied by
+scripts/supplement.py) in separate fields, so the original coding is unchanged, and proves
+that Lean derives the supplemented scope too.
 """
 import csv, sys
 
@@ -16,6 +19,8 @@ FLAVOR = {'epistemic': '.epistemic', 'deontic': '.deontic', 'teleological': '.te
           'bouletic': '.bouletic', 'circumstantial': '.circumstantial'}
 MEANING = {'notNec': '.notNec', 'impos': '.impos', 'notWeakNec': '.notWeakNec'}
 BASE = {'NEC': '.nec', 'POS': '.pos', 'MIXED': '.mixed', 'NONE': '.none'}
+SUPP = {'': '.none', 'NEC': '.nec', 'POS': '.pos', 'LEXICAL': '.lexical', 'UNRESOLVED': '.unresolved'}
+CONF = {'': 0, 'high': 1, 'medium': 2, 'low': 3}
 CODED = {'NEG>POS': '.negOverPos', 'NEG>NEC': '.negOverNec', 'POS>NEG': '.posOverNeg',
          'NEC>NEG': '.necOverNeg', 'LEXICAL': '.lexical', 'UNDETERMINED': '.undetermined'}
 
@@ -40,6 +45,13 @@ force the expression has in positive contexts, whether that includes weak necess
 negation is lexical, whether the annotated position conflicts with the derived scope, and the
 scope the Python recode gave the cell. `Cell.derived` computes the scope from the inputs with
 `Scope.ofReading`, and `derived_eq_coded` checks it against the recode.
+
+For the cells the recode left undetermined, the supplement fields hold the base force filled in
+from related forms of the dataset, its notes, linglib or dictionaries
+(`data/positive_force_supplement.csv`), with a confidence of 1 (high), 2 (medium) or 3 (low),
+and 0 where nothing was filled in. `Cell.withSupp k` is the cell with the supplement applied up
+to confidence `k`, and `derived_supp_eq` checks its derived scope against the Python
+supplement.
 
 Source: Uegaki, Mucha, Engels, Hannon and Whibley, *Cross-linguistic Dataset of Force-Flavor
 Combinations in Modal Elements*, University of Edinburgh, https://doi.org/10.7488/ds/8104,
@@ -94,6 +106,16 @@ inductive Coded where
   | undetermined
   deriving DecidableEq, Repr
 
+/-- The base filled in for an undetermined cell: none (the cell was determined), a force,
+lexical negation, or left unresolved. -/
+inductive Supp where
+  | none
+  | nec
+  | pos
+  | lexical
+  | unresolved
+  deriving DecidableEq, Repr
+
 /-- One negative cell. -/
 structure Cell where
   lang : Lang
@@ -108,6 +130,16 @@ structure Cell where
   lexical : Bool
   conflict : Bool
   coded : Coded
+  /-- Whether `weakNec` is known: false only for a supplemented cell whose base comes from a
+  gloss, where nothing says whether the expression also has weak necessity. -/
+  wnKnown : Bool := true
+  supp : Supp := .none
+  /-- 1 high, 2 medium, 3 low; 0 when nothing was filled in. -/
+  confidence : Nat := 0
+  weakNecSupp : Bool := false
+  wnKnownSupp : Bool := true
+  conflictSupp : Bool := false
+  codedSupp : Coded := .undetermined
   deriving Repr
 
 /-- The force and scope of a cell, when its negation is not lexical and its base has a
@@ -126,21 +158,67 @@ def Cell.derived (c : Cell) : Coded :=
     | some (.universal, .modalOver) => .necOverNeg
     | Option.none => .undetermined
 
+/-- The cell with the supplement applied when its confidence is at most `k`. -/
+def Cell.withSupp (k : Nat) (c : Cell) : Cell :=
+  if c.confidence == 0 || k < c.confidence then c
+  else match c.supp with
+    | Supp.nec =>
+      { c with base := Base.nec, weakNec := c.weakNecSupp, wnKnown := c.wnKnownSupp, conflict := c.conflictSupp }
+    | Supp.pos =>
+      { c with base := Base.pos, weakNec := c.weakNecSupp, wnKnown := c.wnKnownSupp, conflict := c.conflictSupp }
+    | Supp.lexical => { c with lexical := true, conflict := c.conflictSupp }
+    | Supp.none => c
+    | Supp.unresolved => c
+
 /-- The 320 cells. -/
 def cells : List Cell := [
 ''')
 rows = []
 for c in cells:
-    rows.append('  {{ lang := .{}, formId := {}, form := {}, flavor := {}, meaning := {}, accepted := {},\n    base := {}, weakNec := {}, lexical := {}, conflict := {}, coded := {} }}'.format(
+    row = '  {{ lang := .{}, formId := {}, form := {}, flavor := {}, meaning := {}, accepted := {},\n    base := {}, weakNec := {}, lexical := {}, conflict := {}, coded := {}'.format(
         c['iso'], fid[(c['iso'], c['expression'], c['full_form'])], lstr(c['full_form']),
         FLAVOR[c['flavor']], MEANING[c['negated_meaning']], b(c['judgment'] == '1'),
         BASE[c['base_force']], b(c['positive_weak_necessity'] == 'yes'),
-        b(c['inferred_scope'] == 'LEXICAL'), b(bool(c['conflict'])), CODED[c['inferred_scope']]))
+        b(c['inferred_scope'] == 'LEXICAL'), b(bool(c['conflict'])), CODED[c['inferred_scope']])
+    if c['supplied_base']:
+        wn = c['weak_nec_supplemented']
+        row += ',\n    supp := {}, confidence := {}, weakNecSupp := {}, wnKnownSupp := {}, conflictSupp := {}, codedSupp := {}'.format(
+            SUPP[c['supplied_base']], CONF[c['supplement_confidence']], b(wn == 'yes'),
+            b(wn in ('yes', 'no')), b(bool(c['conflict_supplemented'])), CODED[c['scope_supplemented']])
+    else:
+        row += ',\n    conflictSupp := {}, codedSupp := {}'.format(
+            b(bool(c['conflict_supplemented'])), CODED[c['scope_supplemented']])
+    rows.append(row + ' }')
 w(',\n'.join(rows) + ']\n\n')
+n_und = sum(c['inferred_scope'] == 'UNDETERMINED' for c in cells)
+n_high = sum(c['supplement_confidence'] == 'high' for c in cells)
+n_med = sum(c['supplement_confidence'] == 'medium' for c in cells)
+n_low = sum(c['supplement_confidence'] == 'low' for c in cells)
+n_unres = sum(c['supplied_base'] == 'UNRESOLVED' for c in cells)
 w(f'''theorem cells_length : cells.length = {len(cells)} := by decide +kernel
 
 /-- Lean derives the scope the recode gave every cell. -/
 theorem derived_eq_coded : cells.all (fun c => c.derived == c.coded) = true := by decide +kernel
+
+/-- With the whole supplement applied, Lean derives the scope the Python supplement gave every
+cell. -/
+theorem derived_supp_eq : cells.all (fun c => (c.withSupp 3).derived == c.codedSupp) = true := by
+  decide +kernel
+
+/-- The supplement touches only undetermined cells. -/
+theorem supp_only_undetermined :
+    cells.all (fun c => c.supp == .none || c.coded == .undetermined) = true := by
+  decide +kernel
+
+/-- Of the {n_und} undetermined cells, {n_high} are filled in with high confidence, {n_med} with
+medium, {n_low} with low, and {n_unres} are left unresolved. -/
+theorem supp_counts :
+    (cells.filter (·.coded == .undetermined)).length = {n_und} ∧
+    (cells.filter (·.confidence == 1)).length = {n_high} ∧
+    (cells.filter (·.confidence == 2)).length = {n_med} ∧
+    (cells.filter (·.confidence == 3)).length = {n_low} ∧
+    (cells.filter (·.supp == .unresolved)).length = {n_unres} := by
+  decide +kernel
 
 end ModalNegationScope
 ''')
