@@ -18,6 +18,7 @@
 | `ModalNegationScope/Scope.lean` | 辖域的 Lean 定义和定理（建立在 linglib 的 `Semantics/Modality/Claim.lean` 上） |
 | `ModalNegationScope/Data.lean` | 辖域表的 Lean 版本：320 个单元格，由 `scripts/gen_lean_data.py` 生成 |
 | `ModalNegationScope/Hypotheses.lean` | H1–H3 的计数命题，由内核检查 |
+| `ModalNegationScope/Polarity.lean` | 正极性必然情态和可变语力：两种分析的定义、它们对冲突核对 D 类（否定在前、情态在上）各例的推导，以及与数据的逐格核对 |
 | `scripts/gen_lean_data.py` | 从 `data/neg_scope_cells.csv` 生成 `Data.lean` |
 
 ## 复现
@@ -34,7 +35,7 @@ python3 -I scripts/conflict_review.py data/neg_scope_cells.csv data/
 
 ## Lean 形式化
 
-`ModalNegationScope` 是依赖 linglib 的 Lean 4 项目，linglib 固定在提交 `1eb2b06383a66749f112237153e8064da69a2694`（含 PR #7027），工具链 `leanprover/lean4:v4.36.0`。全部定理无 `sorry`；计数命题用 `decide +kernel` 证明，不依赖任何公理。
+`ModalNegationScope` 是依赖 linglib 的 Lean 4 项目，linglib 固定在提交 `1eb2b06383a66749f112237153e8064da69a2694`（含 PR #7027），工具链 `leanprover/lean4:v4.36.0`。全部定理无 `sorry`，不用 `native_decide`；H1–H3 的计数命题用 `decide +kernel` 证明，不依赖任何公理；`Polarity.lean` 里涉及形式字符串比较的数据命题依赖 Lean 的三条标准公理（`propext`、`Classical.choice`、`Quot.sound`）。
 
 ```sh
 lake exe cache get   # 下载 mathlib 预编译文件；下载不了时 lake build 会从源码编译
@@ -51,6 +52,19 @@ python3 -I scripts/gen_lean_data.py data/neg_scope_cells.csv ModalNegationScope/
 - `budebu_eq`：“不得不”＝否定在可能之上、可能在否定之上，意义是必然。
 - `derived_eq_coded`：表里每个单元格的辖域都等于由 `ofReading` 推出的辖域。
 - `h1_*`、`h2_*`、`h3_*`：三条规律的计数，在全部单元格和去掉 46 个冲突单元格后各算一遍。
+
+`Polarity.lean`（正极性与可变语力）：
+
+- `ModalPolarity`（中性、正极性、负极性）和 `ScopeTheory`（中性情态只取表层辖域，或两种辖域都可取）。
+- `ppi_universal`：正极性必然情态带否定，不论否定在哪，意义都是 `□¬p`（must not）。
+- `only_ppi_inverts`：在表层辖域理论下，跟在否定后面的情态要取到否定之上，当且仅当它是正极性的。
+- `ppi_eq_varForce`：语力 `q` 的情态在否定之上，等于对偶语力的情态在否定之下。所以正极性分析和可变语力分析给每个否定句的命题相同，单看被解释的那一格分不出两者。
+- `varForce_surface_both`：可变语力情态在表层辖域下有两种否定意义；正极性情态（固定语力）只有一种（`ppi_reading_unique`）。
+- `dCells_*`：冲突核对 D 类 10 个单元格（7 个形式，5 个必然、5 个可能单元格）都是表层辖域推不出的，正极性和可变语力都能推出。
+- `entries` 与 `entries_fit_free`、`entries_fit_surface`：给 7 个 D 类形式各写一个词项假设（语力、每个语义类别的极性），逐格核对它们覆盖的 21 个判断。自由辖域下 7 个都吻合；表层辖域下 5 个吻合，波斯语 *na-bayad* 和印地语 *nahi … sakta* 不吻合（它们在同一语义类别里两种意义都被接受）。
+- `rus_varForce_overgenerates`：俄语 *ne dolžen* 目的类“不必”被判为不可接受，可变语力（表层辖域）预测可接受，正极性分析预测不可接受。
+- `ambiguousPairs_spec`、`ambiguous_refutes_surface`、`ambiguous_surface_varForce`：数据里有 9 个“形式×语义类别”两种否定意义都被接受（希腊语 *prepi* 两个形式、印地语、波斯语 *na-bayad*、俄语 *ne možet*）；在表层辖域理论下，固定语力的词项推不出这种歧义，必须两种语力都有。
+- `ellPrepi_varForce`、`hinSakta_varForce`：希腊语 *den prepi* 在肯定句里本来就两种语力都有，可变语力在表层辖域下推出它的 4 个单元格；印地语 *sakta* 用可变语力也能拟合，但数据里它在肯定句中从没有必然语力的判断。
 
 ## 数据来源与许可
 

@@ -1,3 +1,4 @@
 import ModalNegationScope.Scope
 import ModalNegationScope.Data
 import ModalNegationScope.Hypotheses
+import ModalNegationScope.Polarity
