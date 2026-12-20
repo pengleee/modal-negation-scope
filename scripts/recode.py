@@ -14,6 +14,9 @@ Coding rules
    contexts, first for the same flavor; if none there, over all flavors.
    strong / weak necessity -> NEC; weak -> POS. A set with both -> MIXED; empty -> NONE.
    base_source says which (flavor / any-flavor / none).
+   (Until 2026-12-20 this step read the force set with set.pop(), which emptied it, so a
+   later cell of the same expression could fall back to any-flavor or to NONE; 16 cells were
+   wrongly UNDETERMINED and 12 had the wrong base_source. No determined scope was affected.)
 3. Inferred scope (semantic): NEC+notNec -> NEG>NEC; NEC+impos -> NEC>NEG;
    POS+impos -> NEG>POS; POS+notNec -> POS>NEG.
 4. Lexical negation: syntactically_negated == 'no' -> scope LEXICAL (negation not a
@@ -70,7 +73,7 @@ def base(k, flavor):
         s, src = pos_any.get(k, set()), 'any-flavor'
         if not s:
             return 'NONE', 'none'
-    return (s.pop() if len(s) == 1 else 'MIXED'), src
+    return (next(iter(s)) if len(s) == 1 else 'MIXED'), src
 
 out_rows = []
 for r in rows:

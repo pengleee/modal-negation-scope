@@ -2,6 +2,7 @@ iso,expression,full_form,flavor,negated_meaning,judgment,inferred_scope,annotato
 aka,ɛsɛsɛ,ɛnsɛsɛ,deontic,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
 aka,ɛsɛsɛ,ɛnsɛsɛ,epistemic,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
 aka,ɛsɛsɛ,ɛnsɛsɛ,teleological,notNec,1,NEG>NEC,low,F,"note: ""hard to tell ... seems like the negation scopes lower"", but the accepted reading is non-necessity (negation over the modal)"
+ell,prepi,den prepi,deontic,impos,1,NEC>NEG,high,D,"den precedes prepi (surface high) with the reading ""must not"" (modal over negation)"
 hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,circumstantial,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
 hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,deontic,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
 hin,sakte/sakti/sakta hai,nahi ... sakte/sakti/sakta hai,epistemic,notNec,1,POS>NEG,high,D,"nahi precedes the verb + sakta (surface high); the accepted reading is ""may not"" (modal over negation); the same form also gives ""cannot"" in another flavor"
@@ -17,6 +18,7 @@ jpn,temo ii,negation + temo ii,teleological,notNec,1,POS>NEG,high,B,"negation is
 khm,treuv,mən treuh,deontic,impos,1,NEC>NEG,high,D,"negation precedes the necessity modal but the reading is ""must not"" (modal over negation)"
 kor,-to + toy-,(none given),deontic,notNec,1,POS>NEG,high,B,negation is on the embedded verb before -to toy- (labelled high) but sits inside the modal's complement
 kor,-to + toy-,NEG-to toyn-ta,teleological,notNec,1,POS>NEG,high,B,negation is on the embedded verb before -to toy- (labelled high) but sits inside the modal's complement
+nld,kan/kunnen,kan/kunnen niet,epistemic,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
 nld,kan/kunnen,kun/kunnen niet,circumstantial,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
 nld,mag,mag niet,deontic,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
 nld,mag,mag niet,teleological,impos,1,NEG>POS,low,B,V2: niet follows the finite modal in linear order (labelled low) but scopes over it
@@ -27,9 +29,11 @@ nld,moet/moeten,moet niet,teleological,notNec,1,NEG>NEC,low,E,"note: with stress
 pes,-tavan-,ne- ... -tavan-,epistemic,notNec,1,POS>NEG,high,D,"negation prefix on the modal (surface high) with the reading ""might not"" (modal over negation)"
 pes,bayad,na-bayad,circumstantial,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
 pes,bayad,na-bayad,deontic,impos,1,NEC>NEG,high,D,"negation prefix on bayad (surface high) with the reading ""must not""; the note itself says ""bayad embedding a negation"""
+pes,bayad,na-bayad,teleological,impos,1,NEC>NEG,high,D,"negation prefix on bayad (surface high) with the reading ""must not""; the note itself says ""bayad embedding a negation"""
 pes,emkan,emkan na-,epistemic,impos,1,NEG>POS,low,B,"negation is on the light verb after emkan: last in linear order, labelled low, but scopes over the modal"
 rus,dolžen,ne dolžen,circumstantial,impos,1,NEC>NEG,high,D,"ne precedes dolžen (surface high) with the reading ""must not / should not"""
 rus,dolžen,ne dolžen,epistemic,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
+rus,možet,ne možet,circumstantial,notNec,1,POS>NEG,high,D,"ne precedes možet (surface high) with the reading ""may not"" (modal over negation)"
 rus,možno,ne mozno,teleological,impos,0,NEC>NEG,high,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
 rus,vozmožno,vozmožno net,epistemic,impos,0,NEG>POS,low,A,"rejected cell: the form cannot carry this scope, so its annotated position is not evidence against it"
 spa,deber,no deber,deontic,impos,1,NEC>NEG,high,D,"no precedes deber (surface high) with the reading ""must not"""

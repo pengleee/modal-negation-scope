@@ -3,6 +3,12 @@
 high/low position disagree (old rule, judgment 0 included).
 
     python3 -I conflict_review.py <neg_scope_cells.csv> <out dir>
+    python3 -I conflict_review.py <neg_scope_cells_supplemented.csv> <out dir> scope_supplemented
+
+The second form reviews the conflicts under the supplemented scopes and writes
+conflict_review_supplemented.csv. Entries added on 2026-12-20 cover the forms that became
+determined when the recode bug was fixed (ell den prepi, nld kan/kunnen niet, rus ne možet)
+or that the supplement filled in.
 
 Categories (assigned by hand, per form; reasons in REVIEW below):
   A rule      rejected cell; comparing it with the form's position was a coding-rule error
@@ -32,6 +38,15 @@ REVIEW = {
  ('nld','kun/kunnen niet'): ('B', 'V2: niet follows the finite modal in linear order (labelled low) but scopes over it'),
  ('nld','mag niet'): ('B', 'V2: niet follows the finite modal in linear order (labelled low) but scopes over it'),
  ('nld','moet niet'): ('E', 'note: with stress on moet, negation can scope over the modal; the low label is the unstressed reading "must not"'),
+ ('ell','den prepi'): ('D', 'den precedes prepi (surface high) with the reading "must not" (modal over negation)'),
+ ('jpn','tashika + negation'): ('B', 'negation follows tashika; same head-final pattern'),
+ ('jpn','wake-(ga) + negation'): ('B', 'negation (nai) follows wake-ga; same head-final pattern'),
+ ('nld','kan/kunnen niet'): ('B', 'V2: niet follows the finite modal in linear order (labelled low) but scopes over it'),
+ ('nld','kun geen/niet'): ('B', 'V2: niet/geen follows the finite modal in linear order (labelled low) but scopes over it'),
+ ('nld','mogen niet'): ('B', 'niet follows the modal in linear order (labelled low) but scopes over it'),
+ ('pes','momken ... hatmi nist'): ('B', 'the negative copula nist follows hatmi: last in linear order, labelled low, but the higher head'),
+ ('pes','momken n-ist'): ('B', 'the negative copula n-ist follows momken: last in linear order, labelled low, but the higher head'),
+ ('rus','ne možet'): ('D', 'ne precedes možet (surface high) with the reading "may not" (modal over negation)'),
  ('pes','ne- ... -tavan-'): ('D', 'negation prefix on the modal (surface high) with the reading "might not" (modal over negation)'),
  ('pes','na-bayad'): ('D', 'negation prefix on bayad (surface high) with the reading "must not"; the note itself says "bayad embedding a negation"'),
  ('pes','emkan na-'): ('B', 'negation is on the light verb after emkan: last in linear order, labelled low, but scopes over the modal'),
@@ -48,9 +63,11 @@ REVIEW = {
 INVERTED = {'yue'}
 
 cells = list(csv.DictReader(open(sys.argv[1], encoding='utf-8')))
+scope_col = sys.argv[3] if len(sys.argv) > 3 else 'inferred_scope'
+extra = ('supplement_confidence',) if scope_col != 'inferred_scope' else ()
 out = []
 for r in cells:
-    sc, an = r['inferred_scope'], r['annotator_position']
+    sc, an = r[scope_col], r['annotator_position']
     old = (sc.startswith('NEG>') and an == 'below') or (sc in ('NEC>NEG', 'POS>NEG') and an == 'above')
     if not old:
         continue
@@ -62,10 +79,12 @@ for r in cells:
     else:
         cat, why = REVIEW[k]
     out.append({c: r[c] for c in ('iso', 'expression', 'full_form', 'flavor', 'negated_meaning',
-                                  'judgment', 'inferred_scope', 'annotator_raw')} | {'category': cat, 'reason': why})
+                                  'judgment')} | {scope_col: sc, 'annotator_raw': r['annotator_raw']}
+               | {c: r[c] for c in extra} | {'category': cat, 'reason': why})
 cols = list(out[0])
 os.makedirs(sys.argv[2], exist_ok=True)
-with open(os.path.join(sys.argv[2], 'conflict_review.csv'), 'w', encoding='utf-8', newline='') as fh:
+name = 'conflict_review.csv' if scope_col == 'inferred_scope' else 'conflict_review_supplemented.csv'
+with open(os.path.join(sys.argv[2], name), 'w', encoding='utf-8', newline='') as fh:
     w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); w.writerows(out)
 print(len(out), collections.Counter(o['category'] for o in out))
 print({c: sorted({o['iso'] for o in out if o['category'] == c}) for c in 'ABCDEF'})
