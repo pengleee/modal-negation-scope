@@ -1,0 +1,11 @@
+﻿row,sentence,meaning_in_english,natural,better_version,rules_not_required,rules_forbidden,goal_not_needed,goal_ruled_out,comments
+spa-01,No debes pagar en efectivo.,"modal + negation, about: you pay in cash",,,,,,,
+spa-02,No tienes que pagar en efectivo.,"modal + negation, about: you pay in cash",,,,,,,
+spa-03,No debes rellenar el formulario a mano.,"modal + negation, about: you fill in the form by hand",,,,,,,
+spa-04,No tienes que rellenar el formulario a mano.,"modal + negation, about: you fill in the form by hand",,,,,,,
+spa-05,No debes venir en persona.,"modal + negation, about: you come in person",,,,,,,
+spa-06,No tienes que venir en persona.,"modal + negation, about: you come in person",,,,,,,
+spa-07,No debes llevar traje.,"modal + negation, about: you wear a suit",,,,,,,
+spa-08,No tienes que llevar traje.,"modal + negation, about: you wear a suit",,,,,,,
+spa-09,No debes tomar el tren.,"modal + negation, about: you take the train",,,,,,,
+spa-10,No tienes que tomar el tren.,"modal + negation, about: you take the train",,,,,,,

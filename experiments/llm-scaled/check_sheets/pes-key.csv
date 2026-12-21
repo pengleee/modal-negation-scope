@@ -1,0 +1,11 @@
+row,form_id,prop
+pes-01,lazem_nist,cash
+pes-02,nabayad,cash
+pes-03,lazem_nist,hand
+pes-04,nabayad,hand
+pes-05,lazem_nist,person
+pes-06,nabayad,person
+pes-07,lazem_nist,suit
+pes-08,nabayad,suit
+pes-09,lazem_nist,train
+pes-10,nabayad,train

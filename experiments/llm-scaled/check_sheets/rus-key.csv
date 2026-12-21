@@ -1,0 +1,11 @@
+row,form_id,prop
+rus-01,ne_dolzhen,cash
+rus-02,ne_nado,cash
+rus-03,ne_dolzhen,hand
+rus-04,ne_nado,hand
+rus-05,ne_dolzhen,person
+rus-06,ne_nado,person
+rus-07,ne_dolzhen,suit
+rus-08,ne_nado,suit
+rus-09,ne_dolzhen,train
+rus-10,ne_nado,train

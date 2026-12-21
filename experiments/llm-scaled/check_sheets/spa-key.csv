@@ -1,0 +1,11 @@
+row,form_id,prop
+spa-01,no_deber,cash
+spa-02,no_tener_que,cash
+spa-03,no_deber,hand
+spa-04,no_tener_que,hand
+spa-05,no_deber,person
+spa-06,no_tener_que,person
+spa-07,no_deber,suit
+spa-08,no_tener_que,suit
+spa-09,no_deber,train
+spa-10,no_tener_que,train

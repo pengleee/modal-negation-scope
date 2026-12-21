@@ -1,0 +1,16 @@
+row,form_id,prop
+nld-01,hoeft_niet,cash
+nld-02,moet_niet,cash
+nld-03,zou_niet_moeten,cash
+nld-04,hoeft_niet,hand
+nld-05,moet_niet,hand
+nld-06,zou_niet_moeten,hand
+nld-07,hoeft_niet,person
+nld-08,moet_niet,person
+nld-09,zou_niet_moeten,person
+nld-10,hoeft_niet,suit
+nld-11,moet_niet,suit
+nld-12,zou_niet_moeten,suit
+nld-13,hoeft_niet,train
+nld-14,moet_niet,train
+nld-15,zou_niet_moeten,train

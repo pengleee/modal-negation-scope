@@ -1,0 +1,11 @@
+﻿row,sentence,meaning_in_english,natural,better_version,rules_not_required,rules_forbidden,goal_not_needed,goal_ruled_out,comments
+jpn-01,現金で払うべきではない。,"modal + negation, about: you pay in cash",,,,,,,
+jpn-02,現金で払わなくてもいい。,"modal + negation, about: you pay in cash",,,,,,,
+jpn-03,用紙を手書きで記入するべきではない。,"modal + negation, about: you fill in the form by hand",,,,,,,
+jpn-04,用紙を手書きで記入しなくてもいい。,"modal + negation, about: you fill in the form by hand",,,,,,,
+jpn-05,直接来るべきではない。,"modal + negation, about: you come in person",,,,,,,
+jpn-06,直接来なくてもいい。,"modal + negation, about: you come in person",,,,,,,
+jpn-07,スーツを着るべきではない。,"modal + negation, about: you wear a suit",,,,,,,
+jpn-08,スーツを着なくてもいい。,"modal + negation, about: you wear a suit",,,,,,,
+jpn-09,電車で行くべきではない。,"modal + negation, about: you take the train",,,,,,,
+jpn-10,電車で行かなくてもいい。,"modal + negation, about: you take the train",,,,,,,

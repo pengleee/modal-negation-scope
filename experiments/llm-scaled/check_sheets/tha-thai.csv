@@ -1,0 +1,11 @@
+﻿row,sentence,meaning_in_english,natural,better_version,rules_not_required,rules_forbidden,goal_not_needed,goal_ruled_out,comments
+tha-01,คุณต้องไม่จ่ายเป็นเงินสด,"modal + negation, about: you pay in cash",,,,,,,
+tha-02,คุณไม่ต้องจ่ายเป็นเงินสด,"modal + negation, about: you pay in cash",,,,,,,
+tha-03,คุณต้องไม่กรอกแบบฟอร์มด้วยลายมือ,"modal + negation, about: you fill in the form by hand",,,,,,,
+tha-04,คุณไม่ต้องกรอกแบบฟอร์มด้วยลายมือ,"modal + negation, about: you fill in the form by hand",,,,,,,
+tha-05,คุณต้องไม่มาด้วยตัวเอง,"modal + negation, about: you come in person",,,,,,,
+tha-06,คุณไม่ต้องมาด้วยตัวเอง,"modal + negation, about: you come in person",,,,,,,
+tha-07,คุณต้องไม่ใส่สูท,"modal + negation, about: you wear a suit",,,,,,,
+tha-08,คุณไม่ต้องใส่สูท,"modal + negation, about: you wear a suit",,,,,,,
+tha-09,คุณต้องไม่นั่งรถไฟไป,"modal + negation, about: you take the train",,,,,,,
+tha-10,คุณไม่ต้องนั่งรถไฟไป,"modal + negation, about: you take the train",,,,,,,

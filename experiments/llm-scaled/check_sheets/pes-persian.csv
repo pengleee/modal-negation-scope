@@ -1,0 +1,11 @@
+﻿row,sentence,meaning_in_english,natural,better_version,rules_not_required,rules_forbidden,goal_not_needed,goal_ruled_out,comments
+pes-01,لازم نیست نقدی پرداخت کنی.,"modal + negation, about: you pay in cash",,,,,,,
+pes-02,نباید نقدی پرداخت کنی.,"modal + negation, about: you pay in cash",,,,,,,
+pes-03,لازم نیست فرم را با دست پر کنی.,"modal + negation, about: you fill in the form by hand",,,,,,,
+pes-04,نباید فرم را با دست پر کنی.,"modal + negation, about: you fill in the form by hand",,,,,,,
+pes-05,لازم نیست حضوری بیایی.,"modal + negation, about: you come in person",,,,,,,
+pes-06,نباید حضوری بیایی.,"modal + negation, about: you come in person",,,,,,,
+pes-07,لازم نیست کت‌وشلوار بپوشی.,"modal + negation, about: you wear a suit",,,,,,,
+pes-08,نباید کت‌وشلوار بپوشی.,"modal + negation, about: you wear a suit",,,,,,,
+pes-09,لازم نیست با قطار بروی.,"modal + negation, about: you take the train",,,,,,,
+pes-10,نباید با قطار بروی.,"modal + negation, about: you take the train",,,,,,,
