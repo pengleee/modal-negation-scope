@@ -2,6 +2,10 @@
 
 [English](README.md) · 中文（第二工作语言；以英文版为准）
 
+> **状态：进行中。** 这里的内容都没有经过同行评审。`experiments/` 里的例句全部由 AI 模型（Claude）写成，还没经母语者核对，泰语例句把握最低。正极性语力补充里有 24 个中置信度、5 个低置信度的值。原数据集每种语言只调查了一位发音人。大模型试跑只用了两个小模型，结果是初步的；扩大规模的测试还没跑。
+>
+> **西班牙语、俄语、荷兰语、日语、泰语或波斯语的母语者：** 欢迎帮忙核对 10 到 15 个短句，见 [CONTRIBUTING.md](CONTRIBUTING.md)（英文）。
+
 研究问题：跨语言地看，情态词和否定谁在上面（辖域更宽）？哪些情态（必然/可能，认识/道义/目的/环境）倾向在否定之上，哪些在否定之下？
 
 这个仓库放这项研究的工作文件：研究计划、重编码脚本、按否定形式整理的辖域表和编码说明。
@@ -82,13 +86,18 @@ python3 -I scripts/gen_lean_data.py data/neg_scope_cells_supplemented.csv ModalN
 
 ## 数据来源与许可
 
-`data/` 下的表由以下数据集改编（重编码，加入了推断的辖域列和标注冲突标记）：
+`data/` 下的表由 Cross-linguistic Dataset of Force-Flavor Combinations in Modal Elements（release 1.1.0）改编（重编码，加入了推断的辖域列和标注冲突标记）。引用时请同时引用：
+
+> Uegaki, Wataru, Anne Mucha, James Engels, Ella Hannon & Fred Whibley. 2025. Cross-linguistic dataset of force-flavor combinations in modal elements. *Linguistic Variation* 25(2), 269–305. https://doi.org/10.1075/lv.23057.ueg
 
 > Uegaki, Wataru; Mucha, Anne; Engels, James; Hannon, Ella; Whibley, Fred. (2026). *Cross-linguistic Dataset of Force-Flavor Combinations in Modal Elements* [dataset]. University of Edinburgh. School of Philosophy, Psychology and Language Sciences. https://doi.org/10.7488/ds/8104
 
-原数据集以 Creative Commons Attribution 4.0 International（CC BY 4.0，https://creativecommons.org/licenses/by/4.0/）发布，本仓库 `data/` 下的改编表沿用同一许可。原始 CSV 取自 linglib（https://github.com/linglib-community/linglib ，Apache-2.0），该仓库把数据集的 release 1.1.0 放在 `Linglib/Data/ForceFlavor/raw/`。
+原数据集以 Creative Commons Attribution 4.0 International（CC BY 4.0）发布。原始 CSV 取自 linglib（https://github.com/linglib-community/linglib ，Apache-2.0），该仓库把数据集的 release 1.1.0 放在 `Linglib/Data/ForceFlavor/raw/`。
 
-`scripts/`、`docs/`、`experiments/` 和 `ModalNegationScope/` 下的内容为本项目自己的工作。
+本仓库用两种许可：
+
+- **CC BY 4.0**（[LICENSE-DATA.md](LICENSE-DATA.md)）：`data/`、`ModalNegationScope/Data.lean`（由 `data/` 生成）、`experiments/` 下的题目文件和核对表（含数据集里的形式和判断）、`docs/` 和各 README。
+- **Apache License 2.0**（[LICENSE](LICENSE)）：其余内容，包括 `scripts/`、其他 Lean 文件和实验代码。
 
 ## 语言
 

@@ -1,6 +1,6 @@
 """Score the scaled items with open-weight models via next-token log-probabilities.
 
-Usage (on a machine with torch and transformers, e.g. Tarchom):
+Usage (on a machine with torch and transformers, e.g. a MacBook with an Apple GPU):
   python3 run_scaled.py --model Qwen/Qwen3-4B --out results/
   python3 run_scaled.py --dry-run --out results/      # random scores, checks the pipeline
 

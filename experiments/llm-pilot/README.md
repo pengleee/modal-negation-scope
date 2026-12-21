@@ -36,7 +36,7 @@ python3 analyze.py items.jsonl results/        # writes results/summary.md
 
 ## Results
 
-Run on Tarchom (a MacBook, Apple GPU), commit d0f6e19. Full tables in `results/summary.md`; extra analyses (surface-order baseline, undecided items, always-yes baseline) in `results/extra_analysis.txt` (written by `analyze_extra.py`); discussion in section 11 of the research plan.
+Run locally on a MacBook (Apple GPU), commit d0f6e19. Full tables in `results/summary.md`; extra analyses (surface-order baseline, undecided items, always-yes baseline) in `results/extra_analysis.txt` (written by `analyze_extra.py`); discussion in section 11 of the research plan.
 
 | Group | Items | Qwen2.5-1.5B | Qwen3-4B | Negation-wide baseline | Surface-order baseline |
 | --- | --- | --- | --- | --- | --- |

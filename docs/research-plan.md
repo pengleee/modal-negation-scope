@@ -416,7 +416,7 @@ Qwen3-4B agrees with the reading derived from the data on 78 of 91 cells (86%), 
 2. Have native speakers check the sentences, at least the X>NEG cells and the minimal pairs, and recheck the single-consultant judgments in the data along the way.
 3. Replace the yes/no task with a contrastive one (both readings side by side, asking which does not fit), or drop it; add English controls (*must not* / *need not*) to confirm the model reads English correctly.
 4. Add the 5 new cells from section 10, and the materials of Mandarin experiment 1 (Mandarin has no typological data, so only as predictions).
-5. Add one or two more free local models, e.g. Qwen2.5-7B, if Tarchom has enough memory.
+5. Add one or two more free local models, e.g. Qwen2.5-7B, if the local machine has enough memory.
 
 ## 12. Design of the scaled LLM test (approved; materials built)
 
@@ -435,7 +435,7 @@ This is the concrete plan for "whether to scale up" in section 11. The core is t
 
 **Models.** Qwen2.5-1.5B and Qwen3-4B are kept for comparison, and Qwen2.5-7B-Instruct and Qwen3-8B added. All are Apache 2.0 and need no extra terms accepted on Hugging Face. Only next-token probabilities are read, no text is generated, and the results are reproducible.
 
-**Where it runs.** Locally on Tarchom (Peng's MacBook) as in the pilot, free, with no paid API. The 7B and 8B models need about 16 GB of memory in half precision; if that is not enough, a 4-bit quantized version is used and noted in the results. The cloud work environment has only 4 CPU cores, too slow for 7B models.
+**Where it runs.** Locally on a MacBook as in the pilot, free, with no paid API. The 7B and 8B models need about 16 GB of memory in half precision; if that is not enough, a 4-bit quantized version is used and noted in the results. The cloud work environment has only 4 CPU cores, too slow for 7B models.
 
 **Criteria fixed in advance.**
 
@@ -444,4 +444,4 @@ This is the concrete plan for "whether to scale up" in section 11. The core is t
 
 **Order.** Build the items and check sheets first (Claude), then wait for the native-speaker check, then run the models and write up the results.
 
-**Progress (Dec 21).** Peng chose to go ahead with the design. Items, native-speaker check sheets and scoring scripts are built, in `experiments/llm-scaled/` in the repository (commit 05d4f7b): 150 items, of which 65 take their target reading from the dataset and the rest are expected from standard usage, to be confirmed by the native speakers; pair scoring covers 75 pairs (10 of them English controls). In teleological contexts the data accept both readings of Persian *na-bayad*, so those items are left out of pair scoring. Each language's sheet has 10 to 15 sentences, with English instructions. No model has been run yet: the check comes first, then the run on Tarchom.
+**Progress (Dec 21).** Peng chose to go ahead with the design. Items, native-speaker check sheets and scoring scripts are built, in `experiments/llm-scaled/` in the repository (commit 05d4f7b): 150 items, of which 65 take their target reading from the dataset and the rest are expected from standard usage, to be confirmed by the native speakers; pair scoring covers 75 pairs (10 of them English controls). In teleological contexts the data accept both readings of Persian *na-bayad*, so those items are left out of pair scoring. Each language's sheet has 10 to 15 sentences, with English instructions. No model has been run yet: the check comes first, then the local run.

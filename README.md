@@ -2,6 +2,10 @@
 
 English · [中文](README.zh.md)
 
+> **Status: work in progress.** Nothing here has been peer reviewed. All example sentences in `experiments/` were written by an AI model (Claude) and have not yet been checked by native speakers; the Thai sentences are the least certain. In the positive-force supplement, 24 values are medium and 5 low confidence. The dataset was elicited from one speaker per language. The LLM pilot used two small models and is preliminary; the scaled test has not been run.
+>
+> **Native speakers of Spanish, Russian, Dutch, Japanese, Thai or Persian:** you can help by checking 10 to 15 short sentences. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Research question: across languages, which takes wider scope, the modal or negation? Which modals (necessity or possibility; epistemic, deontic, teleological or circumstantial) tend to scope over negation, and which under it?
 
 This repository holds the working files of the project: the research plan, the recoding scripts, scope tables by negated form, the coding rules, a Lean formalization, and LLM experiments.
@@ -29,6 +33,7 @@ This repository holds the working files of the project: the research plan, the r
 | `scripts/gen_lean_data.py` | Generates `Data.lean` from `data/neg_scope_cells_supplemented.csv` (the supplement goes in separate fields) |
 | `experiments/llm-pilot/` | LLM pilot on scope judgments: items, prompts, scripts and results (see its README) |
 | `experiments/llm-scaled/` | Scaled LLM test: negation + necessity minimal pairs, native-speaker check sheets and pair scoring (no model run yet) |
+| `CONTRIBUTING.md` | How native speakers can help check the example sentences |
 
 ## Reproducing
 
@@ -82,13 +87,18 @@ Main results:
 
 ## Data source and licence
 
-The tables under `data/` are adapted (recoded, with inferred scope columns and annotation-conflict flags added) from:
+The tables under `data/` are adapted (recoded, with inferred scope columns and annotation-conflict flags added) from the Cross-linguistic Dataset of Force-Flavor Combinations in Modal Elements, release 1.1.0. Please cite:
+
+> Uegaki, Wataru, Anne Mucha, James Engels, Ella Hannon & Fred Whibley. 2025. Cross-linguistic dataset of force-flavor combinations in modal elements. *Linguistic Variation* 25(2), 269–305. https://doi.org/10.1075/lv.23057.ueg
 
 > Uegaki, Wataru; Mucha, Anne; Engels, James; Hannon, Ella; Whibley, Fred. (2026). *Cross-linguistic Dataset of Force-Flavor Combinations in Modal Elements* [dataset]. University of Edinburgh. School of Philosophy, Psychology and Language Sciences. https://doi.org/10.7488/ds/8104
 
-The original dataset is released under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), and the adapted tables under `data/` carry the same licence. The raw CSVs were taken from linglib (https://github.com/linglib-community/linglib, Apache-2.0), which keeps release 1.1.0 of the dataset under `Linglib/Data/ForceFlavor/raw/`.
+The original dataset is released under Creative Commons Attribution 4.0 International (CC BY 4.0). The raw CSVs were taken from linglib (https://github.com/linglib-community/linglib, Apache-2.0), which keeps release 1.1.0 of the dataset under `Linglib/Data/ForceFlavor/raw/`.
 
-The contents of `scripts/`, `docs/`, `experiments/` and `ModalNegationScope/` are this project's own work.
+This repository is under two licences:
+
+- **CC BY 4.0** ([LICENSE-DATA.md](LICENSE-DATA.md)): `data/`, `ModalNegationScope/Data.lean` (generated from `data/`), the item files and check sheets under `experiments/` (they contain forms and judgments from the dataset), `docs/` and the README files.
+- **Apache License 2.0** ([LICENSE](LICENSE)): everything else, including `scripts/`, the other Lean files and the experiment code.
 
 ## Languages
 

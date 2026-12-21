@@ -43,7 +43,7 @@ python3 -I merge_checks.py items.jsonl check_sheets/ checked.csv
 
 得到 `checked.csv`（自然的句子才保留）和 `checked_disagreements.csv`（核对者读法和目标读法不同的题，要逐条看）。
 
-## 运行（在 Tarchom 上，免费、本地）
+## 运行（本地，免费）
 
 ```sh
 pip install -r ../llm-pilot/requirements.txt

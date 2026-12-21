@@ -43,7 +43,7 @@ python3 -I merge_checks.py items.jsonl check_sheets/ checked.csv
 
 This writes `checked.csv` (only natural sentences are kept) and `checked_disagreements.csv` (items where the checker's reading differs from the target reading, to be reviewed one by one).
 
-## Running (on Tarchom, free and local)
+## Running (locally, free)
 
 ```sh
 pip install -r ../llm-pilot/requirements.txt

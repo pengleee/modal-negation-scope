@@ -1,6 +1,6 @@
 # Instructions for the native-speaker check
 
-Thank you for helping. The file for your language has about 10-15 short sentences.
+Thank you for helping. To return your sheet, see [CONTRIBUTING.md](../../../CONTRIBUTING.md). The file for your language has about 10-15 short sentences.
 They were written by an AI model, so some may sound wrong. Please mark each one.
 
 For each sentence:

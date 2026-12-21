@@ -36,7 +36,7 @@ python3 analyze.py items.jsonl results/        # 写 results/summary.md
 
 ## 结果
 
-在 Tarchom（MacBook，Apple GPU）上跑，提交 d0f6e19。完整表格见 `results/summary.md`，补充分析（表层语序基线、无偏好题、总答“是”基线）见 `results/extra_analysis.txt`（由 `analyze_extra.py` 生成），讨论见研究计划第十一节。
+在一台 MacBook（Apple GPU）上本地跑，提交 d0f6e19。完整表格见 `results/summary.md`，补充分析（表层语序基线、无偏好题、总答“是”基线）见 `results/extra_analysis.txt`（由 `analyze_extra.py` 生成），讨论见研究计划第十一节。
 
 | 组别 | 题数 | Qwen2.5-1.5B | Qwen3-4B | 否定在上基线 | 表层语序基线 |
 | --- | --- | --- | --- | --- | --- |
