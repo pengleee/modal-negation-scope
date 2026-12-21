@@ -1,445 +1,447 @@
-# 否定与情态的辖域：研究计划
+# The scope of negation and modals: research plan
 
-Dec 17, 2026 · @Peng Li
+English · [中文](research-plan.zh.md) (the working copy of this plan is a Claude Doc in Chinese; this English version is translated from it and is the reference in the repository)
 
-## 结论与第一步
+Dec 17, 2026 · Peng Li
 
-这个方向可以做，但起点和预想的不一样：普通话在 #7027 的数据里没有任何否定判断，而辖域信息藏在两列没进 Lean 的原始字段里。
+## Conclusion and first step
 
-- **数据**：23 种语言、157 个情态词有否定判断，共 320 个单元格。用“肯定语力 + 否定意义”能推出其中约 180 个的辖域。
-- **初步观察**：可能情态多在否定之下，在否定之上的多是认知类；弱必然词更常在否定之上。方向上都和 Iatridou & Zeijlstra 2013、Hacquard 2010 一致，但样本小、每种语言一位发音人。
-- **形式化起点**：¬□p 与 ◇¬p 等价，linglib 已有这条定理（`compl_claim`），可以在它上面先写辖域定义和“不得不”= □ 这样的小定理。
-- **第一步**：把 320 个否定单元格重编码成形式级辖域表。它只用现有数据，做完就能判断上面的观察是否站得住。
+The direction is feasible, but the starting point differs from what was expected: Mandarin has no negative judgments at all in the #7027 data, and the scope information sits in two raw columns that never made it into Lean.
 
-## 一、#7027 否定语境数据盘点
+- **Data**: 23 languages and 157 modals have negative judgments, 320 cells in all. Positive force plus negated meaning derives the scope of about 180 of them.
+- **First observations**: possibility modals are mostly under negation, and those above it are mostly epistemic; weak-necessity modals are above negation more often. Both point the same way as Iatridou & Zeijlstra 2013 and Hacquard 2010, but the sample is small and each language has one consultant.
+- **Starting point for the formalization**: ¬□p and ◇¬p are equivalent, and linglib already has this theorem (`compl_claim`); scope definitions and small theorems such as *bu de bu* = □ can be built on it first.
+- **First step**: recode the 320 negative cells into a form-level scope table. It uses only existing data, and once done it shows whether the observations above hold.
 
-否定语境里有判断的单元格只有 320 个（16%），分布在 23 种语言、157 个情态词上；普通话一个否定单元格都没有。以下数字是我用仓库里 release 1.1.0 的原始表（`Linglib/Data/ForceFlavor/raw/*-summary.csv`）重新统计的，as of 2026-12-17 的 main 分支。
+## 1. Inventory of the negative-context data in #7027
 
-**规模**
+Only 320 cells in negative contexts have judgments (16%), spread over 23 languages and 157 modals; Mandarin has not a single negative cell. The figures below are my own recount from the raw tables of release 1.1.0 in the repository (`Linglib/Data/ForceFlavor/raw/*-summary.csv`), main branch as of 2026-12-17.
 
-| 语境 | 单元格 | 可以（1） | 不行（0） | 未测（?） |
+**Size**
+
+| Context | Cells | Acceptable (1) | Not (0) | Untested (?) |
 | --- | --- | --- | --- | --- |
-| 肯定 | 2954 | 545 | 70 | 2339 |
-| 否定 | 2008 | 291 | 29 | 1688 |
+| Positive | 2954 | 545 | 70 | 2339 |
+| Negative | 2008 | 291 | 29 | 1688 |
 
-- 否定语境里 force 的含义变了：strong 记的是“不必然”（¬□），weak 记的是“不可能”（¬◇）。weak necessity 在否定下只有 1 个单元格。
-- 拒绝判断极少（29 个），所以数据基本只告诉你“某形式能表达什么”，很难支持“不能表达”。
-- bouletic 在否定下只有 1 个单元格（越南语 *phải*），这一列等于空的。
+- Under negation, force changes meaning: strong records non-necessity (¬□) and weak records impossibility (¬◇). Weak necessity under negation has only 1 cell.
+- Rejections are very rare (29), so the data mostly say what a form can express and hardly support claims about what it cannot.
+- Bouletic has only 1 cell under negation (Vietnamese *phải*), so that column is effectively empty.
 
-**库里丢掉的两列**：原始表有 `full_form`（实际说出的否定形式，如 *ne možet* / *možet ne*）和 `syntactically_negated`（high / low / yes / no / below）。`Data.ForceFlavor.Judgments` 只保留了可以/不行，这两列没有进 Lean。而辖域信息恰恰在这两列里。
+**Two columns dropped by the library**: the raw tables have `full_form` (the negated form actually used, e.g. *ne možet* / *možet ne*) and `syntactically_negated` (high / low / yes / no / below). `Data.ForceFlavor.Judgments` keeps only acceptable/not, and these two columns are not in Lean. Yet the scope information is exactly in these two columns.
 
-**high/low 标注不统一**：同样是“否定词在情态词前”，俄语 *ne možet* 标 high，粤语 *m hoji* 却标 low；荷兰语 *mag niet* 意思是“不许”（¬◇），也标 low。所以这一列不能直接用，要按统一标准重编码。
+**Inconsistent high/low annotation**: with negation before the modal in both, Russian *ne možet* is marked high but Cantonese *m hoji* is marked low; Dutch *mag niet* 'not allowed' (¬◇) is also marked low. So the column cannot be used directly and has to be recoded on one standard.
 
-**从语义推出的辖域**：把一个词在肯定语境里的语力（必然或可能）和它在否定语境里的意思（不必然或不可能）合起来，就能推出否定在情态之上还是之下，不依赖那列 high/low。下表排除了词汇化否定（如巴斯克语 *ezin*、希伯来语 *asur*、俄语 *nel’zya*、土耳其语 *-ama-*）。
+**Scope derived from meaning**: combining a modal's force in positive contexts (necessity or possibility) with its meaning in negative contexts (non-necessity or impossibility) tells whether negation is above or below the modal, without relying on the high/low column. The table excludes lexicalized negation (e.g. Basque *ezin*, Hebrew *asur*, Russian *nel’zya*, Turkish *-ama-*).
 
-| 推出的辖域 | 单元格 | 情态词 | 典型例子 |
+| Derived scope | Cells | Modals | Typical examples |
 | --- | --- | --- | --- |
-| 否定 > 可能（¬◇） | 69 | 34 | 俄 *ne možet*，匈 *nem lehet*，粤 *m hoji* |
-| 否定 > 必然（¬□） | 63 | 34 | 俄 *ne nužno*，荷 *hoeft niet*，土 *gerek yok* |
-| 可能 > 否定（◇¬） | 29 | 21 | 俄 *možet ne*，荷 *misschien niet*，波斯 *shayad … na-* |
-| 必然 > 否定（□¬） | 19 | 15 | 西 *no deber*，日 *beki + 否定*，他加禄 *NEG dapat* |
-| 词汇化否定 | 20 | 12 | *ezin*，*asur*，*tilos*，*nel’zya* |
-| 肯定语力未知或混合 | 91 | 约 50 | 无法推出 |
+| Negation > possibility (¬◇) | 69 | 34 | Russian *ne možet*, Hungarian *nem lehet*, Cantonese *m hoji* |
+| Negation > necessity (¬□) | 63 | 34 | Russian *ne nužno*, Dutch *hoeft niet*, Turkish *gerek yok* |
+| Possibility > negation (◇¬) | 29 | 21 | Russian *možet ne*, Dutch *misschien niet*, Persian *shayad … na-* |
+| Necessity > negation (□¬) | 19 | 15 | Spanish *no deber*, Japanese *beki* + negation, Tagalog *NEG dapat* |
+| Lexicalized negation | 20 | 12 | *ezin*, *asur*, *tilos*, *nel’zya* |
+| Positive force unknown or mixed | 91 | about 50 | cannot be derived |
 
-**几条值得追的模式**（都是观察，样本小，每种语言只有一位发音人）：
+**Patterns worth pursuing** (all observations; small sample, one consultant per language):
 
-- 可能在否定之上（◇¬）的 29 个单元格里，17 个是认知情态；可能在否定之下（¬◇）的 69 个里，只有 13 个是认知情态。这和“认知情态位置高”的说法方向一致。
-- 只有强必然读法的情态词，在否定下 19 个只给“不必然”，2 个只给“不可能”；肯定语境里也能表弱必然（should 类）的，10 个给“不必然”，7 个给“不可能”。弱必然词更常在否定之上，和 Iatridou & Zeijlstra 把 should/must 类当正极性项的预测方向一致。
-- 同一个词条下常有两种辖域，靠不同的 `full_form` 区分（俄语 *možet*、匈牙利语 *lehet*、西班牙语 *poder*、他加禄语 *pwede*、波斯语 *bayad*）。辖域要在“形式”层面编码，不能在“词条”层面编码。
+- Of the 29 cells with possibility above negation (◇¬), 17 are epistemic; of the 69 with possibility below negation (¬◇), only 13 are. This points the same way as the claim that epistemic modals sit high.
+- Modals with only a strong-necessity reading give only non-necessity under negation in 19 cells and only impossibility in 2; those that can also express weak necessity in positive contexts (the *should* type) give non-necessity in 10 and impossibility in 7. Weak-necessity modals are above negation more often, in the direction Iatridou & Zeijlstra predict by treating *should*/*must* as positive polarity items.
+- One entry often has both scopes, told apart by different `full_form`s (Russian *možet*, Hungarian *lehet*, Spanish *poder*, Tagalog *pwede*, Persian *bayad*). Scope has to be coded at the level of the form, not the entry.
 
-**汉语**：普通话 17 个情态词全部只有肯定语境数据，*不必、不能、不可以* 都不在数据里；*不得不*（budebu）只作为一个肯定词条出现，记为强必然、环境情态。粤语有 11 个否定单元格，例如 *唔一定*（m jatding，不必然）、*唔可以*（m hoji，不可能）、*冇可能*（mou honang，不可能）、*有可能唔*（jau honang m，不必然）。汉字是我按罗马字转写回去的，未经数据核对。粤语 *應該唔*（jinggoi m）被标成“不必然”，和直觉上的“应该不”（□¬）不合，需要回到原始例句核实。
+**Chinese**: all 17 Mandarin modals have only positive data; *bùbì*, *bùnéng*, *bù kěyǐ* are not in the data; *bùdébù* (budebu) appears only as a positive entry, coded as strong necessity, circumstantial. Cantonese has 11 negative cells, e.g. 唔一定 (*m jatding*, non-necessity), 唔可以 (*m hoji*, impossibility), 冇可能 (*mou honang*, impossibility), 有可能唔 (*jau honang m*, non-necessity). I converted the romanizations back to characters myself; the characters are not checked against the data. Cantonese 應該唔 (*jinggoi m*) is coded as non-necessity, which does not match the intuitive 'should not' (□¬) and needs checking against the original example.
 
-**能支持的**：哪些“情态 + 否定”组合被用来表达 ¬□ 或 ¬◇，按语言、语力、类型分布；“存在某语言……”这类存在性断言；粗略的倾向。
+**What the data can support**: which modal + negation combinations are used to express ¬□ or ¬◇, by language, force and flavor; existential claims of the form "some language …"; rough tendencies.
 
-**不能支持的**：一个形式是否有歧义；某种辖域“不可能”（拒绝太少）；语言内部变异和频率；普通话的任何否定结论。
+**What they cannot support**: whether a form is ambiguous; that some scope is impossible (too few rejections); variation and frequency within a language; any conclusion about negation in Mandarin.
 
-## 二、文献梳理与核实情况
+## 2. Literature and verification
 
-核心理论只有一条主线：必然情态在否定之上还是之下，取决于它是不是正极性项（PPI）；可能情态普遍在否定之下；认知情态位置更高。下表里“已核实”指我打开了出版方或机构页面，核对了作者、年份、题目和出处。
+The core theory has one main line: whether a necessity modal is above or below negation depends on whether it is a positive polarity item (PPI); possibility modals are generally below negation; epistemic modals sit higher. In the table, "verified" means I opened the publisher's or institution's page and checked author, year, title and venue.
 
-| 文献 | 主要主张 | 和本项目的关系 | 核实 |
+| Work | Main claim | Relation to this project | Verified |
 | --- | --- | --- | --- |
-| [Iatridou & Zeijlstra 2013](https://dspace.mit.edu/handle/1721.1/83897)，*Linguistic Inquiry* 44(4): 529–568 | must/should 在否定之上，是 PPI；have to/need to 在否定之下；情态词都生成在 I⁰ 之下，除非违反 PPI 要求就重构 | 主假设：数据里“必然 > 否定”的词应集中在 should/must 类 | 已核实 |
-| [Homer 2015](https://semprag.org/index.php/sp/article/view/sp.8.4)，*Semantics & Pragmatics* 8(4) | must/should/supposed to 是 PPI；should 同时是否定提升（neg-raising）谓词 | 区分“PPI 宽域”和“否定提升”两种来源，实验要能把它们分开 | 已核实 |
-| [Homer 2021](https://doi.org/10.1093/jos/ffaa006)，*Journal of Semantics* | 极性项的“域”与环境 | linglib 已有 `Semantics/Polarity/Environment.lean` 实现，可直接复用 | 已在 linglib 书目里 |
-| [Staniszewski 2021](https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/view/968)，*Sinn und Bedeutung* 25: 805–822 | should/supposed to 是变语力：肯定下全称，否定下存在 | PPI 分析的竞争理论，给同一批数据不同预测 | 已核实 |
-| [Zeijlstra 2017](https://doaj.org/article/43f965eb13d746dc82c5668e106be3fd)，“Universal Quantifier PPIs”，*Glossa* | 全称量词可以是 PPI，靠隐性穷尽算子 | 把 PPI 情态和全称量化 PPI 统一，连到你的量化辖域工作 | 题目、刊物、年份已核实；作者页面未显示 |
-| [de Haan 1997](https://www.routledge.com/products/9780815328926)，*The Interaction of Modality and Negation: A Typological Study* | 跨语言看否定位置和情态替代（suppletion） | 类型学基线，提供“否定放置”与“替代”两种策略的分类 | 已核实（书目） |
-| [Sparvoli 2015](https://doi.org/10.1515/caslar-2015-0010)，*Chinese as a Second Language Research* 4(2): 163–193 | 汉语否定情态的替代（suppletion）与否定放置两种策略，按必然/可能和规范来源区分 | 汉语部分的直接起点 | 已核实（只读到摘要） |
-| [Lin & Tang 1995](https://www1.ihp.sinica.edu.tw/en/Publications/Bulletin/114/Article/521)，《史语所集刊》66.1: 53–105 | 汉语情态是动词，分提升类和控制类 | 汉语情态的句法定位 | 已核实 |
-| [Hsu 2024](https://cambridge.org/core/services/aop-cambridge-core/content/view/A1BC6B5DB0388CAF4F4A35FCD7C1F6C0/S0022226723000142a.pdf/modal-raising-and-focus-marking-in-chinese.pdf)，*Journal of Linguistics* 60: 635–666 | 认知“应该”可在“不”之上，道义“应该”在“不”之下 | 汉语认知/道义与否定位置的现成对立 | 已核实 |
-| [Xie 2016](https://kb.osu.edu/items/586090d4-bb21-53b1-9a4f-df576ad92224)，*Buckeye East Asian Linguistics* 2: 69–93 | 认知“要”不和否定发生辖域关系，因为“可能不”与之竞争 | 汉语里的阻断与竞争，可写成 Lean 定理 | 已核实 |
-| [Hacquard 2010](https://doi.org/10.1007/s11050-010-9056-4)，*Natural Language Semantics* | 情态相对于事件；认知情态高、根情态低 | 解释“认知可能多在否定之上”，#7011 已经实现了这部分 | 已在 linglib 书目里 |
-| [Uegaki et al. 2025](https://doi.org/10.1075/lv.23057.ueg)，*Linguistic Variation* | 跨语言语力–类型数据集 | 数据来源；论文本身没用否定数据 | 已在 linglib 书目里 |
-| [Imel & Steinert-Threlkeld 2022](https://nathimel.github.io/publication/3_modals-effcomm-salt)，SALT 32 | 情态普遍性优化简单性/信息性权衡 | 计算延伸：否定形式是否也有效率解释 | 已核实（页码未列出） |
-| [Holliday, Mandelkern & Zhang 2024](https://aclanthology.org/2024.emnlp-main.222)，EMNLP: 3800–3821 | 29 个 LLM 在条件句和认知情态推理上都犯基本错误 | LLM 检验的方法参照；页面没显示是否测了否定情态 | 已核实 |
+| [Iatridou & Zeijlstra 2013](https://dspace.mit.edu/handle/1721.1/83897), *Linguistic Inquiry* 44(4): 529–568 | *must*/*should* are above negation and are PPIs; *have to*/*need to* are below negation; modals are generated below I⁰ and reconstruct unless that violates a PPI requirement | Main hypothesis: modals with necessity > negation in the data should cluster in the *should*/*must* type | Verified |
+| [Homer 2015](https://semprag.org/index.php/sp/article/view/sp.8.4), *Semantics & Pragmatics* 8(4) | *must*/*should*/*supposed to* are PPIs; *should* is also a neg-raising predicate | Separates two sources, PPI wide scope and neg-raising; the experiment has to tell them apart | Verified |
+| [Homer 2021](https://doi.org/10.1093/jos/ffaa006), *Journal of Semantics* | Domains and environments of polarity items | linglib already implements it in `Semantics/Polarity/Environment.lean`, reusable as is | In linglib's bibliography |
+| [Staniszewski 2021](https://ojs.ub.uni-konstanz.de/sub/index.php/sub/article/view/968), *Sinn und Bedeutung* 25: 805–822 | *should*/*supposed to* have variable force: universal in positive sentences, existential under negation | Competitor to the PPI analysis, with different predictions for the same data | Verified |
+| [Zeijlstra 2017](https://doaj.org/article/43f965eb13d746dc82c5668e106be3fd), "Universal Quantifier PPIs", *Glossa* | Universal quantifiers can be PPIs, via a covert exhaustifier | Unifies PPI modals with universal-quantifier PPIs, linking to the quantifier-scope work | Title, journal and year verified; author page not shown |
+| [de Haan 1997](https://www.routledge.com/products/9780815328926), *The Interaction of Modality and Negation: A Typological Study* | Cross-linguistic placement of negation and modal suppletion | Typological baseline; classifies the two strategies, negation placement and suppletion | Verified (bibliographic) |
+| [Sparvoli 2015](https://doi.org/10.1515/caslar-2015-0010), *Chinese as a Second Language Research* 4(2): 163–193 | Two strategies for negated modals in Chinese, suppletion and negation placement, by necessity/possibility and source of norm | Direct starting point for the Chinese part | Verified (abstract only) |
+| [Lin & Tang 1995](https://www1.ihp.sinica.edu.tw/en/Publications/Bulletin/114/Article/521), *Bulletin of the Institute of History and Philology* 66.1: 53–105 | Chinese modals are verbs, of raising and control types | Syntactic placement of Chinese modals | Verified |
+| [Hsu 2024](https://cambridge.org/core/services/aop-cambridge-core/content/view/A1BC6B5DB0388CAF4F4A35FCD7C1F6C0/S0022226723000142a.pdf/modal-raising-and-focus-marking-in-chinese.pdf), *Journal of Linguistics* 60: 635–666 | Epistemic *yīnggāi* can be above *bù*, deontic *yīnggāi* is below it | A ready-made epistemic/deontic contrast in position relative to negation in Chinese | Verified |
+| [Xie 2016](https://kb.osu.edu/items/586090d4-bb21-53b1-9a4f-df576ad92224), *Buckeye East Asian Linguistics* 2: 69–93 | Epistemic *yào* does not enter scope relations with negation, because *kěnéng bù* competes with it | Blocking and competition in Chinese, expressible as a Lean theorem | Verified |
+| [Hacquard 2010](https://doi.org/10.1007/s11050-010-9056-4), *Natural Language Semantics* | Modals are relative to events; epistemic modals high, root modals low | Explains why epistemic possibility is mostly above negation; #7011 already implements this part | In linglib's bibliography |
+| [Uegaki et al. 2025](https://doi.org/10.1075/lv.23057.ueg), *Linguistic Variation* | Cross-linguistic force–flavor dataset | The data source; the paper itself does not use the negative data | In linglib's bibliography |
+| [Imel & Steinert-Threlkeld 2022](https://nathimel.github.io/publication/3_modals-effcomm-salt), SALT 32 | Modal universals optimize the simplicity/informativeness trade-off | Computational extension: do negated forms have an efficiency explanation too | Verified (pages not listed) |
+| [Holliday, Mandelkern & Zhang 2024](https://aclanthology.org/2024.emnlp-main.222), EMNLP: 3800–3821 | 29 LLMs make basic errors in reasoning with conditionals and epistemic modals | Methodological reference for the LLM tests; the page does not show whether negated modals were tested | Verified |
 
-**没能核实的**：Cinque 1999 的功能层级、Butler 2003、Cormack & Smith 2002 都是常被引用的情态–否定句法文献，我这次没有打开原始页面，写进论文前要逐一查证。我也没找到专门做“情态 + 否定辖域”的心理语言学实验，这一块可能确实薄，也可能是我搜得不够；值得用 Google Scholar 再查一次。
+**Not verified**: Cinque's 1999 functional hierarchy, Butler 2003 and Cormack & Smith 2002 are often cited works on the syntax of modals and negation; I did not open their original pages this time, and each must be checked before going into a paper. I also found no psycholinguistic experiment specifically on modal–negation scope; this area may really be thin, or my search may not have been thorough; worth another search on Google Scholar.
 
-**linglib 书目缺口**：Iatridou & Zeijlstra 2013 和 Homer 2015 目前不在 `references.bib` 里，写 Lean 时要先补。
+**Gaps in linglib's bibliography**: Iatridou & Zeijlstra 2013 and Homer 2015 are not in `references.bib` yet and need adding before writing the Lean.
 
-## 三、linglib 里要写的定义与定理
+## 3. Definitions and theorems to write in linglib
 
-关键的形式化要点是：¬□p 和 ◇¬p 真值条件相同（`QuantificationalForce.compl_claim` 已经证明），所以只看“不必然/不可能”这个意义标签推不出辖域，必须同时知道情态词本身的语力。下面的定义都围绕这一点，分四层。
+The key point for the formalization: ¬□p and ◇¬p have the same truth conditions (already proved as `QuantificationalForce.compl_claim`), so the meaning label "non-necessity/impossibility" alone does not determine scope; the modal's own force must be known too. The definitions below all turn on this, in four layers.
 
-**A. 数据层（先做）**
+**A. Data layer (first)**
 
-1. `Data.ForceFlavor.NegatedForm`：一个否定形式 = `form`（即 `full_form`）+ 否定位置 + 判断。生成脚本 `scripts/gen_force_flavor.py` 现在丢掉 `full_form` 和 `syntactically_negated`，要改成保留。因为 high/low 标注不统一，位置另用一份手工重编码文件，取值 `above`、`below`、`lexical`（如 *ezin*）、`unclear`。
-2. `Scope`：`negOver`（否定 > 情态）或 `modalOver`（情态 > 否定）。
-3. `Scope.ofReading : QuantificationalForce → NegReading → Scope`，由词的肯定语力和否定意义推出辖域（必然 + 不必然 → `negOver`，可能 + 不必然 → `modalOver`，等等）。
-4. `ModalItem.negMeaning`：`Dataset.lean` 里的 `ModalItem.ofExpression` 目前只读肯定判断，加一个读否定判断的对应函数。
+1. `Data.ForceFlavor.NegatedForm`: a negated form = `form` (i.e. `full_form`) + position of negation + judgment. The generation script `scripts/gen_force_flavor.py` currently drops `full_form` and `syntactically_negated` and has to keep them. Because the high/low annotation is inconsistent, position comes from a separate hand-recoded file, with values `above`, `below`, `lexical` (e.g. *ezin*) and `unclear`.
+2. `Scope`: `negOver` (negation > modal) or `modalOver` (modal > negation).
+3. `Scope.ofReading : QuantificationalForce → NegReading → Scope`, deriving scope from the modal's positive force and negated meaning (necessity + non-necessity → `negOver`, possibility + non-necessity → `modalOver`, and so on).
+4. `ModalItem.negMeaning`: `ModalItem.ofExpression` in `Dataset.lean` reads only positive judgments; add a counterpart that reads negative ones.
 
-**B. 语义层**
+**B. Semantic layer**
 
-1. `Scope.denote`：给定必然性滤子 `N`、命题 `p`、语力 `q` 和辖域，得到真值集合。定理 `denote_negOver_eq`：`denote .negOver q p = denote .modalOver q.dual pᶜ`，直接由 `compl_claim` 得到。它把“真值相同、结构不同”写成定理，也说明数据只能通过语力推辖域。
-2. 弱必然的补集引理：`Claim.lean` 的 `ModalForce.claim` 对 `weakNecessity` 还没有补集定理，要补 `compl_claim_weakNecessity`（¬should p = 在 `N'` 下“可能非 p”）。
-3. 两个竞争分析，各写成定义：PPI 宽域（Iatridou & Zeijlstra；Homer）与变语力（Staniszewski：肯定下全称，否定下存在）。后者可以用 `ForceFlavor.lean` 里已有的 `Polarity` 对 `QuantificationalForce` 的作用 `Polarity.negative • q = q.dual` 来写。定理：两者对“should not”给出同样的真值条件。这条定理的意义是告诉你，光靠真值判断分不开两种分析，实验必须用别的诊断（见第四节）。
-4. 小定理 `budebu`：“不得不”= 否定 + 可能 + 否定，¬◇¬p = □p，两次用 `compl_claim` 得到。可以作为 `Languages/Mandarin/Modals.lean` 里第一条和否定有关的定理。
+1. `Scope.denote`: given a necessity filter `N`, a proposition `p`, a force `q` and a scope, the set of worlds where it holds. Theorem `denote_negOver_eq`: `denote .negOver q p = denote .modalOver q.dual pᶜ`, directly from `compl_claim`. It states "same truth conditions, different structure" as a theorem, and shows that the data can give scope only through force.
+2. Complement lemma for weak necessity: `ModalForce.claim` in `Claim.lean` has no complement theorem for `weakNecessity`; add `compl_claim_weakNecessity` (not *should* p = possibly not p under `N'`).
+3. The two competing analyses, each as a definition: PPI wide scope (Iatridou & Zeijlstra; Homer) and variable force (Staniszewski: universal in positive sentences, existential under negation). The latter can be written with the existing action of `Polarity` on `QuantificationalForce` in `ForceFlavor.lean`, `Polarity.negative • q = q.dual`. Theorem: the two give the same truth conditions for "should not". Its point is that truth-value judgments alone cannot separate the two analyses, so the experiment needs another diagnostic (section 4).
+4. Small theorem `budebu`: *bu de bu* = negation + possibility + negation, ¬◇¬p = □p, by `compl_claim` twice. It can be the first negation-related theorem in `Languages/Mandarin/Modals.lean`.
 
-**C. 极性敏感**
+**C. Polarity sensitivity**
 
-1. `ModalPolarity`：`ppi`、`npi`、`neutral`，作为情态词的属性，不写进数据层。
-2. 许可条件复用 `Semantics/Polarity/Environment.lean`（按 Homer 2021 写的“域”与 `PolarityItem.Path.Licenses`）：PPI 情态在反许可环境里必须移出否定的辖域。
-3. 定理（Iatridou & Zeijlstra 的推导）：所有情态生成在否定之下；若它是 PPI 且留在下面会被反许可，就得到 `modalOver`；否则重构，得到 `negOver`。
+1. `ModalPolarity`: `ppi`, `npi`, `neutral`, as a property of modals, not in the data layer.
+2. Licensing reuses `Semantics/Polarity/Environment.lean` (domains after Homer 2021 and `PolarityItem.Path.Licenses`): a PPI modal in an anti-licensing environment must move out of the scope of negation.
+3. Theorem (the Iatridou & Zeijlstra derivation): all modals are generated below negation; if a modal is a PPI and staying low would anti-license it, the result is `modalOver`; otherwise it reconstructs, giving `negOver`.
 
-**D. 可从数据检验的假设（写成计数定理，仿照 `Studies/KuhnRamdani2026.lean` 用 `decide +kernel`）**
+**D. Hypotheses testable on the data (as counting theorems, after `Studies/KuhnRamdani2026.lean` with `decide +kernel`)**
 
-- H1：可能情态与显性否定组合时，`negOver` 多于 `modalOver`（第一节是 69 对 29）。
-- H2：`modalOver` 的可能情态里，认知类所占比例高于 `negOver` 里的比例（17/29 对 13/69）。
-- H3：`modalOver` 的必然情态多为肯定语境里也表弱必然的词。数据里有反例，所以写成计数和反例清单，不写成全称定理。
-- 每条假设同时列出反例清单（如希腊语 *mpori … min*、俄语 *možet ne* 的根情态读法），把“观察”和“理论预测”分开。
+- H1: possibility modals with overt negation have `negOver` more often than `modalOver` (69 vs 29 in section 1).
+- H2: epistemic modals make up a larger share of `modalOver` possibility modals than of `negOver` ones (17/29 vs 13/69).
+- H3: `modalOver` necessity modals are mostly ones that also express weak necessity in positive contexts. The data have counterexamples, so this is stated as counts and a list of counterexamples, not as a universal theorem.
+- Each hypothesis comes with its list of counterexamples (e.g. the root readings of Greek *mpori … min* and Russian *možet ne*), keeping observation and theoretical prediction apart.
 
-**和现有模块的接口**
+**Interfaces with existing modules**
 
-| 现有模块 | 用来做什么 |
+| Existing module | Used for |
 | --- | --- |
-| `Semantics/Modality/Claim.lean` | `compl_claim` 是 B1、B4 的直接依据；要补弱必然的补集引理 |
-| `Semantics/Modality/ForceFlavor.lean` | `Polarity` 对语力的作用，用于变语力分析 |
-| `Semantics/Modality/Dataset.lean` | `ModalItem.ofExpression` 加否定版本 |
-| `Semantics/Polarity/Environment.lean`、`Item.lean` | PPI/NPI 许可 |
-| `Semantics/Modality/Actuality.lean`（#7011）、`Data/Examples/Hacquard2010` | 事件相对的情态；可以借来说明认知情态为何位置高。#7011 本身证明的是实现蕴涵，不涉及否定，这个连接要自己补 |
-| `Studies/KuhnRamdani2026.lean` | 计数定理的写法模板 |
+| `Semantics/Modality/Claim.lean` | `compl_claim` is the direct basis of B1 and B4; the weak-necessity complement lemma has to be added |
+| `Semantics/Modality/ForceFlavor.lean` | The action of `Polarity` on force, for the variable-force analysis |
+| `Semantics/Modality/Dataset.lean` | A negative version of `ModalItem.ofExpression` |
+| `Semantics/Polarity/Environment.lean`, `Item.lean` | PPI/NPI licensing |
+| `Semantics/Modality/Actuality.lean` (#7011), `Data/Examples/Hacquard2010` | Event-relative modality; can be borrowed to explain why epistemic modals sit high. #7011 itself proves actuality entailments and does not involve negation, so this link has to be built |
+| `Studies/KuhnRamdani2026.lean` | Template for counting theorems |
 
-## 四、检验设计：人类判断实验与 LLM 检验
+## 4. Test design: human judgment experiments and LLM tests
 
-人类实验先补普通话这块空白，再用一个专门的实验区分“PPI 宽域”和“否定提升”；LLM 检验用续写的对数概率，不用模型的自我报告。
+The human experiments first fill the Mandarin gap, then use a dedicated experiment to separate PPI wide scope from neg-raising; the LLM tests use continuation log-probabilities, not the model's self-report.
 
-**人类实验 1：普通话否定情态的意义判断（补测）**
+**Human experiment 1: meaning judgments for negated modals in Mandarin (filling the gap)**
 
-- 目的：给普通话补上数据集里完全缺失的否定单元格，格式和 Uegaki et al. 一致，可以回馈给数据集。
-- 形式：*不必、不用、一定不、不一定、不能、不可以、不应该、应该不、可能不、不可能*，共 10 个。
-- 设计：10 形式 × 4 类型（认知、道义、目的、环境）× 2 目标意义（¬□ 与 □¬，或 ¬◇ 与 ◇¬）。每个语境先把类型和意义固定，再问“这句话在这里说得通吗”（7 级量表）。
-- 关键操作：用让两种辖域真值不同的语境。例如“规定允许但不要求你去”的语境里，“不必去”应为真，“必须不去”应为假。
-- 规模：拉丁方分组，每组约 40 人，每个单元格 2 个词项。分析用有序混合效应模型，被试和词项作随机效应。
+- Aim: add the negative cells that are entirely missing for Mandarin, in the Uegaki et al. format, so they can be contributed back to the dataset.
+- Forms: *bùbì, bùyòng, yīdìng bù, bù yīdìng, bùnéng, bù kěyǐ, bù yīnggāi, yīnggāi bù, kěnéng bù, bù kěnéng*, 10 in all.
+- Design: 10 forms × 4 flavors (epistemic, deontic, teleological, circumstantial) × 2 target meanings (¬□ vs □¬, or ¬◇ vs ◇¬). Each context first fixes flavor and meaning, then asks "does this sentence make sense here?" (7-point scale).
+- Key manipulation: contexts in which the two scopes differ in truth value. For example, in a context where "the rules allow but do not require you to go", *bùbì qù* 'need not go' should be true and *bìxū bù qù* 'must not go' false.
+- Size: Latin-square lists, about 40 participants per list, 2 items per cell. Analysis with ordinal mixed-effects models, participants and items as random effects.
 
-**人类实验 2：区分 PPI 宽域与否定提升（以“应该”为例）**
+**Human experiment 2: separating PPI wide scope from neg-raising (with *yīnggāi* 'should')**
 
-- 依据 Homer 2015：否定提升依赖“排中”推论（要么应该做，要么应该不做），PPI 宽域不依赖。
-- 设计：对“不应该 p”，比较两种语境。一种满足排中（说话人知道规定对 p 有明确态度）；一种破坏排中（说话人明说规定对 p 没态度）。
-- 预测：若“不应该”是否定提升，破坏排中时 □¬ 读法应变弱，¬□ 读法上升；若是 PPI 宽域，两种语境下都稳定地读 □¬。
-- 同一设计可以用英文 should 做对照。具体语境写法要回到 Homer 的原文再细化，这里只是方向。
+- Following Homer 2015: neg-raising depends on the excluded-middle inference (either one should do it or one should not), PPI wide scope does not.
+- Design: for *bù yīnggāi p*, compare two contexts, one that satisfies excluded middle (the speaker knows the rules take a clear stance on p) and one that breaks it (the speaker says the rules take no stance on p).
+- Prediction: if *bù yīnggāi* is neg-raising, the □¬ reading should weaken and the ¬□ reading rise when excluded middle is broken; if it is PPI wide scope, it reads □¬ steadily in both contexts.
+- The same design can use English *should* as a control. The exact contexts need refining from Homer's original paper; this is only the direction.
 
-**LLM 检验 1：续写概率探测辖域偏好**
+**LLM test 1: continuation probabilities probing scope preference**
 
-- 对每个“情态 + 否定”句接两种续写：与 ¬□ 相容的（“不必去，去也可以”）和只与 □¬ 相容的（“不必去，去了反而违规”）。比较开源模型（如 Qwen、Llama 系列）给两个续写的对数概率。
-- 语料：普通话用实验 1 的材料；其他语言用数据集的 `full_form` 造句，只选有明确判断的单元格。
-- 指标：模型偏好和数据集推出的辖域的一致率，按语言、语力、类型分开报告。再和实验 1 的人类结果对比。
-- 可复现：固定模型版本、提示模板、随机种子，公开全部对数概率。
+- Add two continuations to each modal + negation sentence: one compatible with ¬□ ("need not go; going is fine too") and one compatible only with □¬ ("need not go; going would break the rules"). Compare the log-probabilities that open-weight models (e.g. the Qwen and Llama families) give the two continuations.
+- Materials: the materials of experiment 1 for Mandarin; for other languages, sentences built from the dataset's `full_form`, only for cells with clear judgments.
+- Measure: agreement between model preference and the scope derived from the dataset, reported by language, force and flavor, then compared with the human results of experiment 1.
+- Reproducibility: fix model versions, prompt templates and random seeds; publish all log-probabilities.
 
-**LLM 检验 2：模型作“模拟发音人”的校准度**
+**LLM test 2: calibration of the model as a "simulated consultant"**
 
-- 让模型按 Uegaki et al. 的格式判断已有明确判断的否定单元格，留出一部分做测试，看准确率和校准度。
-- 只把模型对 81% 未测单元格的预测当作“该优先补测哪些单元格”的线索，不当作数据。这一点要在论文里明确，避免把模型输出当成语言事实。
+- Have the model judge the negative cells that have clear judgments, in the Uegaki et al. format, holding out part as a test set, to see accuracy and calibration.
+- Use the model's predictions for the 81% of untested cells only as hints about which cells to test first, never as data. The paper must say this explicitly, so model output is not taken as linguistic fact.
 
-## 五、风险与下一步
+## 5. Risks and next steps
 
-最划算的第一步是把 320 个否定单元格重编码成一张“形式级”辖域表，因为后面所有定理、计数和实验都建立在它上面，而且只需要现有数据。
+The most cost-effective first step is to recode the 320 negative cells into one form-level scope table, because all later theorems, counts and experiments build on it, and it needs only existing data.
 
-**风险**
+**Risks**
 
-| 风险 | 影响 | 应对 |
+| Risk | Effect | Response |
 | --- | --- | --- |
-| 每种语言只有一位发音人 | 任何单个单元格都可能是个人偏好 | 只做跨语言计数，不对单一语言下结论；普通话靠实验 1 补多人数据 |
-| 否定数据稀疏，拒绝判断只有 29 个 | 几乎不能论证“某种辖域不存在” | 假设写成倾向和反例清单，不写成全称定理 |
-| high/low 标注不统一 | 直接用会得出错误计数 | 用“肯定语力 + 否定意义”推辖域，再人工核对 `full_form` |
-| 91 个单元格的肯定语力未知或混合 | 这部分推不出辖域 | 单独列出，必要时回原始例句核对 |
-| 原始例句不在仓库里 | 表里只有例句编号（如 cmn-modal-evid1），无法复核疑点，如粤语“應該唔” | 从数据集发布页（DOI 10.7488/ds/8104）下载完整版本；我没打开过发布页，不确定是否附带例句 |
-| ¬□ 与 ◇¬ 真值相同 | 真值判断实验分不出 PPI 宽域与变语力 | 实验 2 用排中操纵；Lean 里先证明两种分析等价，把这一点写明 |
-| LLM 结果受翻译和提示影响 | 一致率可能反映的是提示而非语言知识 | 用对数概率而非生成；多模板取平均；只作补充证据 |
+| One consultant per language | Any single cell may be a personal preference | Only cross-linguistic counts, no conclusions about a single language; Mandarin gets multi-speaker data from experiment 1 |
+| Sparse negative data, only 29 rejections | Almost impossible to argue that some scope does not exist | Hypotheses as tendencies with lists of counterexamples, not universal theorems |
+| Inconsistent high/low annotation | Using it directly gives wrong counts | Derive scope from positive force + negated meaning, then check `full_form` by hand |
+| Positive force unknown or mixed for 91 cells | Their scope cannot be derived | List them separately; go back to the original examples if needed |
+| Original examples not in the repository | The tables have only example IDs (e.g. cmn-modal-evid1), so doubtful cases such as Cantonese 應該唔 cannot be rechecked | Download the full release from the dataset page (DOI 10.7488/ds/8104); I have not opened that page and do not know whether it includes the examples |
+| ¬□ and ◇¬ have the same truth conditions | Truth-value experiments cannot separate PPI wide scope from variable force | Experiment 2 manipulates excluded middle; prove the two analyses equivalent in Lean first and state this |
+| LLM results depend on translation and prompts | Agreement may reflect the prompt rather than linguistic knowledge | Use log-probabilities, not generation; average over several templates; treat as supplementary evidence only |
 
-**下一步顺序**
+**Order of next steps**
 
-1. 重编码否定单元格：每行一个 `full_form`，记录肯定语力、否定意义、推出的辖域、否定位置（人工核对），并标出疑点。这一步只读数据，不碰 Lean。
-2. 在 Lean 里写 B1（`Scope.denote` 与等价定理）和 B4（“不得不” = □）。这两条都只依赖已有的 `compl_claim`，适合作为第一个小 PR 的内容。
-3. 用第 1 步的表写 H1–H3 的计数定理和反例清单。
-4. 设计普通话实验 1 的材料并做小规模预实验，同时跑 LLM 检验 1 作为对照。
-5. 视结果决定是否做实验 2（应该与否定提升）。
+1. Recode the negative cells: one `full_form` per row, recording positive force, negated meaning, derived scope and position of negation (hand-checked), and flagging doubtful cases. This step only reads data and does not touch Lean.
+2. Write B1 (`Scope.denote` and the equivalence theorem) and B4 (*bu de bu* = □) in Lean. Both depend only on the existing `compl_claim` and suit a first small PR.
+3. Use the table from step 1 to write the H1–H3 counting theorems and counterexample lists.
+4. Design the materials of Mandarin experiment 1 and run a small pilot, with LLM test 1 alongside as a comparison.
+5. Depending on the results, decide whether to run experiment 2 (*should* and neg-raising).
 
-第 1 步做完，你就能知道 H1–H3 是否站得住，再决定要不要投入实验。
+Once step 1 is done, you will know whether H1–H3 hold before deciding whether to invest in experiments.
 
-## 六、否定单元格重编码结果
+## 6. Results of recoding the negative cells
 
-320 个否定单元格（判断 1 的 291 个、判断 0 的 29 个）已重编码。能推出辖域的有 192 个，词汇否定 26 个，推不出的 102 个。完整表格、脚本和说明都在私有仓库 modal-negation-scope 里（`data/neg_scope_cells.csv` 每个单元格一行，`data/neg_scope_forms.csv` 每个否定形式一行，共 197 个形式）。
+The 320 negative cells (291 with judgment 1, 29 with judgment 0) have been recoded. 192 have a derivable scope, 26 have lexical negation, and 102 cannot be derived. The full tables, scripts and notes are in the private repository modal-negation-scope (`data/neg_scope_cells.csv` one row per cell; `data/neg_scope_forms.csv` one row per negated form, 197 forms).
 
-**编码规则。** 否定后的 strong 记“非必然”（¬□），weak 记“不可能”（¬◇）。情态词的基本力度取它在肯定语境同一 flavor 下被接受的力度，没有就取所有 flavor 的。必然 + 非必然 → NEG>NEC，必然 + 不可能 → NEC>NEG，可能 + 不可能 → NEG>POS，可能 + 非必然 → POS>NEG。标注者写“否定不是独立的词”的记词汇否定，不拆辖域。
+**Coding rules.** Under negation, strong is coded non-necessity (¬□) and weak impossibility (¬◇). A modal's base force is the force accepted for it in positive contexts with the same flavor, or else across all flavors. Necessity + non-necessity → NEG>NEC, necessity + impossibility → NEC>NEG, possibility + impossibility → NEG>POS, possibility + non-necessity → POS>NEG. Where the annotator says negation is not a separate word, the cell is coded lexical negation and scope is not split.
 
-| 推断辖域 | 判断 1 | 判断 0 | 语言数 | 形式数 |
+| Inferred scope | Judgment 1 | Judgment 0 | Languages | Forms |
 | --- | --- | --- | --- | --- |
 | NEG>POS | 66 | 3 | 18 | 41 |
 | NEG>NEC | 64 | 8 | 18 | 43 |
 | POS>NEG | 29 | 1 | 17 | 23 |
 | NEC>NEG | 17 | 4 | 12 | 16 |
-| 词汇否定 | 20 | 6 | 9 | 12 |
-| 推不出 | 95 | 7 | — | — |
+| Lexical negation | 20 | 6 | 9 | 12 |
+| Underivable | 95 | 7 | — | — |
 
-**推不出辖域的 102 个。** 85 个是表达式只在否定语境测过，肯定语境没数据（马普切语、韩语、荷兰语、波斯语各 8 个）；17 个是肯定语境里必然和可能都能表达的变力度情态（希腊语 mpori、prepi 各 5 个）。前者可以补问肯定语境，后者要逐句判。
+**The 102 underivable cells.** 85 are expressions tested only in negative contexts, with no positive data (Mapudungun, Korean, Dutch and Persian 8 each); 17 are variable-force modals that express both necessity and possibility in positive contexts (Greek *mpori* and *prepi* 5 each). For the former, the positive contexts can be asked about; the latter need sentence-by-sentence judgment.
 
-**与标注者位置冲突的单元格。** 第一版标出 53 个，逐个核对后改为 46 个，见第七节。
+**Cells in conflict with the annotated position.** The first version flagged 53; after review it is 46, see section 7.
 
-**三条初步规律。**
+**Three working hypotheses.**
 
-- **H1 可能情态多在否定之下：成立。** NEG>POS 66 个对 POS>NEG 29 个；13 种语言前者多，3 种持平，3 种相反。
-- **H2 在否定之上的多是认识情态：成立，对必然也成立。** POS>NEG 中认识 17/29（14 种语言），NEG>POS 中只有 13/66；NEC>NEG 中认识 7/17，NEG>NEC 中 8/64。
-- **H3 允许弱必然的情态更易在否定之上：方向一致，证据偏弱。** NEC>NEG 的 16 个形式里 10 个能表弱必然，NEG>NEC 的 43 个里只有 17 个。道义必然多在否定之下（24 对 7），目的必然几乎全在否定之下（22 对 1），所以“必然情态是正极性词”在这份数据里不是普遍规律。
+- **H1, possibility modals are mostly under negation: holds.** NEG>POS 66 vs POS>NEG 29; 13 languages have more of the former, 3 are tied, 3 go the other way.
+- **H2, modals above negation are mostly epistemic: holds, for necessity too.** Epistemic is 17/29 of POS>NEG (14 languages) but only 13/66 of NEG>POS; 7/17 of NEC>NEG, 8/64 of NEG>NEC.
+- **H3, modals allowing weak necessity scope over negation more easily: same direction, weak evidence.** 10 of the 16 NEC>NEG forms can express weak necessity, against 17 of the 43 NEG>NEC forms. Deontic necessity is mostly under negation (24 vs 7), and teleological necessity almost always (22 vs 1), so "necessity modals are positive polarity items" is not a general rule in this dataset.
 
-**另外。** 印地语 nahi ... sakte hai、高棉语 mən treuh、波斯语 na-bayad 三个形式在不同 flavor 下辖域相反，辖域要按形式而不是按词项编码。每种语言只有一位发音人，以上只能看方向。
+**Also.** Three forms, Hindi *nahi ... sakte hai*, Khmer *mən treuh* and Persian *na-bayad*, have opposite scopes in different flavors, so scope has to be coded by form, not by lexical item. Each language has one consultant, so all of the above shows direction only.
 
-**下一步。** 先人工核对 53 个冲突单元格，再给 85 个缺肯定数据的表达式定基本力度；之后才动 Lean 里的辖域定理。
+**Next.** First review the 53 conflict cells by hand, then set base forces for the 85 expressions with no positive data; only then the scope theorems in Lean.
 
-## 七、53 个冲突单元格的核对
+## 7. Review of the 53 conflict cells
 
-逐个看了形式、注释和标注值。没有一个冲突说明推断的辖域错了：原数据的 `syntactically_negated` 记的是表层位置，而且各语言标法不同，不能当语义辖域用。明细在仓库的 `data/conflict_review.csv`。
+Each form, its notes and its annotated value were checked. No conflict shows the inferred scope to be wrong: the raw `syntactically_negated` records surface position, and languages are annotated differently, so it cannot be used as semantic scope. Details are in `data/conflict_review.csv` in the repository.
 
-| 类别 | 单元格 | 语言 | 例子 |
+| Class | Cells | Languages | Examples |
 | --- | --- | --- | --- |
-| A 编码规则错：判断为 0 的单元格不该拿来比 | 7 | 荷、波斯、俄、土 | 俄语 vozmožno net（判断 0） |
-| B 按线性或形态顺序标 high/low | 21 | 日、土、荷、韩、波斯 | 土耳其语 lazım değil（“不必”，değil 在后，标 low）；日语 negation + temo ii（“可以不”，否定在前，标 high） |
-| C 整个语言标反 | 10 | 粤 | m hoji（“不能”）标 low，jau honang m（“可能不”）标 high |
-| D 表层在上、语义在下 | 10 | 俄、西、他加禄、高棉、波斯、印地 | ne dolžen、no deber、hindi dapat、mən treuh、na-bayad 都读作“不应该/不准”；nahi ... sakta 读作“可能不” |
-| E 真有歧义 | 2 | 荷 | moet niet：注释说 moet 重读时否定才在上 |
-| F 标注者自己拿不准 | 3 | 阿坎 | ɛnsɛsɛ：注释说看不出否定的辖域 |
+| A coding rule error: judgment-0 cells should not be compared | 7 | Dutch, Persian, Russian, Turkish | Russian *vozmožno net* (judgment 0) |
+| B high/low marked by linear or morphological order | 21 | Japanese, Turkish, Dutch, Korean, Persian | Turkish *lazım değil* ('need not', *değil* after, marked low); Japanese *negation + temo ii* ('may not', negation first, marked high) |
+| C whole language inverted | 10 | Cantonese | *m hoji* ('cannot') marked low, *jau honang m* ('may not') marked high |
+| D surface high, semantically low | 10 | Russian, Spanish, Tagalog, Khmer, Persian, Hindi | *ne dolžen*, *no deber*, *hindi dapat*, *mən treuh*, *na-bayad* all read 'should not / must not'; *nahi ... sakta* reads 'may not' |
+| E genuine ambiguity | 2 | Dutch | *moet niet*: the notes say negation is above only when *moet* is stressed |
+| F annotator unsure | 3 | Akan | *ɛnsɛsɛ*: the notes say the scope of negation is not visible |
 
-**规则改动。** 冲突只对判断为 1 的单元格计算，53 个变成 46 个。推断的辖域一个都没变，所以 H1–H3 的全量数字不变。
+**Rule change.** Conflicts are computed only for judgment-1 cells, which takes 53 to 46. No inferred scope changed, so the full H1–H3 figures are unchanged.
 
-**去掉 46 个冲突单元格后再核对：** 结论方向不变，H2 更强。
+**Rechecking without the 46 conflict cells:** the conclusions keep their direction, and H2 gets stronger.
 
-| 规律 | 全部单元格 | 去掉冲突后 |
+| Hypothesis | All cells | Without conflicts |
 | --- | --- | --- |
-| H1：NEG>POS 对 POS>NEG | 66 对 29 | 49 对 19 |
-| H1：语言数（多于、持平、少于） | 13、3、3 | 11、3、1 |
-| H2：POS>NEG 中认识情态 | 17/29 | 14/19 |
-| H2：NEG>NEC 中认识情态 | 8/64 | 3/50 |
-| H3：NEC>NEG 形式中能表弱必然 | 10/16 | 7/11 |
-| H3：NEG>NEC 形式中能表弱必然 | 17/43 | 14/35 |
-| 道义必然 NEG>NEC 对 NEC>NEG | 24 对 7 | 21 对 3 |
+| H1: NEG>POS vs POS>NEG | 66 vs 29 | 49 vs 19 |
+| H1: languages (more, tied, fewer) | 13, 3, 3 | 11, 3, 1 |
+| H2: epistemic among POS>NEG | 17/29 | 14/19 |
+| H2: epistemic among NEG>NEC | 8/64 | 3/50 |
+| H3: NEC>NEG forms that can express weak necessity | 10/16 | 7/11 |
+| H3: NEG>NEC forms that can express weak necessity | 17/43 | 14/35 |
+| Deontic necessity NEG>NEC vs NEC>NEG | 24 vs 7 | 21 vs 3 |
 
-**新线索。** D 类的 5 个必然情态都是否定在前、读作“不应该/不准”，正是 Iatridou & Zeijlstra (2013) 说的正极性必然情态。它们值得单独列一张表，作为 Lean 里 PPI 定理的第一批例子。
+**New lead.** The 5 necessity modals of class D all have negation first and read 'should not / must not', exactly the positive-polarity necessity modals of Iatridou & Zeijlstra (2013). They deserve a table of their own, as the first examples for the PPI theorems in Lean.
 
-**还没处理的。** D、E、F 三类共 15 个仍值得回到原始证据或问发音人；102 个推不出辖域的单元格还没动。
+**Not yet handled.** The 15 cells of classes D, E and F are still worth taking back to the original evidence or the consultants; the 102 underivable cells have not been touched.
 
-## 八、Lean 形式化（第一批）
+## 8. Lean formalization (first batch)
 
-仓库 modal-negation-scope 里的 Lean 项目依赖 linglib，固定在提交 1eb2b06（含 #7027），工具链 v4.36.0。`lake build` 通过，没有 `sorry`。计数命题用 `decide +kernel` 证明，不依赖任何公理；语义定理只用 Lean 的三条标准公理。
+The Lean project in the modal-negation-scope repository depends on linglib, pinned at commit 1eb2b06 (which includes #7027), toolchain v4.36.0. `lake build` passes with no `sorry`. The counting statements are proved by `decide +kernel` and depend on no axioms; the semantic theorems use only Lean's three standard axioms.
 
-**写了的定义。**
+**Definitions written.**
 
-- `Scope`（否定在上 / 情态在上）和 `Scope.denote`：建立在 linglib `Claim.lean` 的 `QuantificationalForce.claim` 上。
-- `NegMeaning`（非必然 / 不可能）：数据集里否定语境的 strong / weak 读法。
-- `Scope.ofReading q m`：肯定语力 `q` 加否定意义 `m` 定出的辖域，即重编码脚本的规则。
-- `Data.lean`：320 个否定单元格的 Lean 数据，由脚本从 CSV 生成。
-- `Cell.Is`、`count`、`formCount`、`langsMore`、`clean`（去掉 46 个冲突单元格）。
+- `Scope` (negation above / modal above) and `Scope.denote`, built on `QuantificationalForce.claim` in linglib's `Claim.lean`.
+- `NegMeaning` (non-necessity / impossibility): the strong / weak readings of the dataset's negative contexts.
+- `Scope.ofReading q m`: the scope fixed by positive force `q` and negated meaning `m`, i.e. the rule of the recoding script.
+- `Data.lean`: the 320 negative cells as Lean data, generated from the CSV by a script.
+- `Cell.Is`, `count`, `formCount`, `langsMore`, `clean` (without the 46 conflict cells).
 
-**证了的定理。**
+**Theorems proved.**
 
-- `denote_negOver_eq`：`¬□p = ◇¬p`、`¬◇p = □¬p`，直接用 `compl_claim`。所以单看否定句的意义定不了辖域。
-- `denote_ofReading` 和 `ofReading_unique`：语力加意义恰好定出一个辖域（唯一性在两个世界、全通达的模型里见证）。
-- `ofReading_ne`：同一个否定意义在必然和可能两种语力下来自相反的辖域。
-- `compl_claim_weakNecessity`：弱必然（should）的否定等于另一量度下的 `◇¬p`，补上 `Claim.lean` 没有的这条。
-- `budebu_eq`：“不得不”＝ `¬◇¬p` ＝ `□p`。
-- `derived_eq_coded`：表里每个单元格的辖域都等于 `ofReading` 推出的辖域。
-- `h1_*`、`h2_*`、`h3_*`：第六节的全部计数，在全部单元格和去冲突后各一遍，与 Python 结果一致。
+- `denote_negOver_eq`: `¬□p = ◇¬p`, `¬◇p = □¬p`, directly by `compl_claim`. So the meaning of a negated sentence alone does not fix scope.
+- `denote_ofReading` and `ofReading_unique`: force plus meaning fix exactly one scope (uniqueness witnessed in a two-world model where every world is accessible).
+- `ofReading_ne`: the same negated meaning comes from opposite scopes under necessity and possibility.
+- `compl_claim_weakNecessity`: the negation of weak necessity (*should*) equals `◇¬p` under the further measure, adding the lemma `Claim.lean` lacks.
+- `budebu_eq`: *bu de bu* = `¬◇¬p` = `□p`.
+- `derived_eq_coded`: every cell's scope in the table equals the scope `ofReading` derives.
+- `h1_*`, `h2_*`, `h3_*`: all the counts of section 6, over all cells and again without conflicts, matching the Python results.
 
-**还没做的。**
+**Not yet done.**
 
-- 正极性必然情态（PPI）和可变语力的分析：已在第二批完成，见第九节。
-- 计划第三节 C 部分的极性许可（否定极性项）还没形式化。
-- linglib 的 `ModalItem` 还没有否定意义字段；按约定没改 linglib，只在本仓库里定义。
-- 102 个推不出辖域的单元格仍是 undetermined，Lean 里原样保留。
+- Analyses of positive-polarity necessity modals (PPIs) and variable force: done in the second batch, see section 9.
+- Polarity licensing (negative polarity items) from part C of section 3 is not formalized yet.
+- linglib's `ModalItem` has no negated-meaning field yet; as agreed, linglib was not changed, and the definitions live in this repository only.
+- The 102 underivable cells stay undetermined and are kept as such in Lean.
 
-**环境说明。** mathlib 的预编译缓存所在网站被工作环境的网络挡住，依赖（约 1450 个文件）是从源码编译的，结果相同，只是慢。
+**Environment note.** The site hosting mathlib's prebuilt cache is blocked by the work environment's network, so the dependencies (about 1,450 files) were compiled from source; the result is the same, only slower.
 
-## 九、Lean 形式化（第二批）：正极性与可变语力
+## 9. Lean formalization (second batch): positive polarity and variable force
 
-D 类 13 个单元格（否定在前、语义上情态在上，按第十节修正后的编码）两种分析都能推出，而且对这一格给出的命题完全相同；能把两者分开的是同一形式的其他判断，俄语 *ne dolžen* 目前支持正极性。13 格里有 7 格所在的“形式×语义类别”两种否定意义都被接受，是辖域歧义而不是倒置；真正的倒置是另外 6 格（5 个“必须不”和波斯语 *ne-…-tavan* 的“可能不”）。新文件 `ModalNegationScope/Polarity.lean`，最新提交 b1ad1ef，`lake build` 通过，没有 `sorry` 和 `native_decide`。
+Both analyses derive the 13 class-D cells (negation first, modal semantically above, under the coding as fixed in section 10), and they give exactly the same proposition for each of these cells; what can separate them is the other judgments of the same form, and Russian *ne dolžen* currently supports positive polarity. For 7 of the 13 cells, the form-by-flavor combination accepts both negated meanings: scope ambiguity rather than inversion. The true inversions are the other 6 (5 'must not' cells and the 'may not' of Persian *ne-…-tavan*). New file `ModalNegationScope/Polarity.lean`, latest commit b1ad1ef; `lake build` passes with no `sorry` and no `native_decide`.
 
-**定义。**
+**Definitions.**
 
-- `ModalPolarity`：中性、正极性（不能在同句否定的辖域里，如英语 *must*）、负极性（只能在否定之下，如 *need*）。
-- `ScopeTheory`：中性情态只取表层辖域（surface），或两种辖域都可取（free）。
-- `Licenses t surf π s`：在理论 t 下，表层辖域为 surf、极性为 π 的情态能否读成辖域 s；`VarLicenses` 是语力可在一组里选的版本（可变语力）。
-- `Entry`：给一个否定形式写的词项假设，包括语力（一个或两个）、表层辖域、每个语义类别的极性；`Entry.Fits` 逐格核对它覆盖的全部判断（判 1 的要推得出，判 0 的要推不出）。
+- `ModalPolarity`: neutral, positive polarity (cannot be in the scope of a clausemate negation, like English *must*), negative polarity (only under negation, like *need*).
+- `ScopeTheory`: neutral modals take only surface scope (surface), or either scope (free).
+- `Licenses t surf π s`: whether, under theory t, a modal with surface scope surf and polarity π can be read with scope s; `VarLicenses` is the version where force can be chosen from a set (variable force).
+- `Entry`: a lexical hypothesis for a negated form, with force (one or two), surface scope and polarity per flavor; `Entry.Fits` checks every judgment it covers (judgment-1 cells must be derivable, judgment-0 cells must not).
 
-**证了的定理。**
+**Theorems proved.**
 
-- `ppi_universal`：正极性必然情态带否定，不论否定在哪，意义都是 □¬p。
-- `only_ppi_inverts`：表层辖域理论下，跟在否定后面的情态读到否定之上，当且仅当它是正极性的。
-- `ppi_eq_varForce`：语力 q 的情态在否定之上 = 对偶语力的情态在否定之下，所以两种分析对每个否定句给出同一命题。
-- `varForce_surface_both`、`ppi_reading_unique`：可变语力在表层辖域下有两种否定意义，固定语力的正极性情态只有一种。
-- `dCells_spec`、`dCells_forces`、`dCells_not_surface`、`dCells_ppi`、`dCells_varForce`：D 类 13 格（7 格必然、6 格可能）都是表层辖域推不出的，正极性和可变语力都能推出。
-- `dCells_ambiguous`：13 格中 7 格所在的形式和语义类别两种意义都被接受（印地语 *nahi … sakta* 四类、波斯语 *na-bayad* 目的类、希腊语 *den prepi* 道义类、俄语 *ne možet* 环境类）。
-- `entries_fit_free`、`entries_fit_surface`：9 个 D 类形式的词项覆盖 30 个判断。自由辖域下 9 个都吻合；表层辖域下 5 个吻合，*na-bayad*、*nahi … sakta*、*den prepi*、*ne možet* 不吻合。
-- `rus_varForce_overgenerates`：*ne dolžen* 目的类“不必”判为 0，可变语力预测可接受，正极性预测不可接受。
-- `ambiguousPairs_spec`、`ambiguous_refutes_surface`、`ambiguous_surface_varForce`：9 个“形式×语义类别”两种否定意义都被接受；表层辖域理论下，这种歧义只有两种语力都有才推得出。
-- `ellPrepi_varForce`：希腊语 *den prepi* 的认识类在肯定句里有两种语力（4 格中 2 格），可变语力在表层辖域下推出它的 4 格；固定语力版本要靠自由辖域。`hinSakta_varForce`：印地语 *sakta* 也能用可变语力拟合，但它在肯定句里没有必然语力的判断。
+- `ppi_universal`: a positive-polarity necessity modal with negation means □¬p wherever the negation is.
+- `only_ppi_inverts`: under the surface-scope theory, a modal following negation is read above it if and only if it is positive-polarity.
+- `ppi_eq_varForce`: a modal of force q above negation = a modal of the dual force below negation, so the two analyses give the same proposition for every negated sentence.
+- `varForce_surface_both`, `ppi_reading_unique`: under surface scope a variable-force modal has two negated meanings, a fixed-force positive-polarity modal only one.
+- `dCells_spec`, `dCells_forces`, `dCells_not_surface`, `dCells_ppi`, `dCells_varForce`: none of the 13 class-D cells (7 necessity, 6 possibility) can be derived with surface scope, and both positive polarity and variable force derive them.
+- `dCells_ambiguous`: for 7 of the 13 cells the form and flavor accept both meanings (Hindi *nahi … sakta* in four flavors, Persian *na-bayad* teleological, Greek *den prepi* deontic, Russian *ne možet* circumstantial).
+- `entries_fit_free`, `entries_fit_surface`: the entries for the 9 class-D forms cover 30 judgments. Under free scope all 9 fit; under surface scope 5 fit, and *na-bayad*, *nahi … sakta*, *den prepi* and *ne možet* do not.
+- `rus_varForce_overgenerates`: the teleological 'need not' of *ne dolžen* is judged 0; variable force predicts it acceptable, positive polarity predicts it unacceptable.
+- `ambiguousPairs_spec`, `ambiguous_refutes_surface`, `ambiguous_surface_varForce`: 9 form-by-flavor combinations accept both negated meanings; under the surface-scope theory this ambiguity is derivable only if both forces are available.
+- `ellPrepi_varForce`: the epistemic use of Greek *den prepi* has both forces in positive sentences (2 of 4 cells), and variable force with surface scope derives its 4 cells; the fixed-force version needs free scope. `hinSakta_varForce`: Hindi *sakta* can also be fitted with variable force, but it has no necessity judgments in positive sentences.
 
-**9 个形式的词项假设。** 极性是从判断里读出来的，不是独立证据；只有一个判断的形式，中性加自由辖域同样吻合。
+**Lexical hypotheses for the 9 forms.** Polarity is read off the judgments, not independent evidence; for forms with a single judgment, neutral polarity with free scope fits equally well.
 
-| 形式 | 语力 | 极性（按语义类别） | 判断数 | 表层辖域下吻合 |
+| Form | Force | Polarity (by flavor) | Judgments | Fits under surface scope |
 | --- | --- | --- | --- | --- |
-| 俄语 *ne dolžen* | 必然 | 环境、目的：正极性 | 2 | 是 |
-| 西语 *no deber* | 必然 | 道义：正极性 | 1 | 是 |
-| 他加禄语 *hindi dapat* | 必然 | 道义：正极性 | 1 | 是 |
-| 高棉语 *mən treuh* | 必然 | 道义：正极性；环境：中性 | 2 | 是 |
-| 波斯语 *ne-…-tavan* | 可能 | 认识：正极性；环境、目的：中性 | 3 | 是 |
-| 波斯语 *na-bayad* | 必然 | 道义：正极性；目的：中性；环境：负极性 | 4 | 否 |
-| 印地语 *nahi … sakta* | 可能 | 四类都中性 | 8 | 否 |
-| 希腊语 *den prepi* | 必然 | 道义、认识：中性 | 4 | 否 |
-| 俄语 *ne možet* | 可能 | 四类都中性 | 5 | 否 |
+| Russian *ne dolžen* | necessity | circumstantial, teleological: positive | 2 | yes |
+| Spanish *no deber* | necessity | deontic: positive | 1 | yes |
+| Tagalog *hindi dapat* | necessity | deontic: positive | 1 | yes |
+| Khmer *mən treuh* | necessity | deontic: positive; circumstantial: neutral | 2 | yes |
+| Persian *ne-…-tavan* | possibility | epistemic: positive; circumstantial, teleological: neutral | 3 | yes |
+| Persian *na-bayad* | necessity | deontic: positive; teleological: neutral; circumstantial: negative | 4 | no |
+| Hindi *nahi … sakta* | possibility | all four flavors neutral | 8 | no |
+| Greek *den prepi* | necessity | deontic, epistemic: neutral | 4 | no |
+| Russian *ne možet* | possibility | all four flavors neutral | 5 | no |
 
-**没覆盖的及原因。**
+**Not covered, and why.**
 
-- 俄语 *ne dolžen* 认识类“必须不”判为 0：正极性和中性都预测可接受，词项没有声称这一类。
-- 印地语 *nahi … sakta*、希腊语 *den prepi*、俄语 *ne možet* 在 D 类里，但它们在同一语义类别里两种意义都被接受，是辖域歧义（或可变语力），不是正极性。
-- 可变语力的肯定句证据只在认识类查过：*dolžen*、*deber* 的认识类可能语力都判为 0，D 类单元格所在的语义类别里没有测过。这条证据还没写进 Lean。
-- 极性许可（第三节 C）和 linglib `ModalItem` 的否定字段仍未做；数据命题依赖三条标准公理（propext、Classical.choice、Quot.sound），来自字符串比较。
+- The epistemic 'must not' of Russian *ne dolžen* is judged 0: positive and neutral polarity both predict it acceptable, and the entry makes no claim for this flavor.
+- Hindi *nahi … sakta*, Greek *den prepi* and Russian *ne možet* are in class D, but they accept both meanings in the same flavor: scope ambiguity (or variable force), not positive polarity.
+- Positive-sentence evidence for variable force was checked only for epistemic uses: the epistemic possibility force of *dolžen* and *deber* is judged 0 in both cases, and the flavors of the class-D cells were not tested. This evidence is not in Lean yet.
+- Polarity licensing (section 3, part C) and the negation field of linglib's `ModalItem` are still not done; the data statements depend on the three standard axioms (propext, Classical.choice, Quot.sound), from string comparison.
 
-参考：Iatridou & Zeijlstra 2013，*Linguistic Inquiry* 44(4)；Homer 2015，*Semantics and Pragmatics* 8(4)。
+References: Iatridou & Zeijlstra 2013, *Linguistic Inquiry* 44(4); Homer 2015, *Semantics and Pragmatics* 8(4).
 
-## 十、补上推不出辖域的单元格
+## 10. Filling in the underivable cells
 
-102 个推不出辖域的单元格里，16 个是重编码脚本的错误造成的，修好后直接能推；其余 86 个里，77 个按有出处的语力补上（高置信度 48、中 24、低 5），9 个补不了。补上之后 H1、H2 更稳，H3 方向不变、略强。补充的数据放在单独的表里，原始编码一格没动。
+Of the 102 underivable cells, 16 were caused by a bug in the recoding script and become derivable once it is fixed; of the remaining 86, 77 were filled in with a force that has a source (48 at high confidence, 24 medium, 5 low), and 9 could not be. After the supplement, H1 and H2 are more robust, and H3 keeps its direction and gets slightly stronger. The supplement is kept in a separate table; not a single cell of the original coding was changed.
 
-**原数字核对。** 102 = 85 个肯定语境没数据 + 17 个语力混合，属实。
+**Checking the original figure.** 102 = 85 with no positive data + 17 with mixed force, confirmed.
 
-**脚本错误。** `scripts/recode.py` 读情态词的肯定语力时用了 `set.pop()`，把集合清空了，同一情态词、同一类型的第二个单元格就会退到“所有类型”，甚至退成“没数据”。修好后 16 个单元格有了辖域（NEG>POS 8、NEC>NEG 6、NEG>NEC 1、POS>NEG 1），另有 12 个的 `base_source` 变了；原来推出的辖域一个都没变。推不出的剩 86 个：74 个没有肯定数据，12 个语力混合。冲突从 46 个变成 50 个，新增 4 个按第七节归类：希腊语 *den prepi*（道义）和俄语 *ne možet* 归 D，荷兰语 *kan/kunnen niet* 归 B，波斯语 *na-bayad*（目的）归 D，所以 D 类现在是 13 个。第六、七节的数字是修之前的。
+**Script bug.** `scripts/recode.py` read a modal's positive force with `set.pop()`, which emptied the set, so the second cell of the same modal and flavor fell back to "all flavors", or even to "no data". After the fix, 16 cells have a scope (NEG>POS 8, NEC>NEG 6, NEG>NEC 1, POS>NEG 1), and 12 more changed their `base_source`; no previously derived scope changed. 86 remain underivable: 74 with no positive data, 12 with mixed force. Conflicts went from 46 to 50; the 4 new ones are classified as in section 7: Greek *den prepi* (deontic) and Russian *ne možet* go to D, Dutch *kan/kunnen niet* to B, Persian *na-bayad* (teleological) to D, so class D now has 13 cells. The figures in sections 6 and 7 are from before the fix.
 
-**补充的来源。** 每个情态词一行，写明补的语力、置信度、来源类型、具体出处和查过哪里，见 `data/positive_force_supplement.csv`。
+**Sources of the supplement.** One row per modal, giving the supplied force, confidence, type of source, the exact source, and what was checked; see `data/positive_force_supplement.csv`.
 
-| 主要来源 | 单元格 | 例子 |
+| Main source | Cells | Examples |
 | --- | --- | --- |
-| 数据集里同词根或同构式的肯定判断 | 28 | 波斯语 *lazem n-ist* ← *lazem ast*；韩语 *swu eps-* ← *swu iss-*；荷兰语 *mogen* ← *mag* |
-| 标注者注释 | 22 | 希腊语 *aparetito*“translated as necessary”；豪萨语 *babu buƙatar*“need”；日语 *tashika*“certain” |
-| 词典或语法 | 15 | 希腊语 πρέπει、μπορεί（Wiktionary）；巴斯克语 *ziur*（Orotariko Euskal Hiztegia）；粤语 應該（jyutdictionary） |
-| linglib 词表 | 7 | 荷兰语 *hoeven* 是只在否定下出现的必然情态（Dutch/Modals.lean）；日语 *hazu*“should, must”；荷兰语 *kunnen*“can” |
-| 同一表达式其他单元格的标注 | 3 | 巴斯克语 *ezin*、希伯来语 *asur* 的判断 0 单元格，同词其余单元格都标词汇否定 |
-| 已发表文献 | 2 | 马普切语 *duam-*“need”（Molineaux，arXiv 2502.07623，表 3） |
+| Positive judgments in the dataset for the same root or construction | 28 | Persian *lazem n-ist* ← *lazem ast*; Korean *swu eps-* ← *swu iss-*; Dutch *mogen* ← *mag* |
+| Annotator notes | 22 | Greek *aparetito* "translated as necessary"; Hausa *babu buƙatar* "need"; Japanese *tashika* "certain" |
+| Dictionaries or grammars | 15 | Greek πρέπει, μπορεί (Wiktionary); Basque *ziur* (Orotariko Euskal Hiztegia); Cantonese 應該 (jyutdictionary) |
+| linglib lexicons | 7 | Dutch *hoeven* is a necessity modal that occurs only under negation (Dutch/Modals.lean); Japanese *hazu* "should, must"; Dutch *kunnen* "can" |
+| Annotations of other cells of the same expression | 3 | The judgment-0 cells of Basque *ezin* and Hebrew *asur*, whose other cells are all marked lexical negation |
+| Published literature | 2 | Mapudungun *duam-* "need" (Molineaux, arXiv 2502.07623, table 3) |
 
-置信度：**高**是同词根的肯定判断或注释直接给出语力；**中**是语力混合时按词典释义取主语力，或注释只给近义（如伊博语“it is not the law that”），或词典有两义（荷兰语 *wellicht* 既是“可能”也是“大概”）；**低**是来源只给“理由”“像是”这类没有量化语力的意义，或形式里有两个情态词。另有 8 个单元格补成词汇否定（巴斯克语 *ezin*、希伯来语 *asur*、泰卢固语 *le*、*kuuda*），不进入辖域计数。
+Confidence: **high** means a positive judgment of the same root, or a note that states the force directly; **medium** means the main force taken from a dictionary gloss when force is mixed, or a note giving only a near-synonym (e.g. Igbo "it is not the law that"), or a dictionary with two senses (Dutch *wellicht* is both 'possibly' and 'probably'); **low** means the source gives only a meaning without quantificational force, such as 'reason' or 'seems', or the form contains two modals. A further 8 cells were filled in as lexical negation (Basque *ezin*, Hebrew *asur*, Telugu *le*, *kuuda*) and do not enter the scope counts.
 
-**H1–H3 重算（全部单元格）。** “修后”只用原始标注；后三列依次加入高、高加中、全部补充。H3 只数肯定弱必然已知的形式，括号里是只靠释义补上、弱必然未知的形式数。
+**H1–H3 recomputed (all cells).** "After fix" uses only the original annotations; the last three columns add the high, high plus medium, and all supplements. H3 counts only forms whose positive weak necessity is known; in brackets, the number of forms filled in only from glosses, whose weak necessity is unknown.
 
-| 规律 | 修前 | 修后 | +高 | +高中 | +全部 |
+| Hypothesis | Before fix | After fix | +high | +high/medium | +all |
 | --- | --- | --- | --- | --- | --- |
-| H1 NEG>POS 对 POS>NEG（单元格） | 66 对 29 | 74 对 30 | 85 对 33 | 91 对 37 | 93 对 37 |
-| H1 语言数（多于、持平、少于） | 13、3、3 | 14、3、2 | 17、3、3 | 17、4、2 | 17、5、1 |
-| H2 POS>NEG 中认识情态 | 17/29 | 17/30 | 20/33 | 24/37 | 24/37 |
-| H2 NEG>POS 中认识情态 | 13/66 | 14/74 | 14/85 | 17/91 | 19/93 |
-| H2 NEC>NEG 中认识情态 | 7/17 | 7/22 | 7/24 | 9/27 | 9/27 |
-| H2 NEG>NEC 中认识情态 | 8/64 | 8/65 | 12/92 | 14/97 | 15/100 |
-| H3 NEC>NEG 形式中能表弱必然 | 10/16 | 12/18 | 13/19 | 14/20 | 14/20 |
-| H3 NEG>NEC 形式中能表弱必然 | 17/43 | 18/44 | 20/51（15） | 21/52（17） | 23/54（18） |
-| 道义必然 NEG>NEC 对 NEC>NEG | 24 对 7 | 24 对 8 | 33 对 9 | 34 对 9 | 34 对 9 |
+| H1 NEG>POS vs POS>NEG (cells) | 66 vs 29 | 74 vs 30 | 85 vs 33 | 91 vs 37 | 93 vs 37 |
+| H1 languages (more, tied, fewer) | 13, 3, 3 | 14, 3, 2 | 17, 3, 3 | 17, 4, 2 | 17, 5, 1 |
+| H2 epistemic among POS>NEG | 17/29 | 17/30 | 20/33 | 24/37 | 24/37 |
+| H2 epistemic among NEG>POS | 13/66 | 14/74 | 14/85 | 17/91 | 19/93 |
+| H2 epistemic among NEC>NEG | 7/17 | 7/22 | 7/24 | 9/27 | 9/27 |
+| H2 epistemic among NEG>NEC | 8/64 | 8/65 | 12/92 | 14/97 | 15/100 |
+| H3 NEC>NEG forms that can express weak necessity | 10/16 | 12/18 | 13/19 | 14/20 | 14/20 |
+| H3 NEG>NEC forms that can express weak necessity | 17/43 | 18/44 | 20/51 (15) | 21/52 (17) | 23/54 (18) |
+| Deontic necessity NEG>NEC vs NEC>NEG | 24 vs 7 | 24 vs 8 | 33 vs 9 | 34 vs 9 | 34 vs 9 |
 
-**H1–H3 重算（去掉冲突后）。** 每一列按该列的辖域重新算冲突。
+**H1–H3 recomputed (without conflicts).** Conflicts are recomputed for each column from that column's scopes.
 
-| 规律 | 修前 | 修后 | +高 | +高中 | +全部 |
+| Hypothesis | Before fix | After fix | +high | +high/medium | +all |
 | --- | --- | --- | --- | --- | --- |
-| 去掉的冲突单元格 | 46 | 50 | 53 | 55 | 57 |
-| H1 NEG>POS 对 POS>NEG（单元格） | 49 对 19 | 56 对 19 | 65 对 22 | 70 对 26 | 71 对 26 |
-| H1 语言数（多于、持平、少于） | 11、3、1 | 13、1、1 | 17、1、2 | 16、2、2 | 16、2、2 |
-| H2 POS>NEG 中认识情态 | 14/19 | 14/19 | 17/22 | 21/26 | 21/26 |
-| H2 NEG>POS 中认识情态 | 10/49 | 10/56 | 10/65 | 13/70 | 14/71 |
-| H2 NEC>NEG 中认识情态 | 7/12 | 7/15 | 7/17 | 8/19 | 8/19 |
-| H2 NEG>NEC 中认识情态 | 3/50 | 3/51 | 6/77 | 8/82 | 9/84 |
-| H3 NEC>NEG 形式中能表弱必然 | 7/11 | 8/12 | 9/13 | 10/14 | 10/14 |
-| H3 NEG>NEC 形式中能表弱必然 | 14/35 | 15/36 | 17/43（14） | 18/44（16） | 20/46（16） |
-| 道义必然 NEG>NEC 对 NEC>NEG | 21 对 3 | 21 对 3 | 30 对 4 | 31 对 4 | 31 对 4 |
+| Conflict cells removed | 46 | 50 | 53 | 55 | 57 |
+| H1 NEG>POS vs POS>NEG (cells) | 49 vs 19 | 56 vs 19 | 65 vs 22 | 70 vs 26 | 71 vs 26 |
+| H1 languages (more, tied, fewer) | 11, 3, 1 | 13, 1, 1 | 17, 1, 2 | 16, 2, 2 | 16, 2, 2 |
+| H2 epistemic among POS>NEG | 14/19 | 14/19 | 17/22 | 21/26 | 21/26 |
+| H2 epistemic among NEG>POS | 10/49 | 10/56 | 10/65 | 13/70 | 14/71 |
+| H2 epistemic among NEC>NEG | 7/12 | 7/15 | 7/17 | 8/19 | 8/19 |
+| H2 epistemic among NEG>NEC | 3/50 | 3/51 | 6/77 | 8/82 | 9/84 |
+| H3 NEC>NEG forms that can express weak necessity | 7/11 | 8/12 | 9/13 | 10/14 | 10/14 |
+| H3 NEG>NEC forms that can express weak necessity | 14/35 | 15/36 | 17/43 (14) | 18/44 (16) | 20/46 (16) |
+| Deontic necessity NEG>NEC vs NEC>NEG | 21 vs 3 | 21 vs 3 | 30 vs 4 | 31 vs 4 | 31 vs 4 |
 
-**结论。** 三条规律在每一列方向都不变。H1 更稳：可能情态在否定之下的单元格从 66 增到 91（高加中），这样的语言从 13 种增到 17 种。H2 照旧：可能情态在否定之上的 65% 是认识情态，在否定之下的只有 19%；必然情态是 33% 对 14%。H3 略强（70% 对 40%），但新增的 NEG>NEC 形式有 17 个弱必然未知，这一条仍要补肯定语境的数据。道义必然多在否定之下这一反例也更明显（34 对 9）。
+**Conclusion.** All three hypotheses keep their direction in every column. H1 is more robust: possibility-under-negation cells grow from 66 to 91 (high plus medium), and the languages showing this from 13 to 17. H2 stands: 65% of possibility modals above negation are epistemic, against only 19% of those below; for necessity it is 33% vs 14%. H3 is slightly stronger (70% vs 40%), but 17 of the newly added NEG>NEC forms have unknown weak necessity, so this one still needs positive-context data. The counterexample that deontic necessity is mostly under negation is also clearer (34 vs 9).
 
-**敏感性。** 12 个语力混合的单元格按词典取了主语力；把它们全部换成另一种语力再算（高加中口径），方向仍不变：H1 89 对 36，H2 可能 23/36 对 17/89、必然 9/29 对 15/98，H3 18/24 对 23/54。
+**Sensitivity.** The 12 mixed-force cells were given the main force from dictionaries; recomputing with all of them switched to the other force (high plus medium) leaves every direction unchanged: H1 89 vs 36; H2 possibility 23/36 vs 17/89, necessity 9/29 vs 15/98; H3 18/24 vs 23/54.
 
-**补不了的 9 个。**
+**The 9 that could not be filled in.**
 
-- 伊博语 *ga*（2 个）：数据里的相关形式一个是必然（*ga-v-riri*），一个是可能（*ga-v-ni*）；*ga* 本身是将来助词。
-- 日语 *naranai*（1 个）、韩语 *-myeon an-toy-*（2 个）：条件加评价词的构式，否定在评价词里。“如果 V 就不行”可以分析成“必须不 V”，也可以分析成“不准 V”，评价词没有不带否定的用法（韩语 *-myeon toy-*“只要……就行”不在数据里）。linglib 的韩语词表也说 *toy-* 的语力由连接词决定。
-- Kiitharaka *racima*（4 个）：没有肯定判断，也没有注释；linglib 里只有数据集的副本；网上没查到。
+- Igbo *ga* (2 cells): the related forms in the data are one necessity (*ga-v-riri*) and one possibility (*ga-v-ni*); *ga* itself is a future auxiliary.
+- Japanese *naranai* (1 cell), Korean *-myeon an-toy-* (2 cells): conditional + evaluative constructions with the negation inside the evaluative. "If you V, it is not OK" can be analyzed as 'must not V' or as 'not allowed to V', and the evaluative has no use without negation (Korean *-myeon toy-* 'it is enough if …' is not in the data). linglib's Korean lexicon also says the force of *toy-* is set by the connective.
+- Kiitharaka *racima* (4 cells): no positive judgments and no notes; linglib has only a copy of the dataset; nothing found online.
 
-**低置信度的 5 个**（只在“+全部”一列计入）：马普切语 *müle-la-CONJ-chi*（同词根有必然也有可能，语力随小品词变）、日语 *wake* 和韩语 *li-ka eps-*（“没有理由”，本身没有量化语力）、韩语 *kath-*（注释说是“likely”，更像示证）、波斯语 *momken ... hatmi nist*（形式里还有“可能”）。
+**The 5 at low confidence** (counted only in the "+all" column): Mapudungun *müle-la-CONJ-chi* (the same root has both necessity and possibility, with force varying by particle), Japanese *wake* and Korean *li-ka eps-* ('there is no reason', with no quantificational force of their own), Korean *kath-* (the note says "likely", closer to an evidential), Persian *momken ... hatmi nist* (the form also contains 'possible').
 
-**文件。** `data/positive_force_supplement.csv`（补充表）、`data/neg_scope_cells_supplemented.csv`（原有各列不变，另加补充列）、`data/conflict_review_supplemented.csv`、`scripts/supplement.py`（套用补充表并自检）、`scripts/hypotheses.py`（算上面两张表）。Lean 里 `Data.lean` 把补充放在单独的字段（`Cell.withSupp k`），`derived_supp_eq` 检查补充后的辖域，`Hypotheses.lean` 更新了修后的计数，并加了 `supp_high`、`supp_med`、`supp_all` 及各自去冲突的版本。
+**Files.** `data/positive_force_supplement.csv` (the supplement), `data/neg_scope_cells_supplemented.csv` (original columns unchanged, supplement columns added), `data/conflict_review_supplemented.csv`, `scripts/supplement.py` (applies the supplement and self-checks), `scripts/hypotheses.py` (computes the two tables above). In Lean, `Data.lean` keeps the supplement in a separate field (`Cell.withSupp k`), `derived_supp_eq` checks the supplemented scopes, and `Hypotheses.lean` updates the after-fix counts and adds `supp_high`, `supp_med`, `supp_all` and their versions without conflicts.
 
-## 十一、大模型试跑结果
+## 11. Results of the LLM pilot
 
-Qwen3-4B 在 91 个单元格上有 78 个和数据推出的读法一致（86%），高于“否定总在情态之上”基线的 68 个（75%）。多出来的几乎都在“可能在否定之上”这一组；“必然在否定之上”只对 3/7，正是第九节说的正极性必然那一类。题目、脚本和原始分数在仓库 `experiments/llm-pilot/`，结果提交 d0f6e19。
+Qwen3-4B agrees with the reading derived from the data on 78 of 91 cells (86%), above the "negation always above the modal" baseline at 68 (75%). Almost all of the gain is in possibility over negation; necessity over negation is right only 3/7, which is exactly the positive-polarity necessity class of section 9. Items, scripts and raw scores are in `experiments/llm-pilot/` in the repository; results commit d0f6e19.
 
-**设计。** 9 种语言（希腊、希伯来、日、荷兰、波斯、俄、西班牙、土耳其、粤语）的 91 个单元格：判断 1 的 83 个，判断 0 的 8 个。例句全部由 Claude 写，没经母语者核对（高把握 80 句、低把握 11 句）。英文语境固定情态类型，句子用原语言，释义用英文。两个任务：二选一（非必然还是不可能，两种措辞 × 两种选项顺序）和是/否（每个读法单独问）。只读下一个词的概率，不生成文本。模型是 Qwen2.5-1.5B-Instruct 和 Qwen3-4B，在 MacBook 的 Apple GPU 上各跑了约 1 分钟和 2 分钟。
+**Design.** 91 cells from 9 languages (Greek, Hebrew, Japanese, Dutch, Persian, Russian, Spanish, Turkish, Cantonese): 83 with judgment 1, 8 with judgment 0. All example sentences were written by Claude and not checked by native speakers (80 high confidence, 11 low). An English context fixes the flavor; the sentence is in the original language and the paraphrases in English. Two tasks: forced choice (non-necessity or impossibility, two wordings × two option orders) and yes/no (each reading asked separately). Only next-token probabilities are read; no text is generated. The models are Qwen2.5-1.5B-Instruct and Qwen3-4B, run on the Apple GPU of a MacBook in about 1 and 2 minutes respectively.
 
-**二选一的一致率。** 判 0 的目标取另一个读法。表层语序基线按例句里否定和情态的先后定辖域。
+**Forced-choice agreement.** For judgment-0 cells the target is the other reading. The surface-order baseline sets scope by the order of negation and modal in the sentence.
 
-| 组别 | 题数 | Qwen2.5-1.5B | Qwen3-4B | 否定在上基线 | 表层语序基线 |
+| Group | Items | Qwen2.5-1.5B | Qwen3-4B | Negation-wide baseline | Surface-order baseline |
 | --- | --- | --- | --- | --- | --- |
-| 全部 | 91 | 65（71%） | 78（86%） | 68（75%） | 60（66%） |
-| NEG>POS，判 1 | 35 | 19 | 33 | 35 | 24 |
-| NEG>NEC，判 1 | 30 | 28 | 28 | 30 | 20 |
-| POS>NEG，判 1 | 11 | 10 | 10 | 0 | 8 |
-| NEC>NEG，判 1 | 7 | 1 | 3 | 0 | 3 |
-| 判 0 | 8 | 7 | 4 | 3 | 5 |
+| All | 91 | 65 (71%) | 78 (86%) | 68 (75%) | 60 (66%) |
+| NEG>POS, judgment 1 | 35 | 19 | 33 | 35 | 24 |
+| NEG>NEC, judgment 1 | 30 | 28 | 28 | 30 | 20 |
+| POS>NEG, judgment 1 | 11 | 10 | 10 | 0 | 8 |
+| NEC>NEG, judgment 1 | 7 | 1 | 3 | 0 | 3 |
+| Judgment 0 | 8 | 7 | 4 | 3 | 5 |
 
-**和类型学数据的一致程度。** Qwen3-4B 有 11 题的选择随选项顺序翻转，其余 80 题里 74 题一致（93%）。它不只是看语序：表层语序会误导的 31 题里对了 25 题。“可能在否定之上”的形式（俄语 *možet ne*、西语 *puede que no*、荷兰语 *misschien niet*、粤语 *有可能唔* 等）11 题对了 10 题。“必然在否定之上”对了西语 *no debes*、日语 *はずがない*、波斯语 *na-bayad*（道义）；俄语 *ne dolžen*（环境）被很确定地读成“不必”，而数据和第九节都把它归为“必须不”；荷兰语 *zal niet* 读反；日语 *べきではない* 和荷兰语 *zou niet moeten* 没有偏好。波斯语 *ne-…-tavan* 的认识类，数据接受“可能不”，模型很确定地读成“不可能”，这正是第九节唯一的可能类倒置，可能是发音人的个人用法。
+**Agreement with the typological data.** Qwen3-4B flips its choice with the option order on 11 items; on the other 80 it agrees on 74 (93%). It is not just reading word order: on the 31 items where surface order misleads it gets 25 right. Possibility-over-negation forms (Russian *možet ne*, Spanish *puede que no*, Dutch *misschien niet*, Cantonese 有可能唔 and others) are right on 10 of 11. For necessity over negation it gets Spanish *no debes*, Japanese はずがない and Persian *na-bayad* (deontic) right; Russian *ne dolžen* (circumstantial) is read very confidently as 'need not', while the data and section 9 both class it as 'must not'; Dutch *zal niet* is read the wrong way; Japanese べきではない and Dutch *zou niet moeten* get no preference. For the epistemic use of Persian *ne-…-tavan*, the data accept 'may not', but the model very confidently reads 'cannot'; this is the only possibility inversion of section 9 and may be the consultant's personal usage.
 
-**方法上的问题。**
+**Methodological problems.**
 
-- 是/否任务几乎都答“是”：数据拒绝的读法也得到 0.77（4B）和 0.81（1.5B）的“是”概率。总答“是”就能对 83/91，所以 87% 和 91% 的一致率没有信息量。
-- Qwen2.5-1.5B 偏向第二个选项（只有 35% 选第一个），环境类 21 题只对 7 题，可能是环境类释义措辞的问题。两种措辞只在 75/91 题上选同一读法（4B 是 84/91）。
-- 例句由 Claude 写、没核对，数据每种语言只有一位发音人。分歧来自例句、发音人还是模型，现在分不开。
-- 数据记的是“能不能有这个读法”，二选一测的是“更偏向哪个”。两种读法都能有的形式（第九节的 9 个歧义格）用二选一打分不公平；判 0 只有 8 题。
-- 否定在上基线在 NEG>X 格上按构造全对，有信息量的只有 18 个判 1 的 X>NEG 格。
-- 题目建好后，第十节的编码修正让这 9 种语言多出 5 个能推出辖域的单元格，这次没跑；已有 91 题的目标读法没变。
-- 第四节的 LLM 检验 1（原语言续写概率）没做：要写各语言的续写，没有母语者核对风险太大。
+- The yes/no task answers "yes" almost always: readings the data reject still get a "yes" probability of 0.77 (4B) and 0.81 (1.5B). Always answering "yes" gets 83/91, so the 87% and 91% agreement is not informative.
+- Qwen2.5-1.5B favors the second option (it picks the first only 35% of the time) and gets only 7 of 21 circumstantial items right, possibly because of how the circumstantial paraphrases are worded. Its two wordings pick the same reading on only 75/91 items (4B: 84/91).
+- The sentences were written by Claude and not checked, and the data have one consultant per language. Whether a disagreement comes from the sentence, the consultant or the model cannot be told apart yet.
+- The data record whether a reading is available; forced choice measures which one is preferred. Scoring forms that allow both readings (the 9 ambiguous combinations of section 9) by forced choice is unfair; there are only 8 judgment-0 items.
+- The negation-wide baseline is right by construction on NEG>X cells; only the 18 judgment-1 X>NEG cells are informative.
+- After the items were built, the coding fix of section 10 gave these 9 languages 5 more cells with a derivable scope, not run this time; the target readings of the existing 91 items did not change.
+- LLM test 1 of section 4 (continuation probabilities in the original language) was not done: writing continuations in each language without a native-speaker check is too risky.
 
-**要不要扩大。** 值得扩大，但先集中到有信息量的格，而不是加语言。
+**Whether to scale up.** Worth scaling up, but by concentrating on the informative cells rather than adding languages.
 
-1. 每种语言做“否定 + 必然”的最小对：西语 *no debes* / *no tienes que*、俄语 *ne dolžen* / *ne nado*、荷兰语 *zou niet moeten* / *hoeft niet*、日语 *べきではない* / *なくてもいい*，每对 3 到 5 个动词和语境，有信息量的题从 18 个扩到约 100 个。
-2. 请母语者核对例句，至少核对 X>NEG 格和最小对，顺便复核数据里的单人判断。
-3. 是/否任务改成对比式（两种读法并列，问哪个说不通），或者去掉；加一组英文对照（*must not* / *need not*），确认模型在英文上读对。
-4. 补上第十节新增的 5 格，加入普通话实验 1 的材料（普通话没有类型学数据，只作预测）。
-5. 再加一两个本地免费模型，比如 Qwen2.5-7B，看 Tarchom 的内存是否够。
+1. Minimal pairs of negation + necessity in each language: Spanish *no debes* / *no tienes que*, Russian *ne dolžen* / *ne nado*, Dutch *zou niet moeten* / *hoeft niet*, Japanese べきではない / なくてもいい, each pair with 3 to 5 verbs and contexts, taking the informative items from 18 to about 100.
+2. Have native speakers check the sentences, at least the X>NEG cells and the minimal pairs, and recheck the single-consultant judgments in the data along the way.
+3. Replace the yes/no task with a contrastive one (both readings side by side, asking which does not fit), or drop it; add English controls (*must not* / *need not*) to confirm the model reads English correctly.
+4. Add the 5 new cells from section 10, and the materials of Mandarin experiment 1 (Mandarin has no typological data, so only as predictions).
+5. Add one or two more free local models, e.g. Qwen2.5-7B, if Tarchom has enough memory.
 
-## 十二、扩大大模型检验的设计（你已同意，材料已建好）
+## 12. Design of the scaled LLM test (approved; materials built)
 
-这是第十一节“要不要扩大”的具体方案。核心是把题目集中到“否定 + 必然”的最小对上：试跑里模型和数据唯一明显分歧的就是“必然在否定之上”（3/7）。还没开始做，等你同意或改动。
+This is the concrete plan for "whether to scale up" in section 11. The core is to concentrate the items on minimal pairs of negation + necessity: the only clear disagreement between model and data in the pilot was necessity over negation (3/7). Peng approved it on Dec 21; progress is at the end of this section.
 
-**题目（约 100 题 + 20 题英文对照）。**
+**Items (150, including 20 English controls).**
 
-- 6 种语言，每种一对数据里辖域相反的必然形式：西语 *no debes*（必须不）/ *no tienes que*（不必），俄语 *ne dolžen* / *ne nado*，荷兰语 *zou niet moeten* / *moet niet*（再加数据里没有的 *hoeft niet*），日语 *べきではない* / *なくてもいい*（后者在数据里记作 negation + temo ii），泰语 *dong mai* / *mai dong*（同样的词，否定位置一换辖域就反），波斯语 *na-bayad*（数据里道义读“必须不”，环境读“不必”，同一形式按语境分开）。希腊语 *den prepi* 在数据里两种读法都有，不作最小对。
-- 每对 4 到 5 个动词，道义和环境（或目的）两类语境，每种语言约 16 到 20 题。两种形式共用同一句子框架，只换情态部分，这样分歧只能来自情态词本身。
-- 英文对照 *must not* / *need not* / *don’t have to*，约 20 题，确认模型在英文上读对，否则其他语言的结果不可信。
-- 补上第十节新增的 5 个可推辖域的单元格。
+- 6 languages, each with a pair of necessity forms whose scope is opposite in the data: Spanish *no debes* ('must not') / *no tienes que* ('need not'), Russian *ne dolžen* / *ne nado*, Dutch *zou niet moeten* / *moet niet* (plus *hoeft niet*, which is not in the data), Japanese べきではない / なくてもいい (the latter recorded in the data as *negation + temo ii*), Thai *dong mai* / *mai dong* (the same words; moving the negation reverses the scope), Persian *na-bayad* / *lazem nist* (the latter not in the data; *na-bayad* reads 'must not' in deontic contexts in the data, and both readings in teleological ones). Greek *den prepi* has both readings in the data and is not used as a minimal pair.
+- 5 propositions per pair, in deontic and teleological contexts, 20 items per language (30 for Dutch). Both forms share the same sentence frame and differ only in the modal part, so any difference can only come from the modal itself.
+- English controls *must not* / *don't have to*, 20 items, to confirm the model reads English correctly; otherwise the results for the other languages cannot be trusted.
+- The 5 newly derivable cells from section 10 are added too.
 
-**母语者核对。** 每种语言请一位母语者看一张表：每句标“自然 / 不自然”，并在“非必然”和“不可能”之间选读法（两者都行可以都选）。不自然的句子删掉；母语者的读法和数据集不一致的单独记下，这也能复核数据里的单人判断。找谁核对由你决定，我准备好每种语言的核对表。
+**Native-speaker check.** One native speaker per language looks at one sheet: each sentence is marked natural or not, and the reading chosen between non-necessity and impossibility (both may be chosen). Unnatural sentences are dropped; where the speaker's reading differs from the dataset's it is recorded separately, which also rechecks the single-consultant judgments in the data. Peng decides whom to ask; the sheets for each language are ready.
 
-**任务。** 只保留二选一（两种措辞 × 两种选项顺序，取平均）。是/否任务试跑里几乎全答“是”，改成对比式：两种读法并列，问“哪一个这句话不能表达”。主要指标改成**成对一致率**：同一对里两种形式都判对才算对，随机水平 25%，这样能抵消位置偏好和语境措辞的影响。
+**Tasks.** Forced choice is kept (two wordings × two option orders, averaged). The yes/no task, which answered "yes" to almost everything in the pilot, becomes contrastive: both readings side by side, asking "which can this sentence not express". The main measure becomes **pair agreement**: a pair counts as right only if both forms are right; chance is 25%, which cancels position bias and the effect of context wording.
 
-**模型。** 保留 Qwen2.5-1.5B 和 Qwen3-4B 作对比，加 Qwen2.5-7B-Instruct 和 Qwen3-8B。都是 Apache 2.0、不需要在 Hugging Face 上同意额外条款。只读下一个词的概率，不生成文本，结果可复现。
+**Models.** Qwen2.5-1.5B and Qwen3-4B are kept for comparison, and Qwen2.5-7B-Instruct and Qwen3-8B added. All are Apache 2.0 and need no extra terms accepted on Hugging Face. Only next-token probabilities are read, no text is generated, and the results are reproducible.
 
-**在哪里跑。** 和试跑一样在 Tarchom（你的 MacBook）上本地跑，免费，不用付费 API。7B 和 8B 模型用半精度要约 16 GB 内存；内存不够就用 4 位量化版本，并在结果里注明。云端工作环境只有 4 核 CPU，跑 7B 模型太慢。
+**Where it runs.** Locally on Tarchom (Peng's MacBook) as in the pilot, free, with no paid API. The 7B and 8B models need about 16 GB of memory in half precision; if that is not enough, a 4-bit quantized version is used and noted in the results. The cloud work environment has only 4 CPU cores, too slow for 7B models.
 
-**事先写定的判断标准。**
+**Criteria fixed in advance.**
 
-- 模型在必然最小对上的成对一致率明显高于 25%，而且英文对照读对，才说模型“懂”这些语言的必然辖域。
-- 如果模型稳定地把某个形式读反（比如俄语 *ne dolžen*），而母语者站在数据集一边，就记为模型错误；如果母语者站在模型一边，就回头复核数据。
+- Only if a model's pair agreement on the necessity minimal pairs is clearly above 25%, and it reads the English controls correctly, do we say it "knows" necessity scope in these languages.
+- If a model consistently reverses a form (e.g. Russian *ne dolžen*) and the native speaker sides with the dataset, it counts as a model error; if the native speaker sides with the model, the dataset is rechecked.
 
-**顺序。** 先建题目和核对表（我来做），再等母语者核对，核对完再跑模型和写结果。
+**Order.** Build the items and check sheets first (Claude), then wait for the native-speaker check, then run the models and write up the results.
 
-**进展（12 月 21 日）。** 你选了按设计做。题目、母语者核对表和计分脚本已建好，在仓库 `experiments/llm-scaled/`（提交 05d4f7b）：150 题，其中 65 题的目标读法来自数据集，其余按标准用法预期、等母语者确认；成对计分共 75 对（含英文对照 10 对）。波斯语 *na-bayad* 在目标类语境里数据接受两种读法，不进成对计分。每种语言的核对表 10 到 15 句，附英文说明。还没跑模型：要先等核对，再在 Tarchom 上跑。
+**Progress (Dec 21).** Peng chose to go ahead with the design. Items, native-speaker check sheets and scoring scripts are built, in `experiments/llm-scaled/` in the repository (commit 05d4f7b): 150 items, of which 65 take their target reading from the dataset and the rest are expected from standard usage, to be confirmed by the native speakers; pair scoring covers 75 pairs (10 of them English controls). In teleological contexts the data accept both readings of Persian *na-bayad*, so those items are left out of pair scoring. Each language's sheet has 10 to 15 sentences, with English instructions. No model has been run yet: the check comes first, then the run on Tarchom.

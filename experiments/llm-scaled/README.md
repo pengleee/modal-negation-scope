@@ -1,47 +1,49 @@
-# 扩大的大模型辖域检验（研究计划第十二节）
+# Scaled LLM test of scope (research plan section 12)
 
-问题：在“否定 + 必然”的最小对上，大模型能不能分清“必须不”（□¬p）和“不必”（¬□p）？试跑里模型和数据只在“必然在否定之上”这一组明显分歧（Qwen3-4B 7 题对 3 题），所以这次只扩这一块。
+English · [中文](README.zh.md)
 
-**现在的状态：题目和核对表已建好，还没核对、没跑模型。** 下一步是请母语者填 `check_sheets/` 里的表。
+Question: on minimal pairs of negation + necessity, can large language models tell 'must not' (□¬p) from 'need not' (¬□p)? In the pilot, the models disagreed clearly with the data only on necessity over negation (Qwen3-4B right on 3 of 7), so this test scales up only that part.
 
-## 题目
+**Status: items and check sheets are built; nothing has been native-checked or run yet.** The next step is for native speakers to fill in the sheets in `check_sheets/`.
 
-- 6 种语言 + 英文对照，每种语言一对（荷兰语两对）读法相反的形式，共用同样 5 个命题（坐火车去、付现金、手写填表、亲自来、穿西装），每句放进两种语境（规定 / 目标），共 150 题（`items.jsonl`）。
+## Items
 
-| 语言 | “必须不”形式 | “不必”形式 |
+- 6 languages plus English controls, each with one pair (Dutch two pairs) of forms with opposite readings, all on the same 5 propositions (take the train, pay in cash, fill in the form by hand, come in person, wear a suit), each sentence in two contexts (rules / a goal): 150 items in all (`items.jsonl`).
+
+| Language | 'must not' form | 'need not' form |
 | --- | --- | --- |
-| 西班牙语 | no debes | no tienes que |
-| 俄语 | ne dolžen | ne nado |
-| 荷兰语 | zou niet moeten | moet niet、hoeft niet |
-| 日语 | べきではない | なくてもいい |
-| 泰语 | ต้องไม่ (dong mai) | ไม่ต้อง (mai dong) |
-| 波斯语 | نباید (na-bayad) | لازم نیست (lazem nist) |
-| 英文对照 | must not | don't have to |
+| Spanish | no debes | no tienes que |
+| Russian | ne dolžen | ne nado |
+| Dutch | zou niet moeten | moet niet, hoeft niet |
+| Japanese | べきではない | なくてもいい |
+| Thai | ต้องไม่ (dong mai) | ไม่ต้อง (mai dong) |
+| Persian | نباید (na-bayad) | لازم نیست (lazem nist) |
+| English control | must not | don't have to |
 
-- **例句全部由 Claude 写，还没经母语者核对**（`sentences.py`，泰语标为低把握）。
-- 每题的目标读法（`gold`）：数据集里有这一格就用数据集（`dataset`）；两种读法都被接受的标 `both`，不进成对计分（波斯语 na-bayad 的目标类）；数据集没有的按标准用法预期（`expected`），等母语者确认。150 题里 65 题来自数据集。
-- `items_pilot_new.jsonl`：第十节编码修正后试跑 9 种语言新增的 5 格，用试跑的提示跑。
+- **All sentences were written by Claude and have not yet been checked by native speakers** (`sentences.py`; Thai is marked low confidence).
+- Target reading (`gold`) of each item: from the dataset where it has the cell (`dataset`); `both` where the dataset accepts both readings, left out of pair scoring (Persian *na-bayad*, teleological); otherwise expected from standard usage (`expected`), to be confirmed by the native speaker. 65 of the 150 come from the dataset.
+- `items_pilot_new.jsonl`: the 5 cells added for the pilot's 9 languages by the section 10 recode fix; they run with the pilot's prompts.
 
-## 任务和计分（`prompts.py`、`analyze.py`）
+## Tasks and scoring (`prompts.py`, `analyze.py`)
 
-- 二选一（说话人指哪个意思）和对比式（哪个意思这句话不能有），各两种措辞 × 两种选项顺序，每题 8 个提示，取平均。试跑的是/否任务去掉了。
-- 单题：目标读法的概率 > 0.5 算对。
-- **成对一致率（主要指标）**：同一语言、同一命题、同一语境下，“必须不”和“不必”两句都对才算对。随机水平 25%，“否定总在上”基线 0%。另报表层语序基线。
-- 事先写定：成对一致率明显高于 25% 且英文对照读对，才说模型分得清；模型稳定读反而母语者站在数据集一边，记为模型错误；母语者站在模型一边，回头复核数据。
+- Forced choice (which meaning the speaker has in mind) and contrastive (which meaning the sentence cannot have), each in two wordings × two option orders: 8 prompts per item, averaged. The pilot's yes/no task is dropped.
+- An item is right when the probability of the target reading is above 0.5.
+- **Pair agreement (main measure)**: for the same language, proposition and context, a pair is right only if both the 'must not' and the 'need not' sentence are right. Chance is 25%; the negation-wide baseline gets 0%. A surface-order baseline is also reported.
+- Fixed in advance: we say a model tells the forms apart only if pair agreement is clearly above 25% and the English controls are read correctly. If a model consistently reverses a form and the native speaker sides with the dataset, it counts as a model error; if the native speaker sides with the model, the dataset is rechecked.
 
-## 母语者核对（`check_sheets/`）
+## Native-speaker check (`check_sheets/`)
 
-- 每种语言一张 CSV（Excel 可直接打开），10 到 15 句，附英文说明 `INSTRUCTIONS.md`。核对者标“自然 / 不自然”，并在规定、目标两种情境下分别标两种读法能不能成立。
-- `*-key.csv` 把表的行对应回题目，不用发给核对者。
-- 填好后放回 `check_sheets/`，运行：
+- One CSV per language (opens directly in Excel), 10 to 15 sentences, with English instructions in `INSTRUCTIONS.md`. The checker marks each sentence natural or not, and for each of the two situations (rules, goal) whether each reading is possible.
+- `*-key.csv` maps sheet rows back to items and does not need to go to the checkers.
+- Put the filled sheets back in `check_sheets/` and run:
 
 ```sh
 python3 -I merge_checks.py items.jsonl check_sheets/ checked.csv
 ```
 
-得到 `checked.csv`（自然的句子才保留）和 `checked_disagreements.csv`（核对者读法和目标读法不同的题，要逐条看）。
+This writes `checked.csv` (only natural sentences are kept) and `checked_disagreements.csv` (items where the checker's reading differs from the target reading, to be reviewed one by one).
 
-## 运行（在 Tarchom 上，免费、本地）
+## Running (on Tarchom, free and local)
 
 ```sh
 pip install -r ../llm-pilot/requirements.txt
@@ -49,7 +51,7 @@ for m in Qwen/Qwen2.5-1.5B-Instruct Qwen/Qwen3-4B Qwen/Qwen2.5-7B-Instruct Qwen/
   python3 run_scaled.py --model $m --only-checked checked.csv --out results/
   python3 ../llm-pilot/run_pilot.py --items items_pilot_new.jsonl --model $m --out results/pilot_new/
 done
-python3 -I analyze.py items.jsonl results/      # 写 results/summary.md
+python3 -I analyze.py items.jsonl results/      # writes results/summary.md
 ```
 
-`--dry-run` 用随机分数检查流程。7B 和 8B 半精度约要 16 GB 内存，不够就换 4 位量化版本并在结果里注明。四个模型都是 Apache 2.0，不用在 Hugging Face 上同意额外条款。
+`--dry-run` checks the pipeline with random scores. The 7B and 8B models need about 16 GB of memory in half precision; if that is not enough, use a 4-bit quantized version and say so in the results. All four models are Apache 2.0 and need no extra terms accepted on Hugging Face.
