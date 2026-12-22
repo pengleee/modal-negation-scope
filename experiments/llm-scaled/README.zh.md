@@ -35,13 +35,19 @@
 
 - 每种语言一张 CSV（Excel 可直接打开），10 到 15 句，附英文说明 `INSTRUCTIONS.md`。核对者标“自然 / 不自然”，并在规定、目标两种情境下分别标两种读法能不能成立。
 - `*-key.csv` 把表的行对应回题目，不用发给核对者。
-- 填好后放回 `check_sheets/`，运行：
+- 填好后放回 `check_sheets/`，每位核对者用独立的匿名文件名（例如 `spa-001.csv`、`spa-002.csv`），保留语言前缀，不要覆盖别人的表。空白模板可以留在目录里。运行：
 
 ```sh
 python3 -I merge_checks.py items.jsonl check_sheets/ checked.csv
 ```
 
-得到 `checked.csv`（自然的句子才保留）和 `checked_disagreements.csv`（核对者读法和目标读法不同的题，要逐条看）。
+得到三份 CSV：
+
+- `checked.csv`：每题一行，保留原有 `keep=yes/no` 接口。英文对照保留；非英文题需要肯定的自然度判断。如另一位核对者明确给出冲突的自然度判断，暂标 `keep=no` 待复核，并非永久剔除。
+- `checked_responses.csv`：保留各核对者非空的原始回答、来源文件名、行号、题号、建议改写和备注（每位核对者的每个题目/语境一条）。空白模板不计入回答。
+- `checked_disagreements.csv`：逐来源列出自然度冲突、读法冲突、读法回答不完整或与 gold 不符的判断。解释模型结果前应复核。自然句即使存在读法分歧，仍按原自然度筛选规则保留；不自动投票或修改 gold。
+
+合并结果不依赖读取文件的顺序。在此目录运行 `python3 -m unittest -v test_merge_checks.py` 可执行回归测试。
 
 ## 运行（本地，免费）
 
