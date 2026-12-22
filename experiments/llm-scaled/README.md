@@ -35,13 +35,19 @@ Question: on minimal pairs of negation + necessity, can large language models te
 
 - One CSV per language (opens directly in Excel), 10 to 15 sentences, with English instructions in `INSTRUCTIONS.md`. The checker marks each sentence natural or not, and for each of the two situations (rules, goal) whether each reading is possible.
 - `*-key.csv` maps sheet rows back to items and does not need to go to the checkers.
-- Put the filled sheets back in `check_sheets/` and run:
+- Put the filled sheets back in `check_sheets/`, keeping a separate anonymized filename for each checker (e.g. `spa-001.csv`, `spa-002.csv`). Use the language prefix and never overwrite another checker's file. The blank templates can remain in the directory. Run:
 
 ```sh
 python3 -I merge_checks.py items.jsonl check_sheets/ checked.csv
 ```
 
-This writes `checked.csv` (only natural sentences are kept) and `checked_disagreements.csv` (items where the checker's reading differs from the target reading, to be reviewed one by one).
+This writes three CSVs:
+
+- `checked.csv`: one row per item, with the existing `keep=yes/no` interface. English controls are kept; non-English items need a positive naturalness judgment. If another checker explicitly gives a conflicting naturalness judgment, the item is marked `keep=no` pending review, not permanently rejected.
+- `checked_responses.csv`: all nonblank individual responses with source filename, row, item ID, original judgments, suggested revisions and comments (one record per item/context per checker). Blank templates do not count as responses.
+- `checked_disagreements.csv`: source-specific rows for naturalness conflicts, conflicting readings, incomplete reading answers, or readings that differ from gold. Review these before interpreting model results. Natural items with conflicting reading judgments remain eligible under the existing naturalness-only filter; no majority vote or automatic gold relabeling is performed.
+
+The same inputs produce the same item-level decisions regardless of sheet traversal order. Run the regression tests with `python3 -m unittest -v test_merge_checks.py` from this directory.
 
 ## Running (locally, free)
 
