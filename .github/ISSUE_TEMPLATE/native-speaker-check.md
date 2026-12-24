@@ -17,4 +17,4 @@ labels: native-check
 
 **Anything else?**
 
-Note: this issue is public. Your GitHub handle is visible; you don't need to give your real name.
+Note: this issue and the attached file are public. Your GitHub handle is visible; you don't need to give your real name. If you would rather not post publicly, you can return the sheet by email instead: see [CONTRIBUTING.md](https://github.com/pengleee/modal-negation-scope/blob/main/CONTRIBUTING.md).
